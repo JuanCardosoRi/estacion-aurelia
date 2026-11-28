@@ -4,8 +4,7 @@
 const FECHA_INICIO = process.env.CASO_FECHA_INICIO || "2026-11-28";
 const PREGUNTAS_POR_DIA = 15;
 const DIAS_TOTALES = 7;
-const MODELOS = [process.env.GEMINI_MODEL, "gemini-2.5-flash", "gemini-2.0-flash"].filter(Boolean);
-
+const MODELOS = [process.env.GEMINI_MODEL, "gemini-3.8-flash", "gemini-2.5-flash"].filter(Boolean);
 // d = día en que se libera, h = hora del hecho
 const PISTAS = [
   { d: 1, h: "03:18", t: "La puerta externa del Sector B se abrió con la tarjeta maestra de la Dra. Valeria." },
