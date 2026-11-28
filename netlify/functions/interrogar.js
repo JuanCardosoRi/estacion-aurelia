@@ -4,8 +4,7 @@
 const FECHA_INICIO = process.env.CASO_FECHA_INICIO || "2026-11-28";
 const PREGUNTAS_POR_DIA = 15;
 const DIAS_TOTALES = 7;
-const MODELOS = [process.env.GEMINI_MODEL, "gemini-3.8-flash", "gemini-2.5-flash"].filter(Boolean);
-// d = día en que se libera, h = hora del hecho
+const MODELOS = [process.env.GEMINI_MODEL, "gemini-3.8-flash", "gemini-3.6-flash"].filter(Boolean);// d = día en que se libera, h = hora del hecho
 const PISTAS = [
   { d: 1, h: "03:18", t: "La puerta externa del Sector B se abrió con la tarjeta maestra de la Dra. Valeria." },
   { d: 1, h: "03:00", t: "La bomba de infusión de la enfermería registra suero continuo de 03:00 a 04:15, sin desconexiones." },
@@ -99,7 +98,7 @@ REGLAS: responde siempre en español, en primera persona, máximo 4 líneas, sin
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: system }] },
           contents,
-          generationConfig: { temperature: 0.8, maxOutputTokens: 400 },
+          generationConfig: { maxOutputTokens: 1024, thinkingConfig: { thinkingLevel: "low" } },
         }),
       });
       const data = await r.json();

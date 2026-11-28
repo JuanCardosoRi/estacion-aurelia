@@ -192,21 +192,20 @@ function pintarPistas(){
     d.append(h,t,b);c.appendChild(d)});
   cfg.selladas.forEach(dia=>{const d=document.createElement("div");d.className="pista sellada";d.textContent=`🔒 Peritaje sellado. Llega el día ${dia}.`;c.appendChild(d)});
 }
-function tab(n){
-  $("#pistas").hidden=n!==1;$("#notasbox").hidden=n!==2;
-  $("#t1").setAttribute("aria-selected",n===1);$("#t2").setAttribute("aria-selected",n===2);
-}
 async function enviar(texto){
   texto=texto.trim();if(!texto)return;
   if(restantes()<=0){alert("Se acabaron las preguntas de hoy. Mañana habrá más, y nuevos peritajes.");return}
   const btn=$("#env"),t=actual;btn.disabled=true;btn.textContent="…";
   const h=E.h[t]=E.h[t]||[];const previo=h.slice();
   h.push({role:"user",parts:[{text:texto}]});E.usadas.n++;guardar();pintarEstado();pintarChat();
-  let resp;
-  try{resp=(await api("interrogar",{testigo:t,historial:previo,mensaje:texto})).respuesta||"El testigo guarda silencio."}
-  catch{resp="Interferencia en la comunicación de la estación. Intenta de nuevo.";E.usadas.n--;h.pop()}
-  if(!resp.startsWith("Interferencia"))h.push({role:"model",parts:[{text:resp}]});
-  else{alert(resp)}
+  try{
+    const r=await api("interrogar",{testigo:t,historial:previo,mensaje:texto});
+    if(r.error)throw new Error(r.error);
+    h.push({role:"model",parts:[{text:r.respuesta||"El testigo guarda silencio."}]});
+  }catch(err){
+    h.pop();E.usadas.n--;
+    alert("No se pudo interrogar: "+err.message);
+  }
   guardar();btn.disabled=false;btn.textContent="Interrogar";pintarEstado();pintarChat();
 }
 function armarAcusacion(){
