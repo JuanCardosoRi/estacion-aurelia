@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expediente Clasificado: Estación Aurelia</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-200 min-h-screen font-sans flex flex-col items-center p-4">
+ 
+  <div class="max-w-2xl w-full bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden my-6">
+    <!-- Encabezado -->
+    <div class="bg-cyan-950/30 border-b border-cyan-500/30 p-5">
+      <div class="flex justify-between items-center">
+        <span class="text-xs uppercase tracking-widest text-cyan-400 font-bold">Tribunal Especial de Investigación</span>
+        <span class="text-xs bg-cyan-500/20 text-cyan-300 px-2.5 py-1 rounded font-mono">CASO-AUR-09</span>
+      </div>
+      <h1 class="text-2xl font-bold text-white mt-2">El Robo en la Estación Aurelia</h1>
+      <p class="text-sm text-slate-400 mt-1">
+        A las <strong>03:40 AM</strong> desapareció el vial del Isótopo K-9 de la bóveda criogénica. La estación está incomunicada por tormenta: el culpable es uno de los 3 miembros del personal superior.
+      </p>
+    </div>
+ 
+    <!-- Evidencia Técnica (Editas esto cada día) -->
+    <div class="p-5 bg-slate-900/80 border-b border-slate-800">
+      <h2 class="text-xs uppercase tracking-wider text-cyan-400 font-semibold mb-2">🔬 Peritajes Técnicos Disponibles</h2>
+      <ul id="lista-pistas" class="space-y-1.5 text-sm text-slate-300"></ul>
+    </div>
+ 
+    <!-- Selector de Testigo -->
+    <div class="p-5 border-b border-slate-800">
+      <label class="block text-xs uppercase tracking-wider text-slate-400 font-semibold mb-3">1. Selecciona a quién vas a interrogar:</label>
+      <div class="grid grid-cols-3 gap-2">
+        <button onclick="seleccionarTestigo('valeria')" id="btn-valeria" class="testigo-btn p-3 rounded-xl border border-cyan-500 bg-cyan-500/10 text-left transition">
+          <div class="font-semibold text-sm text-white">Dra. Valeria Solís</div>
+          <div class="text-xs text-slate-400">Directora Científica</div>
+        </button>
+        <button onclick="seleccionarTestigo('julian')" id="btn-julian" class="testigo-btn p-3 rounded-xl border border-slate-700 bg-slate-800/50 text-left transition hover:border-slate-500">
+          <div class="font-semibold text-sm text-white">Julián Vance</div>
+          <div class="text-xs text-slate-400">Ing. de Sistemas</div>
+        </button>
+        <button onclick="seleccionarTestigo('nadia')" id="btn-nadia" class="testigo-btn p-3 rounded-xl border border-slate-700 bg-slate-800/50 text-left transition hover:border-slate-500">
+          <div class="font-semibold text-sm text-white">Nadia Kovalenko</div>
+          <div class="text-xs text-slate-400">Jefa de Logística</div>
+        </button>
+      </div>
+    </div>
+ 
+    <!-- Sala de Interrogatorio -->
+    <div id="chat-box" class="p-5 h-72 overflow-y-auto space-y-3 bg-slate-950/60">
+      <div class="text-xs text-center text-slate-500 my-2">--- Sala de interrogatorios grabada ---</div>
+    </div>
+ 
+    <!-- Input de pregunta -->
+    <form onsubmit="enviarPregunta(event)" class="p-4 bg-slate-900 border-t border-slate-800 flex gap-2">
+      <input id="input-pregunta" type="text" placeholder="Formula tu pregunta, Dra. Fiscal..." required
+        class="flex-1 bg-slate-800 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500" />
+      <button type="submit" id="btn-enviar"
+        class="bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold px-5 py-2.5 rounded-xl text-sm transition">
+        Interrogar
+      </button>
+    </form>
+ 
+    <!-- Cierre del Caso -->
+    <div class="p-5 bg-slate-950 border-t border-slate-800">
+      <h3 class="text-sm font-bold text-white mb-1">⚖️ Resolución del Caso</h3>
+      <p class="text-xs text-slate-400 mb-3">Cruza las coartadas y presenta tu acusación formal:</p>
+      
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-3">
+        <select id="acusado" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white">
+          <option value="">¿Quién robó el vial?</option>
+          <option value="valeria">Dra. Valeria Solís</option>
+          <option value="julian">Julián Vance</option>
+          <option value="nadia">Nadia Kovalenko</option>
+        </select>
+ 
+        <select id="metodo" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white">
+          <option value="">¿Cómo burló la seguridad?</option>
+          <option value="hackeo">Hackeó el sistema desde su cuarto</option>
+          <option value="foto">Usó tarjeta prestada + foto de retina</option>
+          <option value="duplicado">Clonó la llave maestra en el taller</option>
+        </select>
+ 
+        <select id="escondite" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white">
+          <option value="">¿Dónde escondió el isótopo?</option>
+          <option value="servidor">Detrás de los servidores</option>
+          <option value="termo">En un termo vacío en la cocina</option>
+          <option value="enfermeria">En el botiquín de enfermería</option>
+        </select>
+      </div>
+ 
+      <button onclick="presentarAcusacion()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 rounded-xl text-xs uppercase tracking-wider transition">
+        Emitir Orden de Captura
+      </button>
+ 
+      <div id="veredicto-box" class="hidden mt-4 p-4 rounded-xl bg-emerald-950/40 border border-emerald-500/40 text-sm text-emerald-200">
+        <strong>¡Caso Resuelto, Dra. Fiscal!</strong><br/>
+        Tu reconstrucción de los hechos es impecable: Nadia usó la puerta abierta por Julián, engañó el escáner con una foto de alta resolución de Valeria y evitó el gas UV con guantes térmicos.<br/><br/>
+        <span class="text-cyan-300 font-semibold">Recompensa desbloqueada:</span> Has ganado una cita sorpresa completa cuando regrese a casa (tú eliges el restaurante y el plan, yo me encargo de todo).
+      </div>
+    </div>
+  </div>
+ 
+  <script>
+    // ==========================================
+    // EDITA ESTO CADA DÍA PARA LIBERAR PERITAJES
+    // ==========================================
+    const PISTAS_DEL_DIA = [
+      "Peritaje 01: La puerta externa del Sector B se abrió con la tarjeta magnética de la Dra. Valeria a las 03:18 AM.",
+      // Descomenta mañana:
+      // "Peritaje 02: Al abrirse la bóveda a las 03:40 AM se liberó gas trazador UV; ninguno de los 3 sospechosos tiene rastros en sus manos.",
+      // Descomenta pasado mañana:
+      // "Peritaje 03: El escáner de retina aceptó una lectura plana sin parpadeo a las 03:40 AM."
+    ];
+ 
+    let testigoActual = 'valeria';
+    const historiales = { valeria: [], julian: [], nadia: [] };
+ 
+    const listaPistas = document.getElementById('lista-pistas');
+    PISTAS_DEL_DIA.forEach(p => {
+      const li = document.createElement('li');
+      li.textContent = "• " + p;
+      listaPistas.appendChild(li);
+    });
+ 
+    function seleccionarTestigo(id) {
+      testigoActual = id;
+      document.querySelectorAll('.testigo-btn').forEach(btn => {
+        btn.classList.remove('border-cyan-500', 'bg-cyan-500/10');
+        btn.classList.add('border-slate-700', 'bg-slate-800/50');
+      });
+      const activeBtn = document.getElementById(`btn-${id}`);
+      activeBtn.classList.remove('border-slate-700', 'bg-slate-800/50');
+      activeBtn.classList.add('border-cyan-500', 'bg-cyan-500/10');
+      renderChat();
+    }
+ 
+    function renderChat() {
+      const chatBox = document.getElementById('chat-box');
+      chatBox.innerHTML = `<div class="text-xs text-center text-slate-500 my-2">--- Interrogando a: ${testigoActual.toUpperCase()} ---</div>`;
+      historiales[testigoActual].forEach(msg => {
+        const isUser = msg.role === 'user';
+        const div = document.createElement('div');
+        div.className = `flex ${isUser ? 'justify-end' : 'justify-start'}`;
+        div.innerHTML = `
+          <div class="max-w-[80%] px-4 py-2.5 rounded-2xl text-sm ${
+            isUser ? 'bg-cyan-500 text-slate-950 font-medium' : 'bg-slate-800 text-slate-200 border border-slate-700'
+          }">
+            ${msg.parts[0].text}
+          </div>`;
+        chatBox.appendChild(div);
+      });
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+ 
+    async function enviarPregunta(e) {
+      e.preventDefault();
+      const input = document.getElementById('input-pregunta');
+      const btn = document.getElementById('btn-enviar');
+      const texto = input.value.trim();
+      if (!texto) return;
+ 
+      input.value = '';
+      btn.disabled = true;
+      btn.textContent = '...';
+ 
+      historiales[testigoActual].push({ role: 'user', parts: [{ text: texto }] });
+      renderChat();
+ 
+      try {
+        const res = await fetch('/.netlify/functions/interrogar', {
+          method: 'POST',
+          body: JSON.stringify({
+            testigo: testigoActual,
+            historial: historiales[testigoActual].slice(0, -1),
+            mensaje: texto,
+            pistasActivas: PISTAS_DEL_DIA
+          })
+        });
+        const data = await res.json();
+        historiales[testigoActual].push({ role: 'model', parts: [{ text: data.respuesta }] });
+      } catch (err) {
+        historiales[testigoActual].push({ role: 'model', parts: [{ text: "Interferencia en la comunicación de la estación." }] });
+      }
+ 
+      btn.disabled = false;
+      btn.textContent = 'Interrogar';
+      renderChat();
+    }
+ 
+    function presentarAcusacion() {
+      const a = document.getElementById('acusado').value;
+      const m = document.getElementById('metodo').value;
+      const e = document.getElementById('escondite').value;
+ 
+      if (a === 'nadia' && m === 'foto' && e === 'termo') {
+        document.getElementById('veredicto-box').classList.remove('hidden');
+      } else {
+        alert('Acusación rechazada: Las pruebas no coinciden con la línea de tiempo. Sigue interrogando.');
+      }
+    }
+  </script>
+</body>
+</html>
