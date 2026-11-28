@@ -51,9 +51,9 @@ exports.handler = async (event) => {
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: systemPrompt }] },
           contents: [
-            ...historial,
-            { role: "user", parts: [{ text: mensaje }] }
-          ]
+  ...(historial || []).filter(m => m?.parts?.[0]?.text && m.parts[0].text !== "undefined"),
+  { role: "user", parts: [{ text: mensaje }] }
+]
         })
       }
     );
