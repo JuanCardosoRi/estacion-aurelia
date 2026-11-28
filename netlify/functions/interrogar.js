@@ -14,25 +14,6 @@ exports.handler = async (event) => {
       };
     }
  
-    // 1. Consulta automáticamente qué modelo Flash tiene habilitado tu API Key
-    const modelsRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${API_KEY}`);
-    const modelsData = await modelsRes.json();
- 
-    if (modelsData.error) {
-      return {
-        statusCode: 200,
-        body: JSON.stringify({ respuesta: `Error al validar clave: ${modelsData.error.message}` })
-      };
-    }
- 
-    const modeloDisponible = (modelsData.models || []).find(
-      (m) =>
-        m.supportedGenerationMethods?.includes("generateContent") &&
-        m.name.includes("flash")
-    );
- 
-    const nombreModelo = modeloDisponible ? modeloDisponible.name : "models/gemini-2.5-flash";
- 
     const personalidades = {
       valeria: `Eres la Dra. Valeria Solís, Directora Científica de la Estación Aurelia. Eres brillante, estricta y estás furiosa por el robo del Isótopo K-9.
       TU COARTADA: De 03:00 AM a 04:15 AM estuviste conectada a un suero intravenoso en la enfermería por una deshidratación severa.
@@ -62,9 +43,8 @@ exports.handler = async (event) => {
       REGLA: Nunca rompas el personaje. No regales tu secreto en la primera pregunta; haz que la Fiscal tenga que cruzar testimonios y detectar contradicciones.
     `;
  
-    // 2. Llama al modelo exacto detectado
     const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/${nombreModelo}:generateContent?key=${API_KEY}`,
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${API_KEY}`,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -83,7 +63,7 @@ exports.handler = async (event) => {
     if (data.error) {
       return {
         statusCode: 200,
-        body: JSON.stringify({ respuesta: `Error de Gemini API (${nombreModelo}): ${data.error.message}` })
+        body: JSON.stringify({ respuesta: `Error de Gemini API: ${data.error.message}` })
       };
     }
  
