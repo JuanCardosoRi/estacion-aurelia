@@ -7,6 +7,13 @@ exports.handler = async (event) => {
     const { testigo, historial, mensaje, pistasActivas } = JSON.parse(event.body);
     const API_KEY = process.env.GEMINI_API_KEY;
  
+    if (!API_KEY) {
+      return {
+        statusCode: 200,
+        body: JSON.stringify({ respuesta: "Error técnico: Netlify no detectó la variable GEMINI_API_KEY." })
+      };
+    }
+ 
     const personalidades = {
       valeria: `Eres la Dra. Valeria Solís, Directora Científica de la Estación Aurelia. Eres brillante, estricta y estás furiosa por el robo del Isótopo K-9.
       TU COARTADA: De 03:00 AM a 04:15 AM estuviste conectada a un suero intravenoso en la enfermería por una deshidratación severa.
@@ -52,6 +59,14 @@ exports.handler = async (event) => {
     );
  
     const data = await response.json();
+ 
+    if (data.error) {
+      return {
+        statusCode: 200,
+        body: JSON.stringify({ respuesta: `Error de Gemini API: ${data.error.message}` })
+      };
+    }
+ 
     const respuestaIA = data.candidates?.[0]?.content?.parts?.[0]?.text || "El testigo guarda silencio.";
  
     return {
@@ -59,6 +74,6 @@ exports.handler = async (event) => {
       body: JSON.stringify({ respuesta: respuestaIA })
     };
   } catch (error) {
-    return { statusCode: 500, body: JSON.stringify({ error: error.message }) };
+    return { statusCode: 200, body: JSON.stringify({ respuesta: `Error del servidor: ${error.message}` }) };
   }
 };
