@@ -70,6 +70,7 @@ dialog li{margin-bottom:6px}
   h1{font-size:clamp(1.7rem,8vw,2.1rem)}
   .estado{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   .estado>*{min-width:0;text-align:center}
+  .estado .btn{min-height:44px}
   .sello{padding:6px 8px}
   main{gap:12px}
   .panel{padding:14px}

@@ -16,7 +16,7 @@ const OPC={
 };
 const MAX_INTENTOS=5, KEY="aurelia_v2";
 const $=s=>document.querySelector(s);
-let cfg={dia:1,diasTotales:7,preguntasPorDia:15,pistas:[],selladas:[]};
+let cfg={dia:1,fechaInicio:"2026-11-29",diasTotales:7,preguntasPorDia:15,pistas:[],selladas:[]};
 let E=cargar(), actual="valeria";
 
 function tab(i){
@@ -33,7 +33,16 @@ async function api(accion,datos={}){
   const r=await fetch("/.netlify/functions/interrogar",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({accion,...datos})});
   if(!r.ok)throw new Error("HTTP "+r.status);return r.json();
 }
-function restantes(){if(E.usadas.dia!==cfg.dia)E.usadas={dia:cfg.dia,n:0};return Math.max(0,cfg.preguntasPorDia-E.usadas.n)}
+async function actualizarEstado(){
+  try{
+    cfg=await api("estado");
+    pintarEstado();pintarPistas();
+  }catch(error){
+    $("#pistas").textContent="No se pudo cargar los peritajes. Revisa que la función esté desplegada.";
+    console.error("No se pudo actualizar el estado del caso.",error);
+  }
+}
+function restantes(){if(cfg.dia<1)return 0;if(E.usadas.dia!==cfg.dia)E.usadas={dia:cfg.dia,n:0};return Math.max(0,cfg.preguntasPorDia-E.usadas.n)}
 
 function pintarSosp(){
   const c=$("#sosp");c.innerHTML="";
@@ -55,6 +64,15 @@ function pintarChat(){
   c.scrollTop=c.scrollHeight;
 }
 function pintarEstado(){
+  if(cfg.dia<1){
+    const inicio=new Intl.DateTimeFormat("es-CO",{day:"numeric",month:"short",timeZone:"UTC"}).format(new Date(cfg.fechaInicio+"T00:00:00Z"));
+    $("#dia").textContent="Día 1 por iniciar";
+    $("#preg").textContent=`Inicia el ${inicio}`;
+    $("#q").disabled=true;$("#env").disabled=true;$("#acusar").disabled=true;
+    $("#intq").textContent=Math.max(0,MAX_INTENTOS-E.intentos);
+    return;
+  }
+  $("#q").disabled=false;$("#env").disabled=false;$("#acusar").disabled=false;
   $("#dia").textContent=`Día ${Math.min(cfg.dia,cfg.diasTotales)} de ${cfg.diasTotales}`;
   $("#preg").textContent=`Preguntas hoy: ${restantes()}/${cfg.preguntasPorDia}`;
   $("#intq").textContent=Math.max(0,MAX_INTENTOS-E.intentos);
@@ -71,6 +89,7 @@ function pintarPistas(){
 }
 async function enviar(texto){
   texto=texto.trim();if(!texto)return;
+  if(cfg.dia<1){alert(`El caso comienza el ${cfg.fechaInicio}.`);return}
   if(restantes()<=0){alert("Se acabaron las preguntas de hoy. Mañana habrá más, y nuevos peritajes.");return}
   const btn=$("#env"),t=actual;btn.disabled=true;btn.textContent="…";
   const h=E.h[t]=E.h[t]||[];const previo=h.slice();
@@ -96,15 +115,16 @@ function armarAcusacion(){
 }
 async function acusar(){
   const v=$("#veredicto");
+  if(cfg.dia<1){v.hidden=false;v.textContent=`El caso comienza el ${cfg.fechaInicio}.`;return}
   if(E.resuelto){mostrarVeredicto(E.resuelto);return}
   if(E.intentos>=MAX_INTENTOS){v.hidden=false;v.textContent="Sin intentos. Pide a tu pareja un nuevo caso, o reinicia para volver a empezar.";return}
   const a={};for(const k of Object.keys(OPC))a[k]=$("#a_"+k).value;
   if(Object.values(a).some(x=>!x)){alert("Completa los 7 puntos de la acusación.");return}
   try{
-    const r=await api("acusar",{acusacion:a});E.intentos++;
+    const r=await api("acusar",{acusacion:a});if(r.error)throw new Error(r.error);E.intentos++;
     if(r.resuelto)E.resuelto=r.recompensa;guardar();pintarEstado();
     mostrarVeredicto(r.resuelto?r.recompensa:`Acusación rechazada: aciertas ${r.aciertos} de ${r.total} puntos. Sigue interrogando y revisa los peritajes.`,r.resuelto);
-  }catch{alert("No se pudo conectar con el tribunal. Intenta de nuevo.")}
+  }catch(err){alert(err.message||"No se pudo conectar con el tribunal. Intenta de nuevo.")}
 }
 function mostrarVeredicto(t,ok=true){const v=$("#veredicto");v.hidden=false;v.className=ok&&E.resuelto?"ok":"";v.textContent=t}
 function reiniciar(){if(confirm("¿Borrar interrogatorios, libreta e intentos y empezar de cero?")){localStorage.removeItem(KEY);location.reload()}}
@@ -112,7 +132,31 @@ function reiniciar(){if(confirm("¿Borrar interrogatorios, libreta e intentos y 
 $("#f").addEventListener("submit",e=>{e.preventDefault();const i=$("#q"),t=i.value;i.value="";enviar(t)});
 $("#notas").addEventListener("input",e=>{E.notas=e.target.value;guardar()});
 $("#notas").value=E.notas;
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)actualizarEstado()});
+let solicitudInstalacion=null;
+const botonInstalar=$("#instalar");
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();solicitudInstalacion=e;botonInstalar.hidden=false});
+window.addEventListener("appinstalled",()=>{solicitudInstalacion=null;botonInstalar.hidden=true});
+botonInstalar.addEventListener("click",async()=>{
+  if(!solicitudInstalacion)return;
+  const prompt=solicitudInstalacion;
+  solicitudInstalacion=null;
+  botonInstalar.disabled=true;
+  try{
+    await prompt.prompt();
+    await prompt.userChoice;
+    botonInstalar.hidden=true;
+  }catch(error){
+    botonInstalar.hidden=true;
+    console.error("No se pudo instalar la aplicación.",error);
+  }finally{
+    botonInstalar.disabled=false;
+  }
+});
+if("serviceWorker" in navigator&&location.protocol!=="file:"){
+  navigator.serviceWorker.register("/service-worker.js",{updateViaCache:"none"}).catch(error=>console.error("No se pudo preparar el acceso instalable.",error));
+}
 armarAcusacion();pintarSosp();pintarChat();
 if(E.resuelto)mostrarVeredicto(E.resuelto);
-api("estado").then(r=>{cfg=r;pintarEstado();pintarPistas()}).catch(()=>{$("#pistas").textContent="No se pudo cargar los peritajes. Revisa que la función esté desplegada."});
+actualizarEstado();
 const _sel=pintarSosp;pintarSosp=function(){_sel();if(cfg.pistas.length)pintarPistas()};

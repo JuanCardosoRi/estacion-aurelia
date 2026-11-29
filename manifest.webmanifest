@@ -1,0 +1,30 @@
+{
+  "name": "El Robo en la Estación Aurelia",
+  "short_name": "Estación Aurelia",
+  "description": "Investiga el robo del vial K-9 en una estación aislada.",
+  "lang": "es",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#eaf3f7",
+  "theme_color": "#eaf3f7",
+  "icons": [
+    {
+      "src": "/assets/icons/aurelia-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icons/aurelia-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icons/aurelia.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

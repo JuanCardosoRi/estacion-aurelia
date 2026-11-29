@@ -5,9 +5,23 @@
 - `index.html`: estructura de la interfaz y puntos de entrada de la aplicación.
 - `assets/css/styles.css`: estilos y diseño adaptable.
 - `assets/js/app.js`: interacción, estado local, interrogatorios y acusación.
+- `manifest.webmanifest` y `service-worker.js`: instalación, icono y recursos esenciales sin conexión.
+- `assets/icons/`: iconos propios para la pantalla de inicio y la pestaña del navegador.
 - `netlify/functions/interrogar.js`: estado del caso y comunicación con Gemini.
 
 La interfaz llama a la función mediante `/.netlify/functions/interrogar`. La función entrega el estado y los peritajes, valida la acusación y consulta el servicio de Gemini para las respuestas de los personajes.
+
+## Instalación en el celular o escritorio
+
+La aplicación ofrece un botón «Instalar juego» cuando el navegador admite la instalación directa. En Android y escritorio, también puede instalarse desde el menú del navegador. En iPhone o iPad, abre el sitio en Safari, pulsa Compartir y selecciona «Añadir a pantalla de inicio». La instalación requiere publicar el sitio por HTTPS.
+
+El manifiesto usa los iconos de `assets/icons/`; el service worker actualiza la interfaz desde la red y conserva sus recursos estáticos para volver a abrirla sin conexión. Los interrogatorios y el envío de acusaciones requieren conexión; las solicitudes a Netlify no se guardan en la caché.
+
+## Peritajes diarios
+
+El caso conserva sus 14 peritajes separados y libera dos por día durante siete días. La lista se define en `PISTAS` dentro de `netlify/functions/interrogar.js`, con dos registros para cada día del 1 al 7. El estado se consulta al abrir la página y se actualiza al volver a la aplicación desde otra pestaña.
+
+Antes de `FECHA_INICIO`, el estado indica que el día 1 está por comenzar, no muestra peritajes y desactiva el interrogatorio y la acusación.
 
 ## Configuración
 

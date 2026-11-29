@@ -4,8 +4,8 @@ Lista de ideas; no implica que estén implementadas ni comprometidas para una ve
 
 ## Prioridad alta
 
-- Sustituir el día de prueba forzado por una opción de configuración de Netlify para alternar entre modo de prueba y calendario normal.
-- Añadir pruebas para el estado del caso, el límite diario de preguntas y las siete respuestas de la acusación.
+- Hacer configurable desde Netlify el modo de prueba, que ahora requiere cambiar manualmente el valor `forzado` y restaurarlo a cero para publicar.
+- Añadir pruebas para el estado del caso, la distribución equilibrada de dos peritajes diarios, el límite de preguntas y las siete respuestas de la acusación.
 - Mostrar errores de conexión y de Gemini en la interfaz con una opción clara para volver a intentar.
 
 ## Prioridad media

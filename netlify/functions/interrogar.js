@@ -5,17 +5,17 @@ const MODELOS = [process.env.GEMINI_MODEL, "gemini-3.8-flash", "gemini-3.6-flash
 const PISTAS = [
   { d: 1, h: "03:18", t: "La puerta externa del Sector B se abrió con la tarjeta maestra de la Dra. Valeria." },
   { d: 1, h: "03:00", t: "La bomba de infusión de la enfermería registra suero continuo de 03:00 a 04:15, sin desconexiones." },
-  { d: 1, h: "03:40", t: "La bóveda se abrió desde adentro a las 03:40. Las cámaras del Sector B estaban apagadas por la tormenta." },
+  { d: 2, h: "03:40", t: "La bóveda se abrió desde adentro a las 03:40. Las cámaras del Sector B estaban apagadas por la tormenta." },
   { d: 2, h: "03:40", t: "Se liberó gas trazador UV al abrirse la bóveda. Ninguno de los 5 sospechosos tiene rastros en las manos." },
-  { d: 2, h: "03:02", t: "La cabina de Julián registra salida a las 03:02 y regreso a las 03:47. La de Nadia tiene el sensor sin batería desde las 00:30." },
-  { d: 2, h: "02:10", t: "El hangar registra el ingreso de Elías a las 02:10. No hay registro de salida hasta las 04:40." },
-  { d: 3, h: "03:40", t: "El escáner de retina aceptó una lectura plana, sin parpadeo ni variación de pupila." },
-  { d: 3, h: "03:38", t: "El cerrojo de la puerta externa del Sector B registró un cierre incompleto a las 03:38 (no encastró)." },
-  { d: 4, h: "03:22", t: "Del servidor del Sector B se recuperó una sesión del usuario 'jvance' (03:22-03:36) que borró registros de compilación. Nada de la bóveda." },
-  { d: 4, h: "ayer", t: "Hay 14 primeros planos de la Dra. Valeria de la rueda de prensa. La cámara con lente macro de mayor resolución está en el inventario de Logística." },
-  { d: 5, h: "03:55", t: "El sensor del comedor detectó una caída brusca de temperatura sobre la mesada a las 03:55. La cámara del comedor estuvo sin imagen de 03:50 a 04:05." },
-  { d: 5, h: "06:00", t: "El manifiesto del helicóptero pide una hielera con gel refrigerante para el vuelo de las 06:00, a nombre de Logística y marcada 'inspeccionada' sin inspección." },
-  { d: 6, h: "inventario", t: "Faltan del almacén de Logística unos guantes térmicos industriales. Del comedor falta un termo de acero con las iniciales E.B. (Elías Brandt)." },
+  { d: 3, h: "03:02", t: "La cabina de Julián registra salida a las 03:02 y regreso a las 03:47. La de Nadia tiene el sensor sin batería desde las 00:30." },
+  { d: 3, h: "02:10", t: "El hangar registra el ingreso de Elías a las 02:10. No hay registro de salida hasta las 04:40." },
+  { d: 4, h: "03:40", t: "El escáner de retina aceptó una lectura plana, sin parpadeo ni variación de pupila." },
+  { d: 4, h: "03:38", t: "El cerrojo de la puerta externa del Sector B registró un cierre incompleto a las 03:38 (no encastró)." },
+  { d: 5, h: "03:22", t: "Del servidor del Sector B se recuperó una sesión del usuario 'jvance' (03:22-03:36) que borró registros de compilación. Nada de la bóveda." },
+  { d: 5, h: "ayer", t: "Hay 14 primeros planos de la Dra. Valeria de la rueda de prensa. La cámara con lente macro de mayor resolución está en el inventario de Logística." },
+  { d: 6, h: "03:55", t: "El sensor del comedor detectó una caída brusca de temperatura sobre la mesada a las 03:55. La cámara del comedor estuvo sin imagen de 03:50 a 04:05." },
+  { d: 6, h: "06:00", t: "El manifiesto del helicóptero pide una hielera con gel refrigerante para el vuelo de las 06:00, a nombre de Logística y marcada 'inspeccionada' sin inspección." },
+  { d: 7, h: "inventario", t: "Faltan del almacén de Logística unos guantes térmicos industriales. Del comedor falta un termo de acero con las iniciales E.B. (Elías Brandt)." },
   { d: 7, h: "12 días", t: "El enlace satelital muestra mensajes cifrados desde la terminal de Logística hacia un dominio externo: 'helixcryo'." },
 ];
 
@@ -58,7 +58,7 @@ function diaActual() {
   const hoy = new Date(Date.now() - 5 * 3600 * 1000);
   const ini = new Date(FECHA_INICIO + "T00:00:00Z");
   const hoyUTC = Date.UTC(hoy.getUTCFullYear(), hoy.getUTCMonth(), hoy.getUTCDate());
-  return Math.max(1, Math.floor((hoyUTC - ini.getTime()) / 86400000) + 1);
+  return Math.max(0, Math.floor((hoyUTC - ini.getTime()) / 86400000) + 1);
 }
 
 function limpiarHistorial(h) {
@@ -114,11 +114,12 @@ exports.handler = async (event) => {
     const dia = diaActual();
     if (body.accion === "estado") {
       return jsonOk({
-        dia, diasTotales: DIAS_TOTALES, preguntasPorDia: PREGUNTAS_POR_DIA,
+        dia, fechaInicio: FECHA_INICIO, diasTotales: DIAS_TOTALES, preguntasPorDia: PREGUNTAS_POR_DIA,
         pistas: PISTAS.filter((p) => p.d <= dia).map((p) => ({ h: p.h, t: p.t })),
         selladas: PISTAS.filter((p) => p.d > dia).map((p) => p.d),
       });
     }
+    if (dia < 1) return jsonOk({ error: `El caso inicia el ${FECHA_INICIO}.` });
     if (body.accion === "acusar") {
       const a = body.acusacion || {};
       const aciertos = Object.keys(SOLUCION).filter((k) => a[k] === SOLUCION[k]).length;

@@ -11,3 +11,5 @@
 - Se mejoró el diseño para teléfonos: paneles y formularios ajustados, campos cómodos para pantallas táctiles, controles de acusación en una columna y diálogo adaptable.
 - Se implementó el cambio funcional entre las pestañas de peritajes y libreta.
 - Se desactivó el día de prueba forzado: el juego comienza en el día 1 el 29 de noviembre de 2026 y avanza según la fecha de Colombia.
+- Se distribuyeron los 14 peritajes originales de forma equilibrada: dos por día durante los siete días del caso.
+- Se añadió instalación como aplicación web con iconos propios, botón de instalación y caché de la interfaz para uso sin conexión.

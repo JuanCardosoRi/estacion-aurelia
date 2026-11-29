@@ -21,6 +21,14 @@ La función espera solicitudes `POST`. La interfaz ya usa ese método; revisa qu
 
 El modo de prueba de día forzado está desactivado (`const forzado = 0`). El calendario inicia el 29 de noviembre de 2026, según `FECHA_INICIO` en `netlify/functions/interrogar.js`, y calcula el día usando la hora de Colombia (UTC-5). Para probar todos los peritajes temporalmente, se puede cambiar el día forzado a un valor entre 1 y 7; antes de publicar, restaurarlo a `0`.
 
+## No aparecen dos peritajes nuevos en un día
+
+El calendario reparte los 14 peritajes en dos por día durante siete días. Comprueba que Netlify desplegó la versión actual de `netlify/functions/interrogar.js`, que `forzado` sigue en `0` y que la fecha del sitio corresponde al día esperado en Colombia (UTC-5).
+
+## El caso indica que aún no comienza
+
+Antes del 29 de noviembre de 2026, el estado «Día 1 por iniciar» es esperado: no se liberan peritajes ni se aceptan interrogatorios o acusaciones antes de `FECHA_INICIO`. Desde el día de inicio, comprueba la fecha local de Colombia (UTC-5) y que la función de Netlify esté desplegada.
+
 ## Se perdieron conversaciones o notas
 
 Las conversaciones, notas e intentos se guardan en el almacenamiento local del navegador, no en Netlify. Los datos no se comparten entre navegadores o dispositivos. El botón «Reiniciar» borra el estado guardado para esta aplicación.
@@ -36,3 +44,11 @@ La versión anterior podía mostrar `ReferenceError: tab is not defined`, porque
 ## En el celular aparece desplazamiento horizontal o controles cortados
 
 La hoja de estilos actual adapta la cuadrícula, los formularios, las tarjetas de sospechosos, la acusación y el diálogo a pantallas de hasta 640 px. Comprueba que se publicó `assets/css/styles.css` junto con `index.html`; si el problema continúa, recarga sin caché y verifica nuevamente con el zoom del navegador al 100 %. La revisión en emuladores no reemplaza la comprobación en dispositivos físicos, especialmente con el teclado virtual abierto.
+
+## No aparece «Instalar juego» o no puedo añadirlo a la pantalla de inicio
+
+Confirma que el sitio está publicado por HTTPS y que `manifest.webmanifest`, `service-worker.js` y `assets/icons/` están desplegados en la raíz correcta del sitio. En Android y escritorio, prueba el botón de instalación si aparece o usa la opción de instalación del menú del navegador. En iPhone o iPad, abre el enlace en Safari y usa Compartir > «Añadir a pantalla de inicio»; iOS no siempre muestra un botón automático de instalación.
+
+## La aplicación instalada sigue mostrando la versión anterior
+
+Cierra y vuelve a abrir la aplicación para que el navegador actualice el service worker. Si no cambia, elimina el acceso instalado, vuelve a cargar el sitio publicado y añádelo de nuevo. El service worker almacena solo la interfaz y los iconos; interrogar y acusar sigue necesitando conexión.
