@@ -14,20 +14,32 @@ const OPC={
   motivo:["¿Cuál fue el motivo?",{helix:"Venderlo a una empresa externa",venganza:"Vengarse de la directora",error:"Tapar un error propio",deuda:"Pagar una deuda de juego"}],
   escape:["¿Cómo pensaba sacarlo?",{helicoptero:"En el helicóptero de suministros",lancha:"En una lancha",enlace:"Transmitirlo por el enlace satelital",quedarse:"Esperar a que termine la investigación"}]
 };
+const CUPONES=[
+  {id:"cafe",titulo:"Una pausa con café",descripcion:"Tómate un café y envíame una foto de la taza. No hace falta que salgas en la foto."},
+  {id:"serenata",titulo:"Concierto privado",descripcion:"Envíame un audio cantando a grito herido una canción que te guste, solo si te sientes cómoda."},
+  {id:"paseo",titulo:"Paseo con palabra secreta",descripcion:"Envíame un video corto caminando por un lugar seguro y tranquilo y di una palabra acordada, solo si te nace. También puedes cambiar el reto por contarme un chiste que te haga reír."}
+];
 const MAX_INTENTOS=5, KEY="aurelia_v2";
 const $=s=>document.querySelector(s);
-let cfg={dia:1,fechaInicio:"2026-11-29",diasTotales:7,preguntasPorDia:15,pistas:[],selladas:[]};
+let cfg={dia:1,fechaInicio:"2026-11-29",diasTotales:7,preguntasPorDia:15,pistas:[],selladas:[],cupones:[]};
 let E=cargar(), actual="valeria";
 
 function tab(i){
-  const peritajes=i===1;
-  $("#t1").setAttribute("aria-selected",peritajes);
-  $("#t2").setAttribute("aria-selected",!peritajes);
-  $("#pistas").hidden=!peritajes;
-  $("#notasbox").hidden=peritajes;
+  const tabs=["#t1","#t2","#t3"];
+  const panels=["#pistas","#notasbox","#cupones"];
+  tabs.forEach((selector,index)=>$(selector).setAttribute("aria-selected",index+1===i));
+  panels.forEach((selector,index)=>$(selector).hidden=index+1!==i);
 }
 
-function cargar(){try{return Object.assign({h:{},notas:"",usadas:{dia:0,n:0},intentos:0,resuelto:null},JSON.parse(localStorage.getItem(KEY)||"{}"))}catch{return{h:{},notas:"",usadas:{dia:0,n:0},intentos:0,resuelto:null}}}
+function cargar(){
+  const inicial={h:{},notas:"",usadas:{dia:0,n:0},intentos:0,resuelto:null,cupones:[],peritajesExtra:[]};
+  try{
+    const estado=Object.assign(inicial,JSON.parse(localStorage.getItem(KEY)||"{}"));
+    estado.cupones=Array.isArray(estado.cupones)?estado.cupones:[];
+    estado.peritajesExtra=Array.isArray(estado.peritajesExtra)?estado.peritajesExtra:[];
+    return estado;
+  }catch{return inicial}
+}
 function guardar(){try{localStorage.setItem(KEY,JSON.stringify(E))}catch{}}
 async function api(accion,datos={}){
   const r=await fetch("/.netlify/functions/interrogar",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({accion,...datos})});
@@ -36,7 +48,7 @@ async function api(accion,datos={}){
 async function actualizarEstado(){
   try{
     cfg=await api("estado");
-    pintarEstado();pintarPistas();
+    pintarEstado();pintarPistas();pintarCupones();
   }catch(error){
     $("#pistas").textContent="No se pudo cargar los peritajes. Revisa que la función esté desplegada.";
     console.error("No se pudo actualizar el estado del caso.",error);
@@ -79,13 +91,60 @@ function pintarEstado(){
 }
 function pintarPistas(){
   const c=$("#pistas");c.innerHTML="";
-  cfg.pistas.forEach((p,i)=>{const d=document.createElement("div");d.className="pista";
-    const h=document.createElement("div");h.className="h";h.textContent=`Peritaje ${i+1} · ${p.h}`;
+  const disponibles=new Map();
+  [...cfg.pistas,...E.peritajesExtra].forEach(p=>disponibles.set(p.id,p));
+  [...disponibles.values()].sort((a,b)=>Number(a.id.slice(1))-Number(b.id.slice(1))).forEach(p=>{const d=document.createElement("div");d.className="pista";
+    const numero=Number(p.id.slice(1));
+    const h=document.createElement("div");h.className="h";h.textContent=`Peritaje ${numero} · ${p.h}`;
     const t=document.createElement("div");t.textContent=p.t;
     const b=document.createElement("button");b.textContent="Mostrar a "+SOSP[actual].n.split(" ").slice(-2)[0];
-    b.onclick=()=>enviar(`Le presento el Peritaje ${i+1}: "${p.t}" ¿Cómo lo explica?`);
+    b.onclick=()=>enviar(`Le presento el Peritaje ${numero}: "${p.t}" ¿Cómo lo explica?`);
     d.append(h,t,b);c.appendChild(d)});
-  cfg.selladas.forEach(dia=>{const d=document.createElement("div");d.className="pista sellada";d.textContent=`🔒 Peritaje sellado. Llega el día ${dia}.`;c.appendChild(d)});
+  const diasSellados=[...cfg.selladas];
+  E.peritajesExtra.forEach(p=>{
+    const indice=diasSellados.indexOf(p.d);
+    if(indice>=0)diasSellados.splice(indice,1);
+  });
+  diasSellados.forEach(dia=>{const d=document.createElement("div");d.className="pista sellada";d.textContent=`🔒 Peritaje sellado. Llega el día ${dia}.`;c.appendChild(d)});
+}
+function pintarCupones(){
+  const c=$("#cupones");c.innerHTML="";
+  const intro=document.createElement("p");
+  intro.textContent="Cumple un reto, comparte la prueba en privado y canjea el cupón para adelantar un peritaje. El canje funciona por confianza; el juego no guarda tus fotos, audios ni videos.";
+  c.appendChild(intro);
+  CUPONES.forEach(cupon=>{
+    const asignado=cfg.cupones.find(item=>item.id===cupon.id);
+    const pistaId=asignado&&asignado.pistaId;
+    const numero=pistaId?Number(pistaId.slice(1)):0;
+    const yaLiberado=cfg.pistas.some(p=>p.id===pistaId);
+    const yaCanjeado=E.cupones.includes(cupon.id);
+    const tarjeta=document.createElement("article");tarjeta.className="cupon";
+    const titulo=document.createElement("h3");titulo.textContent=cupon.titulo;
+    const descripcion=document.createElement("p");descripcion.textContent=cupon.descripcion;
+    const estado=document.createElement("small");estado.className="estadoCupon";
+    estado.textContent=yaCanjeado?`Cupón canjeado · Peritaje ${numero}.`:yaLiberado?`El peritaje ${numero} ya está disponible por calendario.`:`Premio: Peritaje ${numero} antes de su día.`;
+    const boton=document.createElement("button");
+    boton.textContent=yaCanjeado?"Canjeado":yaLiberado?"Ya disponible":"Ya cumplí, canjear";
+    boton.disabled=cfg.dia<1||yaCanjeado||yaLiberado||!asignado;
+    boton.onclick=()=>canjearCupon(cupon,boton);
+    tarjeta.append(titulo,descripcion,estado,boton);c.appendChild(tarjeta);
+  });
+}
+async function canjearCupon(cupon,boton){
+  if(cfg.dia<1||E.cupones.includes(cupon.id))return;
+  boton.disabled=true;
+  try{
+    const resultado=await api("canjear",{cupon:cupon.id});
+    if(resultado.error)throw new Error(resultado.error);
+    if(!resultado.pista)throw new Error("No se encontró el peritaje asociado al cupón.");
+    if(!E.peritajesExtra.some(p=>p.id===resultado.pista.id))E.peritajesExtra.push(resultado.pista);
+    E.cupones.push(cupon.id);
+    guardar();pintarPistas();pintarCupones();
+    alert(`Cupón canjeado. Se adelantó el Peritaje ${resultado.pista.id.slice(1)}.`);
+  }catch(error){
+    boton.disabled=false;
+    alert("No se pudo canjear el cupón: "+error.message);
+  }
 }
 async function enviar(texto){
   texto=texto.trim();if(!texto)return;
@@ -95,7 +154,7 @@ async function enviar(texto){
   const h=E.h[t]=E.h[t]||[];const previo=h.slice();
   h.push({role:"user",parts:[{text:texto}]});E.usadas.n++;guardar();pintarEstado();pintarChat();
   try{
-    const r=await api("interrogar",{testigo:t,historial:previo,mensaje:texto});
+    const r=await api("interrogar",{testigo:t,historial:previo,mensaje:texto,cupones:E.cupones});
     if(r.error)throw new Error(r.error);
     h.push({role:"model",parts:[{text:r.respuesta||"El testigo guarda silencio."}]});
   }catch(err){

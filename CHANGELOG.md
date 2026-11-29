@@ -13,3 +13,5 @@
 - Se desactivó el día de prueba forzado: el juego comienza en el día 1 el 29 de noviembre de 2026 y avanza según la fecha de Colombia.
 - Se distribuyeron los 14 peritajes originales de forma equilibrada: dos por día durante los siete días del caso.
 - Se añadió instalación como aplicación web con iconos propios, botón de instalación y caché de la interfaz para uso sin conexión.
+- Se añadió la pestaña de cupones con tres retos voluntarios que adelantan peritajes y un apartado de dinámica consultable durante el juego.
+- Se renombró la aplicación «Encontrándonos» y se simplificó su icono a una lupa con un corazón.

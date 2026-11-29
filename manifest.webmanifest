@@ -1,7 +1,7 @@
 {
-  "name": "El Robo en la Estación Aurelia",
-  "short_name": "Estación Aurelia",
-  "description": "Investiga el robo del vial K-9 en una estación aislada.",
+  "name": "Encontrándonos",
+  "short_name": "Encontrándonos",
+  "description": "Una investigación en pareja: El Robo en la Estación Aurelia.",
   "lang": "es",
   "start_url": "/",
   "scope": "/",

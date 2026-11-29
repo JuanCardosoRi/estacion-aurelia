@@ -6,7 +6,7 @@
 - `assets/css/styles.css`: estilos y diseño adaptable.
 - `assets/js/app.js`: interacción, estado local, interrogatorios y acusación.
 - `manifest.webmanifest` y `service-worker.js`: instalación, icono y recursos esenciales sin conexión.
-- `assets/icons/`: iconos propios para la pantalla de inicio y la pestaña del navegador.
+- `assets/icons/`: icono de lupa y corazón usado en la cabecera, la pantalla de inicio y la pestaña del navegador.
 - `netlify/functions/interrogar.js`: estado del caso y comunicación con Gemini.
 
 La interfaz llama a la función mediante `/.netlify/functions/interrogar`. La función entrega el estado y los peritajes, valida la acusación y consulta el servicio de Gemini para las respuestas de los personajes.
@@ -23,6 +23,12 @@ El caso conserva sus 14 peritajes separados y libera dos por día durante siete 
 
 Antes de `FECHA_INICIO`, el estado indica que el día 1 está por comenzar, no muestra peritajes y desactiva el interrogatorio y la acusación.
 
+## Cupones de pareja
+
+La pestaña «Cupones» ofrece tres retos voluntarios. Al canjear uno se adelanta un peritaje asignado: el cierre incompleto de la puerta, el inventario de la cámara macro o los mensajes a Helix Cryo. Si ese peritaje ya se liberó por calendario, el cupón deja de ser necesario.
+
+La prueba se comparte por el canal privado que la pareja elija; la aplicación no recibe ni guarda fotos, audios o videos. Solo guarda localmente qué cupones se canjearon y el peritaje adelantado, en el navegador de ese dispositivo. No hay verificación automática ni sincronización entre dispositivos.
+
 ## Configuración
 
 En las variables de entorno del sitio Netlify:
@@ -31,6 +37,10 @@ En las variables de entorno del sitio Netlify:
 - `GEMINI_MODEL` es opcional; permite elegir el modelo principal. La función mantiene modelos alternativos configurados en el código.
 
 La fecha de inicio es el 29 de noviembre de 2026. La fecha, la cantidad de días y las preguntas por día están configuradas en `netlify/functions/interrogar.js`; el modo normal calcula el día del caso según la fecha de Colombia (UTC-5). El almacenamiento del navegador conserva conversaciones, notas, intentos y resultado en la clave `aurelia_v2`.
+
+## Dinámica del juego
+
+El botón «Dinámica» abre las instrucciones del juego cuando se necesiten: calendario, preguntas, cupones y acusación. Mantener ese diálogo en `index.html` actualizado junto con las reglas del caso.
 
 ## Cambios y mantenimiento
 

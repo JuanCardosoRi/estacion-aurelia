@@ -25,6 +25,12 @@ El modo de prueba de día forzado está desactivado (`const forzado = 0`). El ca
 
 El calendario reparte los 14 peritajes en dos por día durante siete días. Comprueba que Netlify desplegó la versión actual de `netlify/functions/interrogar.js`, que `forzado` sigue en `0` y que la fecha del sitio corresponde al día esperado en Colombia (UTC-5).
 
+## Los cupones no aparecen o no adelantan un peritaje
+
+Abre la pestaña «Cupones» después de cargar el estado del caso. Antes del día de inicio no se pueden canjear. Cada cupón adelanta un peritaje específico y se puede usar una sola vez en ese navegador; si el calendario ya liberó ese peritaje, aparece como disponible y el cupón deja de ser necesario. Si falla el canje, revisa la función Netlify y vuelve a intentarlo con conexión.
+
+Los archivos de prueba no se envían a la aplicación. Compártelos con tu pareja mediante el canal privado que ya utilicen; solo el estado del cupón queda en el almacenamiento local de ese dispositivo.
+
 ## El caso indica que aún no comienza
 
 Antes del 29 de noviembre de 2026, el estado «Día 1 por iniciar» es esperado: no se liberan peritajes ni se aceptan interrogatorios o acusaciones antes de `FECHA_INICIO`. Desde el día de inicio, comprueba la fecha local de Colombia (UTC-5) y que la función de Netlify esté desplegada.

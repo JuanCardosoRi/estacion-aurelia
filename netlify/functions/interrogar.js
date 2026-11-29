@@ -3,21 +3,22 @@ const PREGUNTAS_POR_DIA = 15;
 const DIAS_TOTALES = 7;
 const MODELOS = [process.env.GEMINI_MODEL, "gemini-3.8-flash", "gemini-3.6-flash"].filter(Boolean);
 const PISTAS = [
-  { d: 1, h: "03:18", t: "La puerta externa del Sector B se abrió con la tarjeta maestra de la Dra. Valeria." },
-  { d: 1, h: "03:00", t: "La bomba de infusión de la enfermería registra suero continuo de 03:00 a 04:15, sin desconexiones." },
-  { d: 2, h: "03:40", t: "La bóveda se abrió desde adentro a las 03:40. Las cámaras del Sector B estaban apagadas por la tormenta." },
-  { d: 2, h: "03:40", t: "Se liberó gas trazador UV al abrirse la bóveda. Ninguno de los 5 sospechosos tiene rastros en las manos." },
-  { d: 3, h: "03:02", t: "La cabina de Julián registra salida a las 03:02 y regreso a las 03:47. La de Nadia tiene el sensor sin batería desde las 00:30." },
-  { d: 3, h: "02:10", t: "El hangar registra el ingreso de Elías a las 02:10. No hay registro de salida hasta las 04:40." },
-  { d: 4, h: "03:40", t: "El escáner de retina aceptó una lectura plana, sin parpadeo ni variación de pupila." },
-  { d: 4, h: "03:38", t: "El cerrojo de la puerta externa del Sector B registró un cierre incompleto a las 03:38 (no encastró)." },
-  { d: 5, h: "03:22", t: "Del servidor del Sector B se recuperó una sesión del usuario 'jvance' (03:22-03:36) que borró registros de compilación. Nada de la bóveda." },
-  { d: 5, h: "ayer", t: "Hay 14 primeros planos de la Dra. Valeria de la rueda de prensa. La cámara con lente macro de mayor resolución está en el inventario de Logística." },
-  { d: 6, h: "03:55", t: "El sensor del comedor detectó una caída brusca de temperatura sobre la mesada a las 03:55. La cámara del comedor estuvo sin imagen de 03:50 a 04:05." },
-  { d: 6, h: "06:00", t: "El manifiesto del helicóptero pide una hielera con gel refrigerante para el vuelo de las 06:00, a nombre de Logística y marcada 'inspeccionada' sin inspección." },
-  { d: 7, h: "inventario", t: "Faltan del almacén de Logística unos guantes térmicos industriales. Del comedor falta un termo de acero con las iniciales E.B. (Elías Brandt)." },
-  { d: 7, h: "12 días", t: "El enlace satelital muestra mensajes cifrados desde la terminal de Logística hacia un dominio externo: 'helixcryo'." },
+  { id: "p01", d: 1, h: "03:18", t: "La puerta externa del Sector B se abrió con la tarjeta maestra de la Dra. Valeria." },
+  { id: "p02", d: 1, h: "03:00", t: "La bomba de infusión de la enfermería registra suero continuo de 03:00 a 04:15, sin desconexiones." },
+  { id: "p03", d: 2, h: "03:40", t: "La bóveda se abrió desde adentro a las 03:40. Las cámaras del Sector B estaban apagadas por la tormenta." },
+  { id: "p04", d: 2, h: "03:40", t: "Se liberó gas trazador UV al abrirse la bóveda. Ninguno de los 5 sospechosos tiene rastros en las manos." },
+  { id: "p05", d: 3, h: "03:02", t: "La cabina de Julián registra salida a las 03:02 y regreso a las 03:47. La de Nadia tiene el sensor sin batería desde las 00:30." },
+  { id: "p06", d: 3, h: "02:10", t: "El hangar registra el ingreso de Elías a las 02:10. No hay registro de salida hasta las 04:40." },
+  { id: "p07", d: 4, h: "03:40", t: "El escáner de retina aceptó una lectura plana, sin parpadeo ni variación de pupila." },
+  { id: "p08", d: 4, h: "03:38", t: "El cerrojo de la puerta externa del Sector B registró un cierre incompleto a las 03:38 (no encastró)." },
+  { id: "p09", d: 5, h: "03:22", t: "Del servidor del Sector B se recuperó una sesión del usuario 'jvance' (03:22-03:36) que borró registros de compilación. Nada de la bóveda." },
+  { id: "p10", d: 5, h: "ayer", t: "Hay 14 primeros planos de la Dra. Valeria de la rueda de prensa. La cámara con lente macro de mayor resolución está en el inventario de Logística." },
+  { id: "p11", d: 6, h: "03:55", t: "El sensor del comedor detectó una caída brusca de temperatura sobre la mesada a las 03:55. La cámara del comedor estuvo sin imagen de 03:50 a 04:05." },
+  { id: "p12", d: 6, h: "06:00", t: "El manifiesto del helicóptero pide una hielera con gel refrigerante para el vuelo de las 06:00, a nombre de Logística y marcada 'inspeccionada' sin inspección." },
+  { id: "p13", d: 7, h: "inventario", t: "Faltan del almacén de Logística unos guantes térmicos industriales. Del comedor falta un termo de acero con las iniciales E.B. (Elías Brandt)." },
+  { id: "p14", d: 7, h: "12 días", t: "El enlace satelital muestra mensajes cifrados desde la terminal de Logística hacia un dominio externo: 'helixcryo'." },
 ];
+const CUPONES = { cafe: "p08", serenata: "p10", paseo: "p14" };
 
 const SOLUCION = { culpable: "nadia", entrada: "puerta", retina: "foto", uv: "guantes", escondite: "termo", motivo: "helix", escape: "helicoptero" };
 const RECOMPENSA = "Reconstrucción impecable, Dra. Fiscal: Nadia entró por la puerta que Julián dejó mal cerrada, engañó el escáner con una foto macro de los ojos de Valeria, evitó el gas UV con guantes térmicos, escondió el vial en el termo de Elías para sacarlo en el helicóptero y vendérselo a Helix Cryo. 💛 Recompensa desbloqueada: una cita sorpresa completa cuando regrese a casa (tú eliges el restaurante y el plan, yo me encargo de todo).";
@@ -74,12 +75,13 @@ function limpiarHistorial(h) {
   return out.slice(-24);
 }
 
-async function interrogar({ testigo, historial, mensaje }, dia) {
+async function interrogar({ testigo, historial, mensaje, cupones }, dia) {
   const API_KEY = process.env.GEMINI_API_KEY;
   if (!API_KEY) return { respuesta: "Error técnico: falta la variable GEMINI_API_KEY en Netlify." };
   if (!PERSONAJES[testigo] || typeof mensaje !== "string" || !mensaje.trim()) return { respuesta: "El testigo no entendió la pregunta." };
 
-  const liberadas = PISTAS.filter((p) => p.d <= dia).map((p, i) => `(${p.h}) ${p.t}`).join(" | ");
+  const pistasExtra = (Array.isArray(cupones) ? cupones : []).map((id) => CUPONES[id]).filter(Boolean);
+  const liberadas = PISTAS.filter((p) => p.d <= dia || pistasExtra.includes(p.id)).map((p) => `(${p.h}) ${p.t}`).join(" | ");
   const system = `${PERSONAJES[testigo]}
 CASO: Estación científica Aurelia (Patagonia), aislada por tormenta. A las 03:40 desapareció el vial del Isótopo K-9 de la bóveda del Sector B. Sospechosos: Valeria Solís, Julián Vance, Nadia Kovalenko, Tomás Ibarra, Elías Brandt.
 PERITAJES OFICIALES YA CONOCIDOS (hechos reales, no los contradigas; reacciona si la Fiscal te los presenta): ${liberadas}
@@ -115,11 +117,18 @@ exports.handler = async (event) => {
     if (body.accion === "estado") {
       return jsonOk({
         dia, fechaInicio: FECHA_INICIO, diasTotales: DIAS_TOTALES, preguntasPorDia: PREGUNTAS_POR_DIA,
-        pistas: PISTAS.filter((p) => p.d <= dia).map((p) => ({ h: p.h, t: p.t })),
+        pistas: PISTAS.filter((p) => p.d <= dia).map(({ id, h, t }) => ({ id, h, t })),
         selladas: PISTAS.filter((p) => p.d > dia).map((p) => p.d),
+        cupones: Object.entries(CUPONES).map(([id, pistaId]) => ({ id, pistaId })),
       });
     }
     if (dia < 1) return jsonOk({ error: `El caso inicia el ${FECHA_INICIO}.` });
+    if (body.accion === "canjear") {
+      const pistaId = CUPONES[body.cupon];
+      const pista = PISTAS.find((p) => p.id === pistaId);
+      if (!pista) return jsonOk({ error: "El cupón no es válido." });
+      return jsonOk({ pista: { id: pista.id, d: pista.d, h: pista.h, t: pista.t } });
+    }
     if (body.accion === "acusar") {
       const a = body.acusacion || {};
       const aciertos = Object.keys(SOLUCION).filter((k) => a[k] === SOLUCION[k]).length;
