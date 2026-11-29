@@ -2,6 +2,11 @@
 
 ## [Sin publicar]
 
+### Correcciones
+
+- Se limitó el tiempo de espera de cada modelo de Gemini para evitar que una consulta lenta agote el límite de ejecución de Netlify y produzca un HTTP 502. Si todos los modelos fallan, la función responde con un error 503 explícito y el juego conserva la pregunta para reintentar.
+- Se documentó el diagnóstico y la recuperación de los errores HTTP 502 y `Sandbox.Timedout` al interrogar.
+
 ### Mejoras
 
 - Se separaron la estructura HTML, los estilos y la lógica del navegador en archivos independientes.

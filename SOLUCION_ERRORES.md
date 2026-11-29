@@ -13,6 +13,12 @@
 - Si Gemini rechaza la solicitud, verifica que la clave sea válida y que `GEMINI_MODEL`, si está definido, sea un modelo disponible para esa clave. La función intenta también los modelos alternativos declarados en `netlify/functions/interrogar.js`.
 - Si aparece un error de conexión, revisa la disponibilidad de Netlify y de Gemini, y vuelve a intentar cuando se restablezca el servicio.
 
+## Al interrogar aparece «HTTP 502» o «Sandbox.Timedout»
+
+La función puede agotar el límite de ejecución de Netlify mientras espera una respuesta de Gemini. La versión actual limita a 7 segundos cada intento y devuelve un error `503` si ningún modelo responde, en lugar de dejar que la función llegue al límite de 30 segundos. La interfaz muestra el motivo y conserva la pregunta para reintentar sin descontarla.
+
+Después de publicar el arreglo, vuelve a cargar el juego y prueba otra vez. Si el aviso persiste, revisa los registros de la función en Netlify y confirma que `GEMINI_API_KEY` sea válida, que tenga cuota disponible y que el servicio de Gemini esté operativo. Un `503` indica que la función alcanzó a responder, pero Gemini no contestó a tiempo o rechazó todos los modelos configurados; un `502` persistente puede indicar que Netlify sigue ejecutando una versión anterior o que ocurrió otro fallo de plataforma.
+
 ## La función responde «Method Not Allowed»
 
 La función espera solicitudes `POST`. La interfaz ya usa ese método; revisa que no haya una ruta intermedia, proxy o integración que cambie el método.

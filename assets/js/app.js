@@ -43,7 +43,9 @@ function cargar(){
 function guardar(){try{localStorage.setItem(KEY,JSON.stringify(E))}catch{}}
 async function api(accion,datos={}){
   const r=await fetch("/.netlify/functions/interrogar",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({accion,...datos})});
-  if(!r.ok)throw new Error("HTTP "+r.status);return r.json();
+  let resultado={};
+  try{resultado=await r.json()}catch(error){if(r.ok)throw error}
+  if(!r.ok)throw new Error(resultado.error||"HTTP "+r.status);return resultado;
 }
 async function actualizarEstado(){
   try{
@@ -159,7 +161,9 @@ async function enviar(texto){
     h.push({role:"model",parts:[{text:r.respuesta||"El testigo guarda silencio."}]});
   }catch(err){
     h.pop();E.usadas.n--;
-    alert("No se pudo interrogar: "+err.message);
+    $("#q").value=texto;$("#q").focus();
+    const detalle=err instanceof TypeError?"No hay conexión con el servidor del juego. Revisa tu conexión e inténtalo de nuevo.":err.message;
+    alert("No se pudo interrogar: "+detalle);
   }
   guardar();btn.disabled=false;btn.textContent="Interrogar";pintarEstado();pintarChat();
 }

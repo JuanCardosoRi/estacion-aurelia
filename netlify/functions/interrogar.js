@@ -1,7 +1,8 @@
 const FECHA_INICIO = "2026-11-29";
 const PREGUNTAS_POR_DIA = 15;
 const DIAS_TOTALES = 7;
-const MODELOS = [process.env.GEMINI_MODEL, "gemini-3.8-flash", "gemini-3.6-flash"].filter(Boolean);
+const MODELOS = [...new Set([process.env.GEMINI_MODEL, "gemini-3.8-flash", "gemini-3.6-flash"].filter(Boolean))];
+const TIEMPO_LIMITE_GEMINI_MS = 7000;
 const PISTAS = [
   { id: "p01", d: 1, h: "03:18", t: "La puerta externa del Sector B se abrió con la tarjeta maestra de la Dra. Valeria." },
   { id: "p02", d: 1, h: "03:00", t: "La bomba de infusión de la enfermería registra suero continuo de 03:00 a 04:15, sin desconexiones." },
@@ -90,10 +91,13 @@ REGLAS: responde siempre en español, en primera persona, máximo 4 líneas, sin
   const contents = [...limpiarHistorial(historial), { role: "user", parts: [{ text: mensaje.slice(0, 800) }] }];
   let ultimoError = "";
   for (const modelo of MODELOS) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), TIEMPO_LIMITE_GEMINI_MS);
     try {
       const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent`, {
         method: "POST",
         headers: { "Content-Type": "application/json", "x-goog-api-key": API_KEY },
+        signal: controller.signal,
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: system }] },
           contents,
@@ -104,9 +108,14 @@ REGLAS: responde siempre en español, en primera persona, máximo 4 líneas, sin
       if (data.error) { ultimoError = `${modelo}: ${data.error.message}`; continue; }
       const texto = data.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("").trim();
       return { respuesta: texto || "El testigo guarda silencio y te sostiene la mirada." };
-    } catch (e) { ultimoError = `${modelo}: ${e.message}`; }
+    } catch (e) {
+      ultimoError = `${modelo}: ${controller.signal.aborted ? "tiempo de espera agotado" : e.message}`;
+    } finally {
+      clearTimeout(timeout);
+    }
   }
-  return { respuesta: `Error de Gemini API (${ultimoError}). Revisa la clave o el nombre del modelo.` };
+  console.error("Fallaron los modelos configurados de Gemini.", ultimoError);
+  return { error: "Gemini no pudo responder a tiempo. La pregunta no se descontó; inténtalo de nuevo en unos minutos." };
 }
 
 exports.handler = async (event) => {
@@ -135,8 +144,13 @@ exports.handler = async (event) => {
       const total = Object.keys(SOLUCION).length;
       return jsonOk({ aciertos, total, resuelto: aciertos === total, recompensa: aciertos === total ? RECOMPENSA : null });
     }
-    return jsonOk(await interrogar(body, dia));
+    const resultado = await interrogar(body, dia);
+    if (resultado.error) {
+      return { statusCode: 503, headers: { "Content-Type": "application/json" }, body: JSON.stringify(resultado) };
+    }
+    return jsonOk(resultado);
   } catch (error) {
-    return jsonOk({ respuesta: `Error del servidor: ${error.message}` });
+    console.error("Error al procesar una solicitud del juego.", error);
+    return { statusCode: 500, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ error: "Error interno del servidor del juego." }) };
   }
 };
