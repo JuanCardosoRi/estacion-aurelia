@@ -1,10 +1,7 @@
-// ============ CONFIGURACIÓN (editable) ============
-// Netlify > Site settings > Environment variables:
-//   GEMINI_API_KEY (obligatoria) | CASO_FECHA_INICIO = 2026-11-28 | DIA_FORZADO = 3 (opcional) | GEMINI_MODEL (opcional)
 const FECHA_INICIO = "2026-11-29";
 const PREGUNTAS_POR_DIA = 15;
 const DIAS_TOTALES = 7;
-const MODELOS = [process.env.GEMINI_MODEL, "gemini-3.8-flash", "gemini-3.6-flash"].filter(Boolean);// d = día en que se libera, h = hora del hecho
+const MODELOS = [process.env.GEMINI_MODEL, "gemini-3.8-flash", "gemini-3.6-flash"].filter(Boolean);
 const PISTAS = [
   { d: 1, h: "03:18", t: "La puerta externa del Sector B se abrió con la tarjeta maestra de la Dra. Valeria." },
   { d: 1, h: "03:00", t: "La bomba de infusión de la enfermería registra suero continuo de 03:00 a 04:15, sin desconexiones." },
@@ -56,9 +53,9 @@ ESTILO: coloquial, de pocas palabras.`,
 const jsonOk = (o) => ({ statusCode: 200, headers: { "Content-Type": "application/json" }, body: JSON.stringify(o) });
 
 function diaActual() {
-  const forzado = 7; // 7 = ver todo (modo prueba). 0 = juego normal;
+  const forzado = 7;
   if (forzado > 0) return forzado;
-  const hoy = new Date(Date.now() - 5 * 3600 * 1000); // hora de Colombia (UTC-5)
+  const hoy = new Date(Date.now() - 5 * 3600 * 1000);
   const ini = new Date(FECHA_INICIO + "T00:00:00Z");
   const hoyUTC = Date.UTC(hoy.getUTCFullYear(), hoy.getUTCMonth(), hoy.getUTCDate());
   return Math.max(1, Math.floor((hoyUTC - ini.getTime()) / 86400000) + 1);
@@ -73,7 +70,7 @@ function limpiarHistorial(h) {
     if (!out.length && m.role === "model") continue;
     out.push({ role: m.role, parts: [{ text: txt.slice(0, 1500) }] });
   }
-  if (out.length && out[out.length - 1].role === "user") out.pop(); // el nuevo mensaje es "user"
+  if (out.length && out[out.length - 1].role === "user") out.pop();
   return out.slice(-24);
 }
 

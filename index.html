@@ -6,70 +6,7 @@
 <title>El Robo en la Estación Aurelia</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Patrick+Hand&display=swap" rel="stylesheet">
-<style>
-:root{--papel:#eaf3f7;--tinta:#26335c;--suave:#5b678c;--menta:#cdeedd;--lila:#e2d9fa;--sol:#fff0a8;--rosa:#fad3df;--cielo:#cfe3ff;--blanco:#fffefb}
-*{box-sizing:border-box}
-body{margin:0;font-family:Nunito,sans-serif;color:var(--tinta);background:var(--papel);
-background-image:linear-gradient(#c9dbe4 1px,transparent 1px),linear-gradient(90deg,#c9dbe4 1px,transparent 1px);background-size:28px 28px;line-height:1.5}
-h1,h2,h3,.mano{font-family:'Patrick Hand',cursive;font-weight:400}
-button,select,textarea,input{font:inherit;color:inherit}
-button{cursor:pointer}
-:focus-visible{outline:3px solid #6d83e8;outline-offset:2px}
-.wrap{max-width:1180px;margin:0 auto;padding:18px}
-header{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:18px}
-.titulo{background:var(--sol);padding:14px 26px 16px;border-radius:6px 28px 8px 30px;transform:rotate(-1.2deg);box-shadow:4px 5px 0 #26335c22;position:relative}
-.titulo:before{content:"";position:absolute;top:-10px;left:42%;width:90px;height:22px;background:#ffb7c880;transform:rotate(3deg)}
-h1{margin:0;font-size:2.1rem;line-height:1.1}
-.titulo p{margin:2px 0 0;font-size:.9rem;color:var(--suave)}
-.estado{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.sello{border:3px solid #d1456b;color:#d1456b;border-radius:50%/60%;padding:6px 16px;transform:rotate(4deg);font-family:'Patrick Hand';font-size:1.25rem;background:#fff8}
-.chip{background:var(--blanco);border:2px solid var(--tinta);border-radius:20px 8px 20px 8px;padding:5px 14px;font-weight:800;font-size:.9rem}
-.btn{background:var(--tinta);color:#fff;border:0;border-radius:14px 6px 14px 6px;padding:9px 18px;font-weight:800}
-.btn:hover{background:#3b4c85}.btn:disabled{opacity:.5;cursor:wait}
-.btn.sec{background:var(--blanco);color:var(--tinta);border:2px solid var(--tinta)}
-main{display:grid;grid-template-columns:230px 1fr 320px;gap:18px;align-items:start}
-@media(max-width:1000px){main{grid-template-columns:1fr}}
-.panel{background:var(--blanco);border:2px solid var(--tinta);padding:16px}
-.p1{border-radius:26px 8px 30px 10px}.p2{border-radius:10px 30px 12px 28px}.p3{border-radius:30px 12px 8px 26px}
-.panel h2{margin:0 0 10px;font-size:1.5rem}
-.sosp{display:flex;flex-direction:column;gap:12px}
-@media(max-width:1000px){.sosp{flex-direction:row;overflow-x:auto;padding:6px}.sosp button{min-width:150px}}
-.sosp button{border:2px solid var(--tinta);background:var(--c);padding:10px;text-align:left;display:flex;gap:10px;align-items:center;transition:transform .15s}
-.sosp button:nth-child(odd){border-radius:22px 8px 22px 8px;transform:rotate(-1deg)}
-.sosp button:nth-child(even){border-radius:8px 22px 8px 22px;transform:rotate(1deg)}
-.sosp button[aria-pressed=true]{transform:rotate(0) scale(1.05);box-shadow:4px 4px 0 var(--tinta);z-index:1}
-.av{flex:none;width:42px;height:42px;background:#fffc;border:2px solid var(--tinta);display:grid;place-items:center;font-family:'Patrick Hand';font-size:1.4rem}
-.sosp button:nth-child(odd) .av{border-radius:60% 40% 55% 45%}.sosp button:nth-child(even) .av{border-radius:40% 60% 45% 55%}
-.sosp b{display:block;font-size:.88rem;line-height:1.2}.sosp small{color:var(--suave);font-size:.75rem;line-height:1.2;display:block}
-#chat{height:430px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:6px 4px}
-.msg{max-width:84%;padding:10px 15px;white-space:pre-wrap;overflow-wrap:anywhere}
-.msg.yo{align-self:flex-end;background:var(--sol);border-radius:20px 20px 4px 20px;transform:rotate(.4deg)}
-.msg.el{align-self:flex-start;background:var(--cielo);border-radius:20px 20px 20px 4px;transform:rotate(-.4deg)}
-.msg small{display:block;font-family:'Patrick Hand';color:var(--suave);font-size:.95rem}
-.vacio{color:var(--suave);text-align:center;margin:auto;max-width:300px}
-#f{display:flex;gap:8px;margin-top:10px}
-#f input{flex:1;border:2px solid var(--tinta);border-radius:16px 6px 16px 6px;padding:10px 14px;background:#fff}
-.tabs{display:flex;gap:6px;margin-bottom:10px}
-.tabs button{flex:1;border:2px solid var(--tinta);background:var(--menta);border-radius:14px 14px 4px 4px;padding:6px;font-family:'Patrick Hand';font-size:1.1rem}
-.tabs button[aria-selected=true]{background:var(--lila);font-weight:800}
-#pistas,#notasbox{max-height:455px;overflow-y:auto}
-.pista{background:var(--menta);padding:10px 12px;margin-bottom:10px;border-radius:6px 18px 6px 18px;font-size:.88rem}
-.pista:nth-child(even){background:var(--rosa);border-radius:18px 6px 18px 6px}
-.pista .h{font-family:'Patrick Hand';font-size:1.05rem}
-.pista button{margin-top:6px;border:1.5px solid var(--tinta);background:#fffc;border-radius:10px;padding:2px 10px;font-size:.78rem;font-weight:800}
-.sellada{border:2px dashed var(--suave);background:transparent!important;color:var(--suave)}
-#notas{width:100%;height:440px;resize:vertical;border:0;background:repeating-linear-gradient(var(--sol),var(--sol) 27px,#e8d36e 28px);padding:6px 12px;line-height:28px;border-radius:6px 20px 6px 20px}
-.acusa{margin-top:18px}
-.grid7{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:12px 0}
-.grid7 label{display:block;font-weight:800;font-size:.85rem}
-.grid7 select{width:100%;margin-top:3px;padding:8px;border:2px solid var(--tinta);border-radius:12px 4px 12px 4px;background:#fff}
-#veredicto{margin-top:14px;padding:14px 18px;border-radius:20px 6px 20px 6px;background:var(--sol);border:2px solid var(--tinta)}
-#veredicto.ok{background:var(--menta)}
-dialog{max-width:560px;border:3px solid var(--tinta);border-radius:30px 10px 30px 10px;background:var(--blanco);color:var(--tinta)}
-dialog::backdrop{background:#26335c66}
-dialog li{margin-bottom:6px}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style>
+<link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
 <div class="wrap">
@@ -107,7 +44,7 @@ dialog li{margin-bottom:6px}
 
 <section class="panel p1 acusa">
   <h2>Resolución del caso</h2>
-  <p style="margin:0;font-size:.9rem">Reconstruye lo sucedido. Te diré cuántos puntos aciertas, pero no cuáles. Tienes <b id="intq">5</b> intentos.</p>
+  <p class="instruccion">Reconstruye lo sucedido. Te diré cuántos puntos aciertas, pero no cuáles. Tienes <b id="intq">5</b> intentos.</p>
   <div class="grid7" id="grid7"></div>
   <button class="btn" id="acusar" onclick="acusar()">Emitir orden de captura</button>
   <div id="veredicto" hidden></div>
@@ -115,7 +52,7 @@ dialog li{margin-bottom:6px}
 </div>
 
 <dialog id="reglas">
-  <h2 style="font-size:1.8rem;margin-top:0">Cómo se juega</h2>
+  <h2 class="reglasTitulo">Cómo se juega</h2>
   <ol>
     <li>Hay 5 sospechosos y solo uno robó el vial. Los demás ocultan cosas que no son el robo.</li>
     <li>Interroga con tus propias palabras. Los testigos mienten si se sienten acorralados, así que cruza sus versiones.</li>
@@ -128,117 +65,6 @@ dialog li{margin-bottom:6px}
   <button class="btn" onclick="reglas.close()">Entendido</button>
 </dialog>
 
-<script>
-const SOSP={
-  valeria:{n:"Dra. Valeria Solís",r:"Directora Científica",c:"var(--cielo)"},
-  julian:{n:"Julián Vance",r:"Ingeniero de Sistemas",c:"var(--menta)"},
-  nadia:{n:"Nadia Kovalenko",r:"Jefa de Logística",c:"var(--rosa)"},
-  tomas:{n:"Dr. Tomás Ibarra",r:"Médico de la estación",c:"var(--sol)"},
-  elias:{n:"Elías Brandt",r:"Piloto y mecánico",c:"var(--lila)"}
-};
-const OPC={
-  culpable:["¿Quién robó el vial?",{valeria:"Dra. Valeria Solís",julian:"Julián Vance",nadia:"Nadia Kovalenko",tomas:"Dr. Tomás Ibarra",elias:"Elías Brandt"}],
-  entrada:["¿Cómo entró al Sector B?",{tarjeta:"Con la tarjeta de Valeria, en persona",hackeo:"Hackeó el control desde su cabina",puerta:"Por una puerta mal cerrada por otra persona",clon:"Con una llave maestra clonada"}],
-  retina:["¿Cómo burló el escáner de retina?",{foto:"Con una foto de alta resolución",lente:"Con un lente de contacto falso",ayuda:"Valeria la acompañó",manual:"Forzó el lector"}],
-  uv:["¿Cómo evitó el gas UV?",{guantes:"Con guantes térmicos",lavado:"Se lavó las manos de inmediato",apagado:"Desactivó el gas",nada:"No tocó nada"}],
-  escondite:["¿Dónde escondió el vial?",{servidor:"Detrás de los servidores",termo:"En un termo del comedor",botiquin:"En el botiquín",cabina:"En su cabina"}],
-  motivo:["¿Cuál fue el motivo?",{helix:"Venderlo a una empresa externa",venganza:"Vengarse de la directora",error:"Tapar un error propio",deuda:"Pagar una deuda de juego"}],
-  escape:["¿Cómo pensaba sacarlo?",{helicoptero:"En el helicóptero de suministros",lancha:"En una lancha",enlace:"Transmitirlo por el enlace satelital",quedarse:"Esperar a que termine la investigación"}]
-};
-const MAX_INTENTOS=5, KEY="aurelia_v2";
-const $=s=>document.querySelector(s);
-let cfg={dia:1,diasTotales:7,preguntasPorDia:15,pistas:[],selladas:[]};
-let E=cargar(), actual="valeria";
-
-function cargar(){try{return Object.assign({h:{},notas:"",usadas:{dia:0,n:0},intentos:0,resuelto:null},JSON.parse(localStorage.getItem(KEY)||"{}"))}catch{return{h:{},notas:"",usadas:{dia:0,n:0},intentos:0,resuelto:null}}}
-function guardar(){try{localStorage.setItem(KEY,JSON.stringify(E))}catch{}}
-async function api(accion,datos={}){
-  const r=await fetch("/.netlify/functions/interrogar",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({accion,...datos})});
-  if(!r.ok)throw new Error("HTTP "+r.status);return r.json();
-}
-function restantes(){if(E.usadas.dia!==cfg.dia)E.usadas={dia:cfg.dia,n:0};return Math.max(0,cfg.preguntasPorDia-E.usadas.n)}
-
-function pintarSosp(){
-  const c=$("#sosp");c.innerHTML="";
-  for(const [id,s] of Object.entries(SOSP)){
-    const b=document.createElement("button");b.style.setProperty("--c",s.c);b.setAttribute("aria-pressed",id===actual);
-    b.innerHTML='<span class="av"></span><span><b></b><small></small></span>';
-    b.querySelector(".av").textContent=s.n.replace(/^(Dra?\.)\s/,"")[0];
-    b.querySelector("b").textContent=s.n;b.querySelector("small").textContent=s.r;
-    b.onclick=()=>{actual=id;pintarSosp();pintarChat()};c.appendChild(b);
-  }
-}
-function pintarChat(){
-  const c=$("#chat");c.innerHTML="";$("#quien").textContent="Interrogando a "+SOSP[actual].n;
-  const h=E.h[actual]||[];
-  if(!h.length){const v=document.createElement("p");v.className="vacio";v.textContent="Aún no has hablado con "+SOSP[actual].n+". Empieza preguntando dónde estuvo esa noche.";c.appendChild(v)}
-  h.forEach(m=>{const d=document.createElement("div");d.className="msg "+(m.role==="user"?"yo":"el");
-    const s=document.createElement("small");s.textContent=m.role==="user"?"Fiscal":SOSP[actual].n;
-    d.append(s,document.createTextNode(m.parts[0].text));c.appendChild(d)});
-  c.scrollTop=c.scrollHeight;
-}
-function pintarEstado(){
-  $("#dia").textContent=`Día ${Math.min(cfg.dia,cfg.diasTotales)} de ${cfg.diasTotales}`;
-  $("#preg").textContent=`Preguntas hoy: ${restantes()}/${cfg.preguntasPorDia}`;
-  $("#intq").textContent=Math.max(0,MAX_INTENTOS-E.intentos);
-}
-function pintarPistas(){
-  const c=$("#pistas");c.innerHTML="";
-  cfg.pistas.forEach((p,i)=>{const d=document.createElement("div");d.className="pista";
-    const h=document.createElement("div");h.className="h";h.textContent=`Peritaje ${i+1} · ${p.h}`;
-    const t=document.createElement("div");t.textContent=p.t;
-    const b=document.createElement("button");b.textContent="Mostrar a "+SOSP[actual].n.split(" ").slice(-2)[0];
-    b.onclick=()=>enviar(`Le presento el Peritaje ${i+1}: "${p.t}" ¿Cómo lo explica?`);
-    d.append(h,t,b);c.appendChild(d)});
-  cfg.selladas.forEach(dia=>{const d=document.createElement("div");d.className="pista sellada";d.textContent=`🔒 Peritaje sellado. Llega el día ${dia}.`;c.appendChild(d)});
-}
-async function enviar(texto){
-  texto=texto.trim();if(!texto)return;
-  if(restantes()<=0){alert("Se acabaron las preguntas de hoy. Mañana habrá más, y nuevos peritajes.");return}
-  const btn=$("#env"),t=actual;btn.disabled=true;btn.textContent="…";
-  const h=E.h[t]=E.h[t]||[];const previo=h.slice();
-  h.push({role:"user",parts:[{text:texto}]});E.usadas.n++;guardar();pintarEstado();pintarChat();
-  try{
-    const r=await api("interrogar",{testigo:t,historial:previo,mensaje:texto});
-    if(r.error)throw new Error(r.error);
-    h.push({role:"model",parts:[{text:r.respuesta||"El testigo guarda silencio."}]});
-  }catch(err){
-    h.pop();E.usadas.n--;
-    alert("No se pudo interrogar: "+err.message);
-  }
-  guardar();btn.disabled=false;btn.textContent="Interrogar";pintarEstado();pintarChat();
-}
-function armarAcusacion(){
-  const g=$("#grid7");
-  for(const [k,[q,ops]] of Object.entries(OPC)){
-    const l=document.createElement("label");l.textContent=q;
-    const s=document.createElement("select");s.id="a_"+k;
-    s.add(new Option("Elegir…",""));for(const [v,t] of Object.entries(ops))s.add(new Option(t,v));
-    l.appendChild(s);g.appendChild(l);
-  }
-}
-async function acusar(){
-  const v=$("#veredicto");
-  if(E.resuelto){mostrarVeredicto(E.resuelto);return}
-  if(E.intentos>=MAX_INTENTOS){v.hidden=false;v.textContent="Sin intentos. Pide a tu pareja un nuevo caso, o reinicia para volver a empezar.";return}
-  const a={};for(const k of Object.keys(OPC))a[k]=$("#a_"+k).value;
-  if(Object.values(a).some(x=>!x)){alert("Completa los 7 puntos de la acusación.");return}
-  try{
-    const r=await api("acusar",{acusacion:a});E.intentos++;
-    if(r.resuelto)E.resuelto=r.recompensa;guardar();pintarEstado();
-    mostrarVeredicto(r.resuelto?r.recompensa:`Acusación rechazada: aciertas ${r.aciertos} de ${r.total} puntos. Sigue interrogando y revisa los peritajes.`,r.resuelto);
-  }catch{alert("No se pudo conectar con el tribunal. Intenta de nuevo.")}
-}
-function mostrarVeredicto(t,ok=true){const v=$("#veredicto");v.hidden=false;v.className=ok&&E.resuelto?"ok":"";v.textContent=t}
-function reiniciar(){if(confirm("¿Borrar interrogatorios, libreta e intentos y empezar de cero?")){localStorage.removeItem(KEY);location.reload()}}
-
-$("#f").addEventListener("submit",e=>{e.preventDefault();const i=$("#q"),t=i.value;i.value="";enviar(t)});
-$("#notas").addEventListener("input",e=>{E.notas=e.target.value;guardar()});
-$("#notas").value=E.notas;
-armarAcusacion();pintarSosp();pintarChat();
-if(E.resuelto)mostrarVeredicto(E.resuelto);
-api("estado").then(r=>{cfg=r;pintarEstado();pintarPistas()}).catch(()=>{$("#pistas").textContent="No se pudo cargar los peritajes. Revisa que la función esté desplegada."});
-const _sel=pintarSosp;pintarSosp=function(){_sel();if(cfg.pistas.length)pintarPistas()};
-</script>
+<script src="assets/js/app.js"></script>
 </body>
 </html>
