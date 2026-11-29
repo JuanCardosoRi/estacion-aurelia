@@ -17,3 +17,4 @@ Guías de diagnóstico individuales. Cada archivo usa el formato `error-NNN-nomb
 13. [Interfaz cortada en celular](./error-013-interfaz-celular.md)
 14. [No se puede instalar](./error-014-instalacion.md)
 15. [Aplicación instalada desactualizada](./error-015-version-desactualizada.md)
+16. [Cuota o límite de Gemini](./error-016-cuota-gemini-429.md)

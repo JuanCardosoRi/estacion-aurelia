@@ -14,7 +14,7 @@ Pages Functions requiere integración con Git o Wrangler; la carga directa de ar
 
 - El proyecto `estacion-aurelia` está publicado en [estacion-aurelia.pages.dev](https://estacion-aurelia.pages.dev), desde `main`, con directorio de salida `.` y sin comando de compilación.
 - El `POST /api/interrogar` con `{"accion":"estado"}` respondió HTTP 200.
-- `GEMINI_API_KEY` está guardada como secret de Production. El interrogatorio aún responde HTTP 503 tras agotar el tiempo de espera de Gemini; el límite se amplió a 12 segundos y los logs ahora registran el resultado de cada modelo para diagnosticar el siguiente intento. No compartas la clave por chat ni la guardes en el repositorio.
+- `GEMINI_API_KEY` está guardada como secret de Production. La prueba real registró HTTP 429 en `gemini-3.8-flash` y timeout en `gemini-3.6-flash`; por eso el endpoint respondió HTTP 503. Revisa la cuota y los límites del proyecto Gemini asociado a la clave. Los logs de Cloudflare distinguen estado HTTP y timeout por modelo. No compartas la clave por chat ni la guardes en el repositorio.
 
 ## Variables y secretos
 
