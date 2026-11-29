@@ -36,7 +36,7 @@ En las variables de entorno del sitio Netlify:
 - `GEMINI_API_KEY` es obligatoria para interrogar a los personajes.
 - `GEMINI_MODEL` es opcional; permite elegir el modelo principal. La función mantiene modelos alternativos configurados en el código.
 
-La fecha de inicio es el 29 de noviembre de 2026. La fecha, la cantidad de días y las preguntas por día están configuradas en `netlify/functions/interrogar.js`; el modo normal calcula el día del caso según la fecha de Colombia (UTC-5). El almacenamiento del navegador conserva conversaciones, notas, intentos y resultado en la clave `aurelia_v2`.
+La fecha de inicio es el 28 de noviembre de 2026. La fecha, la cantidad de días y las preguntas por día están configuradas en `netlify/functions/interrogar.js`; el modo normal calcula el día del caso según la fecha de Colombia (UTC-5). El almacenamiento del navegador conserva conversaciones, notas, intentos y resultado en la clave `aurelia_v2`.
 
 ## Dinámica del juego
 
