@@ -42,7 +42,7 @@ function cargar(){
 }
 function guardar(){try{localStorage.setItem(KEY,JSON.stringify(E))}catch{}}
 async function api(accion,datos={}){
-  const r=await fetch("/.netlify/functions/interrogar",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({accion,...datos})});
+  const r=await fetch("/api/interrogar",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({accion,...datos})});
   let resultado={};
   try{resultado=await r.json()}catch(error){if(r.ok)throw error}
   if(!r.ok)throw new Error(resultado.error||"HTTP "+r.status);return resultado;
