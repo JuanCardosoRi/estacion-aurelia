@@ -16,4 +16,4 @@
 - Se añadió la pestaña de cupones con tres retos voluntarios que adelantan peritajes y un apartado de dinámica consultable durante el juego.
 - Se renombró la aplicación «Encontrándonos» y se simplificó su icono a una lupa con un corazón.
 - Se añadió una guía de instalación para iPhone, donde iOS no presenta el aviso automático disponible en Android.
-- Se cambió el inicio del caso al 28 de noviembre de 2026; esa fecha cuenta como el día 1 en Colombia.
+- Se confirmó el 29 de noviembre de 2026 como inicio del caso y día 1 según la fecha de Colombia.

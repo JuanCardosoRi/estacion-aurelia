@@ -21,7 +21,7 @@ const CUPONES=[
 ];
 const MAX_INTENTOS=5, KEY="aurelia_v2";
 const $=s=>document.querySelector(s);
-let cfg={dia:1,fechaInicio:"2026-11-28",diasTotales:7,preguntasPorDia:15,pistas:[],selladas:[],cupones:[]};
+let cfg={dia:1,fechaInicio:"2026-11-29",diasTotales:7,preguntasPorDia:15,pistas:[],selladas:[],cupones:[]};
 let E=cargar(), actual="valeria";
 
 function tab(i){

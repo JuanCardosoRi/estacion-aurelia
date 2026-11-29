@@ -1,4 +1,4 @@
-const FECHA_INICIO = "2026-11-28";
+const FECHA_INICIO = "2026-11-29";
 const PREGUNTAS_POR_DIA = 15;
 const DIAS_TOTALES = 7;
 const MODELOS = [process.env.GEMINI_MODEL, "gemini-3.8-flash", "gemini-3.6-flash"].filter(Boolean);
