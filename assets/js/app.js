@@ -194,10 +194,21 @@ $("#notas").value=E.notas;
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)actualizarEstado()});
 let solicitudInstalacion=null;
 const botonInstalar=$("#instalar");
+const guiaInstalacion=$("#guiaInstalacion");
+const esIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const appEnPantallaInicio=window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;
+if(esIOS&&!appEnPantallaInicio){
+  botonInstalar.textContent="Añadir a inicio";
+  botonInstalar.hidden=false;
+}
+$("#cerrarGuiaInstalacion").addEventListener("click",()=>guiaInstalacion.close());
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();solicitudInstalacion=e;botonInstalar.hidden=false});
 window.addEventListener("appinstalled",()=>{solicitudInstalacion=null;botonInstalar.hidden=true});
 botonInstalar.addEventListener("click",async()=>{
-  if(!solicitudInstalacion)return;
+  if(!solicitudInstalacion){
+    if(esIOS&&!appEnPantallaInicio)guiaInstalacion.showModal();
+    return;
+  }
   const prompt=solicitudInstalacion;
   solicitudInstalacion=null;
   botonInstalar.disabled=true;

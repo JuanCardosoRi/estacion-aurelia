@@ -15,3 +15,4 @@
 - Se añadió instalación como aplicación web con iconos propios, botón de instalación y caché de la interfaz para uso sin conexión.
 - Se añadió la pestaña de cupones con tres retos voluntarios que adelantan peritajes y un apartado de dinámica consultable durante el juego.
 - Se renombró la aplicación «Encontrándonos» y se simplificó su icono a una lupa con un corazón.
+- Se añadió una guía de instalación para iPhone, donde iOS no presenta el aviso automático disponible en Android.

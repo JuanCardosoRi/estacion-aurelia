@@ -13,7 +13,7 @@ La interfaz llama a la función mediante `/.netlify/functions/interrogar`. La fu
 
 ## Instalación en el celular o escritorio
 
-La aplicación ofrece un botón «Instalar juego» cuando el navegador admite la instalación directa. En Android y escritorio, también puede instalarse desde el menú del navegador. En iPhone o iPad, abre el sitio en Safari, pulsa Compartir y selecciona «Añadir a pantalla de inicio». La instalación requiere publicar el sitio por HTTPS.
+La aplicación ofrece un botón «Instalar juego» cuando el navegador admite la instalación directa. En Android y escritorio, también puede instalarse desde el menú del navegador. En iPhone o iPad aparece «Añadir a inicio», que muestra los pasos para usar Safari > Compartir > «Añadir a pantalla de inicio». iOS no ofrece el mismo aviso automático que Android. La instalación requiere publicar el sitio por HTTPS.
 
 El manifiesto usa los iconos de `assets/icons/`; el service worker actualiza la interfaz desde la red y conserva sus recursos estáticos para volver a abrirla sin conexión. Los interrogatorios y el envío de acusaciones requieren conexión; las solicitudes a Netlify no se guardan en la caché.
 
@@ -50,6 +50,6 @@ Antes de publicar, comprobar que el sitio carga sus recursos, que la función Ne
 
 ## Diseño adaptable
 
-La hoja `assets/css/styles.css` organiza la vista en una columna por debajo de 1000 px y aplica ajustes de teléfono hasta 640 px. En pantallas pequeñas, la lista de sospechosos se desplaza horizontalmente, mientras que los paneles, campos, pestañas, acusación y diálogo se adaptan al ancho disponible. Las pestañas de peritajes y libreta se controlan desde `tab()` en `assets/js/app.js`.
+La hoja `assets/css/styles.css` organiza la vista en una columna por debajo de 1000 px y aplica ajustes de teléfono hasta 640 px. En pantallas pequeñas, la lista de sospechosos se desplaza horizontalmente, mientras que los paneles, campos, pestañas, acusación y diálogos se adaptan al ancho disponible. Las pestañas de peritajes, libreta y cupones se controlan desde `tab()` en `assets/js/app.js`.
 
-Al revisar cambios visuales, comprobar los anchos de 320, 360, 375, 390, 640, 768, 1000 y 1440 px; no debe haber desplazamiento horizontal de la página. Probar también el diálogo de reglas, las pestañas y el formulario de interrogatorio. Estas medidas son una guía de regresión, no certifican compatibilidad con todos los dispositivos físicos.
+Al revisar cambios visuales, comprobar los anchos de 320, 360, 375, 390, 640, 768, 1000 y 1440 px; no debe haber desplazamiento horizontal de la página. Probar también los diálogos de dinámica e instalación, las pestañas y el formulario de interrogatorio. Estas medidas son una guía de regresión, no certifican compatibilidad con todos los dispositivos físicos.

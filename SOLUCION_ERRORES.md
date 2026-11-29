@@ -51,9 +51,9 @@ La versión anterior podía mostrar `ReferenceError: tab is not defined`, porque
 
 La hoja de estilos actual adapta la cuadrícula, los formularios, las tarjetas de sospechosos, la acusación y el diálogo a pantallas de hasta 640 px. Comprueba que se publicó `assets/css/styles.css` junto con `index.html`; si el problema continúa, recarga sin caché y verifica nuevamente con el zoom del navegador al 100 %. La revisión en emuladores no reemplaza la comprobación en dispositivos físicos, especialmente con el teclado virtual abierto.
 
-## No aparece «Instalar juego» o no puedo añadirlo a la pantalla de inicio
+## No aparece «Instalar juego» o «Añadir a inicio»
 
-Confirma que el sitio está publicado por HTTPS y que `manifest.webmanifest`, `service-worker.js` y `assets/icons/` están desplegados en la raíz correcta del sitio. En Android y escritorio, prueba el botón de instalación si aparece o usa la opción de instalación del menú del navegador. En iPhone o iPad, abre el enlace en Safari y usa Compartir > «Añadir a pantalla de inicio»; iOS no siempre muestra un botón automático de instalación.
+Confirma que el sitio está publicado por HTTPS y que `manifest.webmanifest`, `service-worker.js` y `assets/icons/` están desplegados en la raíz correcta del sitio. En Android y escritorio, prueba el botón de instalación si aparece o usa la opción de instalación del menú del navegador. En iPhone o iPad, el botón «Añadir a inicio» de la página muestra los pasos: abre el enlace en Safari, toca Compartir y elige «Añadir a pantalla de inicio». iOS no muestra el aviso automático de instalación de Android. Si la página se abrió desde otra aplicación, ábrela en Safari.
 
 ## La aplicación instalada sigue mostrando la versión anterior
 
