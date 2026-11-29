@@ -1,6 +1,6 @@
 # Mejoras futuras
 
-Lista de ideas; no implica que estén implementadas ni comprometidas para una versión específica.
+Ideas pendientes; no implica que estén implementadas ni comprometidas para una versión específica.
 
 ## Prioridad alta
 
@@ -12,7 +12,7 @@ Lista de ideas; no implica que estén implementadas ni comprometidas para una ve
 
 - Reemplazar los manejadores `onclick` del HTML con eventos registrados desde `assets/js/app.js`.
 - Validar y versionar los datos guardados en `localStorage` antes de restaurarlos.
-- Añadir una guía de publicación y una lista de comprobación de regresión para cambios del caso.
+- Añadir una lista de comprobación de regresión para cambios del caso.
 
 ## Prioridad baja
 
