@@ -19,7 +19,7 @@ La función espera solicitudes `POST`. La interfaz ya usa ese método; revisa qu
 
 ## Las preguntas no se renuevan o aparecen todos los peritajes desde el inicio
 
-`netlify/functions/interrogar.js` tiene actualmente `const forzado = 7`, que activa el modo de prueba y muestra el último día del caso. Para volver al avance normal por fecha, cambia ese valor a `0` y publica de nuevo. La fecha inicial del calendario se define en `FECHA_INICIO`; el cálculo usa la hora de Colombia (UTC-5).
+El modo de prueba de día forzado está desactivado (`const forzado = 0`). El calendario inicia el 29 de noviembre de 2026, según `FECHA_INICIO` en `netlify/functions/interrogar.js`, y calcula el día usando la hora de Colombia (UTC-5). Para probar todos los peritajes temporalmente, se puede cambiar el día forzado a un valor entre 1 y 7; antes de publicar, restaurarlo a `0`.
 
 ## Se perdieron conversaciones o notas
 

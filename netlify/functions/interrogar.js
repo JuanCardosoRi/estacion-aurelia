@@ -53,7 +53,7 @@ ESTILO: coloquial, de pocas palabras.`,
 const jsonOk = (o) => ({ statusCode: 200, headers: { "Content-Type": "application/json" }, body: JSON.stringify(o) });
 
 function diaActual() {
-  const forzado = 7;
+  const forzado = 0;
   if (forzado > 0) return forzado;
   const hoy = new Date(Date.now() - 5 * 3600 * 1000);
   const ini = new Date(FECHA_INICIO + "T00:00:00Z");
