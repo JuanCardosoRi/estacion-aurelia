@@ -18,3 +18,4 @@ Registro de cambios individuales. Cada archivo usa el formato `change-NNN-nombre
 14. [Renombrar el juego](./change-014-nombre-e-icono.md)
 15. [Guiar instalación en iPhone](./change-015-guia-iphone.md)
 16. [Programar el inicio del caso](./change-016-inicio-caso.md)
+17. [Ampliar el tiempo de respuesta de Gemini](./change-017-aumentar-timeout-gemini.md)

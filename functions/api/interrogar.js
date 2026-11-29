@@ -1,7 +1,7 @@
 const FECHA_INICIO = "2026-11-29";
 const PREGUNTAS_POR_DIA = 15;
 const DIAS_TOTALES = 7;
-const TIEMPO_LIMITE_GEMINI_MS = 7000;
+const TIEMPO_LIMITE_GEMINI_MS = 12000;
 const PISTAS = [
   { id: "p01", d: 1, h: "03:18", t: "La puerta externa del Sector B se abrió con la tarjeta maestra de la Dra. Valeria." },
   { id: "p02", d: 1, h: "03:00", t: "La bomba de infusión de la enfermería registra suero continuo de 03:00 a 04:15, sin desconexiones." },

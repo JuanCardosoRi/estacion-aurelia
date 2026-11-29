@@ -1,5 +1,5 @@
 # Error 003 — Timeout de Gemini (HTTP 502/503)
 
-Cada intento con Gemini tiene un límite de 7 segundos. Si todos los modelos fallan o se demoran, la Pages Function responde `503`; el juego devuelve la pregunta al campo y no la descuenta.
+Cada intento con Gemini tiene un límite de 12 segundos. Si los dos modelos se demoran más, la Pages Function responde `503`; el juego devuelve la pregunta al campo y no la descuenta. La espera máxima de ambos intentos es de 24 segundos.
 
-Revisa los logs de `functions/api/interrogar.js`, confirma la validez y cuota de `GEMINI_API_KEY`, y vuelve a intentar. Si continúa apareciendo `502`, verifica que Cloudflare Pages esté sirviendo el commit esperado y revisa los logs de la función.
+Revisa los logs de `functions/api/interrogar.js` para identificar el modelo y el motivo registrado. Confirma que `GEMINI_API_KEY` esté guardada como secret del entorno Production y que tenga cuota. Después de cambiar el secret o el límite, vuelve a desplegar. Si continúa apareciendo `502` o `503`, verifica que Cloudflare Pages esté sirviendo el commit esperado.
