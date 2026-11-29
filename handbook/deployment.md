@@ -14,7 +14,7 @@ Pages Functions requiere integración con Git o Wrangler; la carga directa de ar
 
 - El proyecto `estacion-aurelia` está publicado en [estacion-aurelia.pages.dev](https://estacion-aurelia.pages.dev), desde `main`, con directorio de salida `.` y sin comando de compilación.
 - El `POST /api/interrogar` con `{"accion":"estado"}` respondió HTTP 200.
-- `GEMINI_API_KEY` está guardada como secret de Production. La primera prueba de interrogatorio agotó el límite anterior de 7 segundos en ambos modelos; se amplió a 12 segundos por intento. Despliega este cambio y vuelve a probar. No compartas la clave por chat ni la guardes en el repositorio.
+- `GEMINI_API_KEY` está guardada como secret de Production. El interrogatorio aún responde HTTP 503 tras agotar el tiempo de espera de Gemini; el límite se amplió a 12 segundos y los logs ahora registran el resultado de cada modelo para diagnosticar el siguiente intento. No compartas la clave por chat ni la guardes en el repositorio.
 
 ## Variables y secretos
 

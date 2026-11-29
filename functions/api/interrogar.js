@@ -92,7 +92,7 @@ REGLAS: responde siempre en español, en primera persona, máximo 4 líneas, sin
 
   const contents = [...limpiarHistorial(historial), { role: "user", parts: [{ text: mensaje.slice(0, 800) }] }];
   const modelos = [...new Set([env.GEMINI_MODEL, "gemini-3.8-flash", "gemini-3.6-flash"].filter(Boolean))];
-  let ultimoError = "";
+  const errores = [];
   for (const modelo of modelos) {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), TIEMPO_LIMITE_GEMINI_MS);
@@ -109,18 +109,18 @@ REGLAS: responde siempre en español, en primera persona, máximo 4 líneas, sin
       });
       const data = await r.json();
       if (!r.ok || data.error) {
-        ultimoError = `${modelo}: ${data.error?.message || `HTTP ${r.status}`}`;
+        errores.push(`${modelo}: HTTP ${r.status}`);
         continue;
       }
       const texto = data.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("").trim();
       return { respuesta: texto || "El testigo guarda silencio y te sostiene la mirada." };
     } catch (e) {
-      ultimoError = `${modelo}: ${controller.signal.aborted ? "tiempo de espera agotado" : e.message}`;
+      errores.push(`${modelo}: ${controller.signal.aborted ? "tiempo de espera agotado" : "error de red"}`);
     } finally {
       clearTimeout(timeout);
     }
   }
-  console.error("Fallaron los modelos configurados de Gemini.", ultimoError);
+  console.error("Fallaron los modelos configurados de Gemini.", errores.join("; "));
   return { error: "Gemini no pudo responder a tiempo. La pregunta no se descontó; inténtalo de nuevo en unos minutos." };
 }
 

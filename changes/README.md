@@ -19,3 +19,4 @@ Registro de cambios individuales. Cada archivo usa el formato `change-NNN-nombre
 15. [Guiar instalación en iPhone](./change-015-guia-iphone.md)
 16. [Programar el inicio del caso](./change-016-inicio-caso.md)
 17. [Ampliar el tiempo de respuesta de Gemini](./change-017-aumentar-timeout-gemini.md)
+18. [Registrar errores por modelo Gemini](./change-018-registrar-errores-gemini.md)
