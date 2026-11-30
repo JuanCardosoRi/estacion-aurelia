@@ -37,7 +37,7 @@ Verifica el despliegue creando una sala y abriendo el enlace de invitación en o
 - El proyecto `estacion-aurelia` está publicado en [estacion-aurelia.pages.dev](https://estacion-aurelia.pages.dev), desde `main`, con directorio de salida `.` y sin comando de compilación.
 - El `POST /api/interrogar` con `{"accion":"estado"}` respondió HTTP 200.
 - `GEMINI_API_KEY` está guardada como secret de Production. Tras priorizar `gemini-3.5-flash-lite` y retirar el fallback que agotaba el tiempo, una prueba real de interrogatorio respondió HTTP 200 en producción (commit `f305ccf`). `gemini-3.8-flash` había respondido HTTP 429; revisa la cuota del proyecto Gemini si Flash-Lite deja de responder. Los logs de Cloudflare distinguen estado HTTP y timeout por modelo. No compartas la clave por chat ni la guardes en el repositorio.
-- El Worker `aurelia-rooms` está desplegado. El binding Durable Object de Production se aplicará cuando Pages publique el `wrangler.toml` actualizado desde `main`.
+- El Worker `aurelia-rooms` está desplegado y el binding `ROOMS` de Production está activo. Se verificó `POST /api/interrogar` con HTTP 200 y que `POST /api/sala` alcanza el Durable Object (una sala inexistente responde HTTP 404, sin crear una partida).
 
 ## Variables y secretos
 
