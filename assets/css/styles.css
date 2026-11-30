@@ -24,13 +24,30 @@ main{display:grid;grid-template-columns:230px minmax(0,1fr) 320px;gap:18px;align
 .panel{min-width:0;background:var(--blanco);border:2px solid var(--tinta);padding:16px}
 .p1{border-radius:26px 8px 30px 10px}.p2{border-radius:10px 30px 12px 28px}.p3{border-radius:30px 12px 8px 26px}
 .panel h2{margin:0 0 10px;font-size:1.5rem}
+.competencia{margin-bottom:18px;border-radius:20px 8px 24px 10px}
+.competencia[hidden]{display:none}
+.competencia-titulo{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.competencia-titulo h2{margin:0}
+.competencia-titulo p{margin:0 0 10px;color:var(--suave);font-size:.88rem}
+#estadoSync{color:var(--suave);font-size:.82rem;text-align:right}
+#jugadores{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.fiscal-card{min-width:0;padding:10px 12px;background:#f5f2ff;border:1.5px solid var(--tinta);border-radius:14px 6px 14px 6px}
+.fiscal-card.yo{background:#edf8f1}
+.fiscal-cabecera{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.fiscal-cabecera b{overflow-wrap:anywhere}
+.fiscal-cabecera small{color:var(--suave);white-space:nowrap}
+.fiscal-track{height:12px;margin-top:8px;border:1px solid var(--tinta);border-radius:10px;background:#fff;overflow:hidden}
+.fiscal-bar{height:100%;background:#71c99b;transition:width .2s ease}
+.fiscal-card.yo .fiscal-bar{background:#8798ed}
+.fiscal-porcentaje{display:block;margin-top:3px;text-align:right;font-size:.82rem;font-weight:800}
+.anuncio-ganador{margin:12px 0 0;padding:10px 14px;background:var(--sol);border-radius:12px;font-weight:800}
 .sosp{display:flex;flex-direction:column;gap:12px}
 @media(max-width:1000px){.sosp{flex-direction:row;overflow-x:auto;padding:6px}.sosp button{min-width:150px}}
 .sosp button{border:2px solid var(--tinta);background:var(--c);padding:10px;text-align:left;display:flex;gap:10px;align-items:center;transition:transform .15s}
 .sosp button:nth-child(odd){border-radius:22px 8px 22px 8px;transform:rotate(-1deg)}
 .sosp button:nth-child(even){border-radius:8px 22px 8px 22px;transform:rotate(1deg)}
 .sosp button[aria-pressed=true]{transform:rotate(0) scale(1.05);box-shadow:4px 4px 0 var(--tinta);z-index:1}
-.av{flex:none;width:42px;height:42px;background:#fffc;border:2px solid var(--tinta);display:grid;place-items:center;font-family:'Patrick Hand';font-size:1.4rem}
+.av{flex:none;width:46px;height:46px;background:#fffc;border:2px solid var(--tinta);display:grid;place-items:center;font-size:1.65rem;line-height:1}
 .sosp button:nth-child(odd) .av{border-radius:60% 40% 55% 45%}.sosp button:nth-child(even) .av{border-radius:40% 60% 45% 55%}
 .sosp b{display:block;font-size:.88rem;line-height:1.2}.sosp small{color:var(--suave);font-size:.75rem;line-height:1.2;display:block}
 #chat{height:430px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:6px 4px}
@@ -38,6 +55,9 @@ main{display:grid;grid-template-columns:230px minmax(0,1fr) 320px;gap:18px;align
 .msg.yo{align-self:flex-end;background:var(--sol);border-radius:20px 20px 4px 20px;transform:rotate(.4deg)}
 .msg.el{align-self:flex-start;background:var(--cielo);border-radius:20px 20px 20px 4px;transform:rotate(-.4deg)}
 .msg small{display:block;font-family:'Patrick Hand';color:var(--suave);font-size:.95rem}
+.msgText{display:block}
+.anotar{margin-top:8px;padding:4px 9px;border:1px solid var(--tinta);border-radius:9px;background:#fffc;font-size:.78rem;font-weight:800}
+.nota-status{min-height:1.2em;margin:4px 0;color:var(--suave);font-size:.82rem}
 .vacio{color:var(--suave);text-align:center;margin:auto;max-width:300px}
 #f{display:flex;gap:8px;margin-top:10px}
 #f input{flex:1;min-width:0;border:2px solid var(--tinta);border-radius:16px 6px 16px 6px;padding:10px 14px;background:#fff}
@@ -67,6 +87,15 @@ dialog{max-width:560px;border:3px solid var(--tinta);border-radius:30px 10px 30p
 dialog::backdrop{background:#26335c66}
 dialog .reglasTitulo{font-size:1.8rem;margin-top:0}
 dialog li{margin-bottom:6px}
+.lobby{width:min(560px,calc(100% - 24px));padding:24px}
+.lobby>p{margin-top:0}
+.lobby>label,.lobby form label{display:block;margin:12px 0 4px;font-weight:800}
+.lobby input{width:100%;min-height:44px;padding:8px 12px;border:2px solid var(--tinta);border-radius:12px 4px 12px 4px;background:#fff}
+#crearSala,#jugarSolo{width:100%;margin-top:10px}
+#formUnirse{margin-top:12px;padding-top:8px;border-top:1px dashed #9aa2bd}
+#unirseSala{width:100%;margin-top:8px}
+.lobby>small{display:block;margin-top:12px;color:var(--suave)}
+.error-sala{padding:9px 12px;background:var(--rosa);border-radius:10px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:640px){
   .wrap{padding:12px}
@@ -79,6 +108,9 @@ dialog li{margin-bottom:6px}
   .estado>*{min-width:0;text-align:center}
   .estado .btn{min-height:44px;padding:8px 10px}
   .sello{padding:6px 8px}
+  .competencia-titulo{align-items:flex-start;flex-direction:column;gap:0}
+  #estadoSync{text-align:left}
+  #jugadores{grid-template-columns:minmax(0,1fr)}
   main{gap:12px}
   .panel{padding:14px}
   .sosp{gap:10px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}

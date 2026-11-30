@@ -1,5 +1,5 @@
 const FECHA_INICIO = "2026-11-29";
-const PREGUNTAS_POR_DIA = 15;
+export const PREGUNTAS_POR_DIA = 15;
 const DIAS_TOTALES = 7;
 const TIEMPO_LIMITE_GEMINI_MS = 12000;
 const PISTAS = [
@@ -22,6 +22,13 @@ const CUPONES = { cafe: "p08", serenata: "p10", paseo: "p14" };
 
 const SOLUCION = { culpable: "nadia", entrada: "puerta", retina: "foto", uv: "guantes", escondite: "termo", motivo: "helix", escape: "helicoptero" };
 const RECOMPENSA = "Reconstrucción impecable, Dra. Fiscal: Nadia entró por la puerta que Julián dejó mal cerrada, engañó el escáner con una foto macro de los ojos de Valeria, evitó el gas UV con guantes térmicos, escondió el vial en el termo de Elías para sacarlo en el helicóptero y vendérselo a Helix Cryo. 💛 Recompensa desbloqueada: una cita sorpresa completa cuando regrese a casa (tú eliges el restaurante y el plan, yo me encargo de todo).";
+
+export function evaluarAcusacion(acusacion = {}) {
+  const aciertos = Object.keys(SOLUCION).filter((key) => acusacion[key] === SOLUCION[key]).length;
+  const total = Object.keys(SOLUCION).length;
+  const resuelto = aciertos === total;
+  return { aciertos, total, resuelto, recompensa: resuelto ? RECOMPENSA : null };
+}
 
 const PERSONAJES = {
   valeria: `Eres la Dra. Valeria Solís, Directora Científica. Brillante, estricta, furiosa por el robo.
@@ -56,7 +63,7 @@ const json = (body, status = 200) => new Response(JSON.stringify(body), {
   headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
 });
 
-function diaActual() {
+export function diaActual() {
   const forzado = 0;
   if (forzado > 0) return forzado;
   const hoy = new Date(Date.now() - 5 * 3600 * 1000);
@@ -124,6 +131,11 @@ REGLAS: responde siempre en español, en primera persona, máximo 4 líneas, sin
   return { error: "Gemini no pudo responder a tiempo. La pregunta no se descontó; inténtalo de nuevo en unos minutos." };
 }
 
+export async function generarInterrogatorio(body, env, dia = diaActual()) {
+  if (dia < 1) return { error: `El caso inicia el ${FECHA_INICIO}.` };
+  return interrogar(body, dia, env);
+}
+
 export async function onRequest({ request, env }) {
   if (request.method !== "POST") return json({ error: "Method Not Allowed" }, 405);
   try {
@@ -144,12 +156,7 @@ export async function onRequest({ request, env }) {
       if (!pista) return json({ error: "El cupón no es válido." });
       return json({ pista: { id: pista.id, d: pista.d, h: pista.h, t: pista.t } });
     }
-    if (body.accion === "acusar") {
-      const a = body.acusacion || {};
-      const aciertos = Object.keys(SOLUCION).filter((k) => a[k] === SOLUCION[k]).length;
-      const total = Object.keys(SOLUCION).length;
-      return json({ aciertos, total, resuelto: aciertos === total, recompensa: aciertos === total ? RECOMPENSA : null });
-    }
+    if (body.accion === "acusar") return json(evaluarAcusacion(body.acusacion));
     const resultado = await interrogar(body, dia, env);
     return json(resultado, resultado.error ? 503 : 200);
   } catch (error) {
