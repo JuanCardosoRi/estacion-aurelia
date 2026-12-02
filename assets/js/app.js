@@ -42,14 +42,23 @@ const CUPONES=[
 const MAX_INTENTOS=5, ROOM_KEY="aurelia_room_session", PROGRESO_KEY="aurelia_tramas_desbloqueadas", RESUELTAS_KEY="aurelia_tramas_resueltas";
 const $=s=>document.querySelector(s);
 let cfg={dia:1,fechaInicio:"2026-11-29",diasTotales:7,preguntasPorDia:15,pistas:[],selladas:[],cupones:[]};
+const parametrosEnlace=new URLSearchParams(location.search);
+const casoEnlace=parametrosEnlace.get("caso");
+const codigoInvitacion=parametrosEnlace.get("sala");
 let casoId="aurelia";
 try{if(TRAMAS[localStorage.getItem("aurelia_trama_actual")])casoId=localStorage.getItem("aurelia_trama_actual")}catch(error){console.error("No se pudo leer la trama guardada.",error)}
+if(codigoInvitacion&&TRAMAS[casoEnlace])casoId=casoEnlace;
 let SOSP=TRAMAS[casoId].sospechosos||SOSP_AURELIA;
 let OPC=TRAMAS[casoId].opciones||OPC_AURELIA;
 let E=cargar(), actual=Object.keys(SOSP)[0];
 let sala=null, preguntasSala={dia:0,usadas:0,limite:15}, timerSala=null, timerGuardar=null, colaGuardado=Promise.resolve(), revisionSala=0, enviando=false;
 
 function clavePartida(){return casoId==="aurelia"?"aurelia_v2":"aurelia_noche_ciudad_v1"}
+function claveSala(caso=casoId){return caso==="aurelia"?ROOM_KEY:`${ROOM_KEY}_${caso}`}
+function cargarSesionSala(caso=casoId){
+  try{return JSON.parse(localStorage.getItem(claveSala(caso))||"null")}
+  catch(error){console.error("No se pudo leer el acceso guardado a la sala.",error);return null}
+}
 function cargarDesbloqueos(){
   try{
     const progreso=JSON.parse(localStorage.getItem(PROGRESO_KEY)||'["aurelia"]');
@@ -71,6 +80,7 @@ function guardarResolucion(caso){
   try{localStorage.setItem(RESUELTAS_KEY,JSON.stringify([...resueltas]))}catch(error){console.error("No se pudo guardar el caso resuelto.",error)}
 }
 function tramaDesbloqueada(id){return id==="aurelia"||cargarDesbloqueos().includes(id)}
+function casoBloqueado(){return casoId!=="aurelia"&&!tramaDesbloqueada(casoId)&&!sala}
 function tramaResuelta(id){
   return cargarResueltas().includes(id)||(id==="aurelia"&&tramaDesbloqueada("noche-ciudad"))||(casoId===id&&Boolean(E.resuelto));
 }
@@ -104,14 +114,30 @@ function pintarTramas(){
 }
 async function cambiarTrama(id){
   if(!TRAMAS[id]||!tramaDesbloqueada(id)||id===casoId)return;
+  const salaAnterior=sala;
   try{
     if(E.resuelto)guardarResolucion(casoId);
+    clearInterval(timerSala);
+    clearTimeout(timerGuardar);
     if(sala){
-      clearTimeout(timerGuardar);
       await colaGuardado;
       await apiSala("guardar",{caso:casoId,estado:JSON.parse(JSON.stringify(E))});
     }else guardar(true);
-    const resultado=sala?await apiSala("estado",{caso:id,incluirEstado:true}):null;
+    const salaNueva=cargarSesionSala(id);
+    let resultado=null;
+    let errorSalaNueva=null;
+    sala=salaNueva;
+    if(salaNueva){
+      try{resultado=await apiSala("estado",{caso:id,incluirEstado:true})}
+      catch(error){
+        sala=null;
+        errorSalaNueva=error;
+        if([401,404,410].includes(error.status)){
+          try{localStorage.removeItem(claveSala(id))}
+          catch(storageError){console.error("No se pudo quitar el acceso vencido a la sala.",storageError)}
+        }
+      }
+    }
     casoId=id;SOSP=TRAMAS[id].sospechosos||SOSP_AURELIA;OPC=TRAMAS[id].opciones||OPC_AURELIA;actual=Object.keys(SOSP)[0];
     try{localStorage.setItem("aurelia_trama_actual",casoId)}catch(error){console.error("No se pudo guardar la trama activa.",error)}
     document.body.dataset.trama=casoId;
@@ -119,18 +145,43 @@ async function cambiarTrama(id){
     document.querySelector('meta[name="theme-color"]').content=casoId==="noche-ciudad"?"#171b2b":"#eaf3f7";
     $("#subtituloCaso").textContent=TRAMAS[casoId].resumen;
     $("#tituloCaso").textContent=TRAMAS[casoId].titulo;
+    $("#casoSalaTitulo").textContent=TRAMAS[casoId].titulo;
     E=sala?normalizarEstado(resultado.jugador.estado) : cargar();
     if(sala){
       preguntasSala=resultado.preguntasHoy||preguntasSala;
       pintarCompetencia(resultado.fiscales,resultado.ganador);
+      $("#salaInfo").textContent=`Sala ${sala.codigo}`;
+      $("#salaInfo").hidden=false;
+      $("#competencia").hidden=false;
+      $("#invitar").hidden=false;
+      $("#estadoSync").textContent="Sala conectada";
+      $("#gestionarSala").textContent="Administrar sala";
+      timerSala=setInterval(()=>{if(!document.hidden)actualizarSala()},10000);
+    }else{
+      $("#competencia").hidden=true;
+      $("#invitar").hidden=true;
+      $("#salaInfo").hidden=true;
+      $("#estadoSync").textContent=errorSalaNueva
+        ?`No se pudo recuperar la sala guardada (${errorSalaNueva.message}). Puedes continuar en este dispositivo.`
+        :"";
     }
+    $("#gestionarSala").textContent=sala?"Administrar sala":"Crear o unirse a sala";
     $("#notas").value=E.notas||"";
     $("#veredicto").hidden=true;
     $("#grid7").innerHTML="";armarAcusacion();
     pintarTramas();pintarSosp();pintarChat();pintarEstado();
     if(E.resuelto)mostrarVeredicto(E.resuelto);
     await actualizarEstado();tab(1);return true;
-  }catch(error){alert("No se pudo abrir la trama: "+error.message);return false}
+  }catch(error){
+    sala=salaAnterior;
+    clearInterval(timerSala);
+    if(sala)timerSala=setInterval(()=>{if(!document.hidden)actualizarSala()},10000);
+    $("#competencia").hidden=!salaAnterior;$("#invitar").hidden=!salaAnterior;$("#salaInfo").hidden=!salaAnterior;
+    if(salaAnterior)$("#salaInfo").textContent=`Sala ${salaAnterior.codigo}`;
+    $("#estadoSync").textContent=`No se pudo recuperar la sala de este caso: ${error.message}`;
+    console.error("No se pudo abrir la trama seleccionada.",error);
+    alert("No se pudo abrir la trama: "+error.message);return false
+  }
 }
 function normalizarEstado(estado){
   const valor=Object.assign(estadoInicial(),estado||{});
@@ -259,6 +310,14 @@ function guardarFragmento(contenedor){
   if(seleccion)seleccion.removeAllRanges();
 }
 function pintarEstado(){
+  if(casoBloqueado()){
+    $("#dia").textContent="Bloqueado";
+    $("#preg").textContent="Resuelve primero el caso anterior.";
+    $("#q").disabled=true;$("#env").disabled=true;$("#acusar").disabled=true;
+    $("#intq").textContent=Math.max(0,MAX_INTENTOS-E.intentos);
+    $("#estadoSync").textContent="Si recibiste una invitación, únete a su sala para acceder a esta trama.";
+    return;
+  }
   if(cfg.dia<1){
     const inicio=new Intl.DateTimeFormat("es-CO",{day:"numeric",month:"short",timeZone:"UTC"}).format(new Date(cfg.fechaInicio+"T00:00:00Z"));
     $("#dia").textContent="Día 1 por iniciar";
@@ -271,7 +330,7 @@ function pintarEstado(){
   $("#q").disabled=!hayPreguntas;$("#env").disabled=!hayPreguntas||enviando;$("#acusar").disabled=false;
   $("#dia").textContent=`Día ${Math.min(cfg.dia,cfg.diasTotales)} de ${cfg.diasTotales}`;
   const preguntasTotales=sala?(preguntasSala.limite||cfg.preguntasPorDia):cfg.preguntasPorDia;
-  $("#preg").textContent=`${sala?"Preguntas de la sala":"Preguntas hoy"}: ${restantes()}/${preguntasTotales}`;
+  $("#preg").textContent=`Preguntas disponibles: ${restantes()}/${preguntasTotales}`;
   $("#intq").textContent=Math.max(0,MAX_INTENTOS-E.intentos);
 }
 function pintarPistas(){
@@ -341,7 +400,7 @@ function pintarCompetencia(fiscales,ganador){
   }
 }
 function guardarSesionSala(session){
-  try{localStorage.setItem(ROOM_KEY,JSON.stringify(session))}
+  try{localStorage.setItem(claveSala(),JSON.stringify(session))}
   catch(error){console.error("No se pudo guardar el acceso privado a la sala.",error);throw new Error("El navegador no pudo guardar el acceso a la sala. Habilita el almacenamiento del sitio antes de jugar.")}
 }
 function entrarSala(resultado,credenciales){
@@ -353,6 +412,7 @@ function entrarSala(resultado,credenciales){
   };
   guardarSesionSala(nuevaSala);
   sala=nuevaSala;
+  if(casoId!=="aurelia")guardarDesbloqueo(casoId);
   E=Object.assign(estadoInicial(),resultado.jugador.estado||{});
   E.h=E.h&&typeof E.h==="object"?E.h:{};
   E.usadas=E.usadas&&typeof E.usadas==="object"?E.usadas:{dia:0,n:0};
@@ -366,6 +426,8 @@ function entrarSala(resultado,credenciales){
   $("#lobby").close();
   $("#errorSala").hidden=true;
   $("#estadoSync").textContent="Sala conectada";
+  $("#gestionarSala").textContent="Administrar sala";
+  $("#casoSalaTitulo").textContent=TRAMAS[casoId].titulo;
   $("#salaInfo").textContent=`Sala ${sala.codigo}`;
   $("#salaInfo").hidden=false;
   $("#competencia").hidden=false;
@@ -411,13 +473,17 @@ function iniciarJuego(){
   actualizarEstado();
 }
 async function comenzarSala(accion){
+  if(accion==="crear"&&casoBloqueado()){
+    $("#errorSala").textContent="Resuelve primero el caso anterior para desbloquear esta trama.";
+    $("#errorSala").hidden=false;
+    return;
+  }
   const nombre=$("#nombreFiscal").value.trim();
   if(!nombre){$("#errorSala").textContent="Escribe tu nombre antes de continuar.";$("#errorSala").hidden=false;$("#nombreFiscal").focus();return}
   const boton=accion==="crear"?$("#crearSala"):$("#unirseSala");
   boton.disabled=true;
   $("#errorSala").hidden=true;
   try{
-    if(casoId!=="aurelia"&&!await cambiarTrama("aurelia"))throw new Error("No se pudo iniciar la primera trama.");
     const codigo=$("#codigoSala").value.trim().toUpperCase();
     const resultado=await apiSala(accion,{nombre,...(accion==="unirse"?{codigo}:{})});
     entrarSala(resultado,{codigo:resultado.codigo,token:resultado.token});
@@ -427,36 +493,31 @@ async function comenzarSala(accion){
   }finally{boton.disabled=false}
 }
 async function cargarSalaGuardada(){
-  const invitacion=new URLSearchParams(location.search).get("sala");
+  const invitacion=codigoInvitacion;
   if(invitacion)$("#codigoSala").value=invitacion.toUpperCase();
-  let guardada=null;
-  try{guardada=JSON.parse(localStorage.getItem(ROOM_KEY)||"null")}
-  catch(error){console.error("No se pudo leer el acceso guardado a la sala.",error)}
+  const guardada=cargarSesionSala();
   if(guardada?.codigo&&guardada?.token){
     sala=guardada;
     try{
-      let resultado;
-      try{resultado=await apiSala("estado",{incluirEstado:true})}
-      catch(error){
-        if(error.status!==403||casoId!=="noche-ciudad")throw error;
-        if(!await cambiarTrama("aurelia"))throw error;
-        resultado=await apiSala("estado",{incluirEstado:true});
-      }
+      const resultado=await apiSala("estado",{incluirEstado:true});
       entrarSala(resultado,guardada);
-      return;
     }catch(error){
       sala=null;
       if(error.status===401||error.status===404||error.status===410){
-        try{localStorage.removeItem(ROOM_KEY)}catch(storageError){console.error("No se pudo quitar el acceso vencido a la sala.",storageError)}
+        try{localStorage.removeItem(claveSala())}catch(storageError){console.error("No se pudo quitar el acceso vencido a la sala.",storageError)}
       }
       $("#errorSala").textContent=`No se pudo recuperar la sala: ${error.message}.`;
       $("#errorSala").hidden=false;
+      $("#estadoSync").textContent=`Sala no disponible: ${error.message}`;
     }
   }
-  $("#lobby").showModal();
+  if(invitacion){
+    $("#casoSalaTitulo").textContent=TRAMAS[casoId].titulo;
+    $("#lobby").showModal();
+  }
 }
 async function copiarInvitacion(){
-  const enlace=new URL(location.href);enlace.search="";enlace.searchParams.set("sala",sala.codigo);
+  const enlace=new URL(location.href);enlace.search="";enlace.searchParams.set("sala",sala.codigo);enlace.searchParams.set("caso",casoId);
   try{
     await navigator.clipboard.writeText(enlace.toString());
     $("#estadoSync").textContent="Enlace de invitación copiado";
@@ -483,6 +544,7 @@ async function canjearCupon(cupon,boton){
 }
 async function enviar(texto){
   if(enviando)return;
+  if(casoBloqueado()){alert("Resuelve primero el caso anterior para desbloquear esta trama.");return}
   texto=texto.trim();if(!texto)return;
   if(cfg.dia<1){alert(`El caso comienza el ${cfg.fechaInicio}.`);return}
   if(restantes()<=0){alert("Se acabaron las preguntas de hoy. Mañana habrá más, y nuevos peritajes.");return}
@@ -515,6 +577,7 @@ function armarAcusacion(){
 }
 async function acusar(){
   const v=$("#veredicto");
+  if(casoBloqueado()){v.hidden=false;v.textContent="Resuelve primero el caso anterior para desbloquear esta trama.";return}
   if(cfg.dia<1){v.hidden=false;v.textContent=`El caso comienza el ${cfg.fechaInicio}.`;return}
   if(E.resuelto){mostrarVeredicto(E.resuelto);return}
   if(E.intentos>=MAX_INTENTOS){v.hidden=false;v.textContent="Sin intentos. Reinicia esta trama si quieres comenzar de nuevo.";return}
@@ -554,12 +617,39 @@ $("#notas").value=E.notas;
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){actualizarEstado();actualizarSala()}});
 $("#crearSala").addEventListener("click",()=>comenzarSala("crear"));
 $("#formUnirse").addEventListener("submit",event=>{event.preventDefault();comenzarSala("unirse")});
-$("#jugarSolo").addEventListener("click",()=>{
-  try{localStorage.removeItem(ROOM_KEY)}catch(error){console.error("No se pudo cerrar el acceso guardado a la sala.",error)}
+$("#jugarSolo").addEventListener("click",async()=>{
+  if(casoId!=="aurelia"&&!tramaDesbloqueada(casoId)){
+    $("#errorSala").textContent="Resuelve primero el caso anterior para jugar esta trama sin sala.";
+    $("#errorSala").hidden=false;
+    return;
+  }
+  const salaActiva=sala;
+  if(salaActiva){
+    clearTimeout(timerGuardar);
+    try{
+      await colaGuardado;
+      await apiSala("guardar",{estado:JSON.parse(JSON.stringify(E))});
+    }catch(error){
+      $("#errorSala").textContent=`No se pudo guardar el progreso de la sala: ${error.message}`;
+      $("#errorSala").hidden=false;
+      return;
+    }
+  }
+  try{localStorage.removeItem(claveSala())}
+  catch(error){console.error("No se pudo cerrar el acceso guardado a la sala.",error)}
   sala=null;clearInterval(timerSala);E=cargar();
   $("#competencia").hidden=true;$("#invitar").hidden=true;$("#salaInfo").hidden=true;
+  $("#gestionarSala").textContent="Crear o unirse a sala";
+  $("#estadoSync").textContent="";
   $("#lobby").close();iniciarJuego();
 });
+$("#gestionarSala").addEventListener("click",()=>{
+  $("#casoSalaTitulo").textContent=TRAMAS[casoId].titulo;
+  $("#errorSala").hidden=true;
+  $("#lobby").showModal();
+});
+$("#cerrarLobby").addEventListener("click",()=>$("#lobby").close());
+$("#abrirReglas").addEventListener("click",()=>$("#reglas").showModal());
 $("#invitar").addEventListener("click",copiarInvitacion);
 let solicitudInstalacion=null;
 const botonInstalar=$("#instalar");
@@ -595,13 +685,15 @@ botonInstalar.addEventListener("click",async()=>{
 if("serviceWorker" in navigator&&location.protocol!=="file:"){
   navigator.serviceWorker.register("/service-worker.js",{updateViaCache:"none"}).catch(error=>console.error("No se pudo preparar el acceso instalable.",error));
 }
-if(!tramaDesbloqueada(casoId)){casoId="aurelia";SOSP=SOSP_AURELIA;OPC=OPC_AURELIA;E=cargar()}
+if(!codigoInvitacion&&!tramaDesbloqueada(casoId)){casoId="aurelia";SOSP=SOSP_AURELIA;OPC=OPC_AURELIA;E=cargar()}
 document.body.dataset.trama=casoId;
 document.title=`Encontrándonos | ${TRAMAS[casoId].titulo}`;
 document.querySelector('meta[name="theme-color"]').content=casoId==="noche-ciudad"?"#171b2b":"#eaf3f7";
 $("#tituloCaso").textContent=TRAMAS[casoId].titulo;
 $("#subtituloCaso").textContent=TRAMAS[casoId].resumen;
+$("#casoSalaTitulo").textContent=TRAMAS[casoId].titulo;
 armarAcusacion();pintarTramas();pintarSosp();pintarChat();
 if(E.resuelto)mostrarVeredicto(E.resuelto);
 const _sel=pintarSosp;pintarSosp=function(){_sel();if(cfg.pistas.length)pintarPistas()};
+iniciarJuego();
 cargarSalaGuardada();

@@ -20,6 +20,8 @@ La prueba se comparte por el canal privado que la pareja elija; la aplicación n
 
 ## Partidas competitivas
 
+La pantalla principal muestra las tramas en una fila horizontal; cada caso tiene su propia sección de juego y sus controles de sala. Una sala queda vinculada al caso que se eligió al crearla, y su invitación incluye tanto el código como el caso. El avance y el acceso a la siguiente trama se mantienen independientes.
+
 Puedes crear una sala e invitar a otras personas por enlace o código. Cada fiscal escribe su nombre y conserva sus propias conversaciones, notas, cupones e intentos. Hay un máximo de cuatro fiscales por sala y las preguntas a Gemini se comparten: la sala tiene 15 al día en total. La competencia muestra el mejor porcentaje de aciertos entre los siete campos de la acusación, sin revelar cuáles son correctos; la barra no retrocede ante un intento menos acertado. La primera persona en completar los siete campos se anuncia como ganadora, pero los demás pueden seguir jugando. Cada fiscal conserva cinco intentos. El modo individual sigue disponible con 15 preguntas diarias.
 
 Al conversar, selecciona una parte de la respuesta del sospechoso y pulsa «Guardar selección» para añadirla a tu libreta; si no seleccionas texto, se guarda la respuesta completa. En una sala, chats y notas se conservan en privado durante la partida y se borran tras 14 días sin actividad.

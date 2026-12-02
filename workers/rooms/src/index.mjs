@@ -179,9 +179,9 @@ export class RoomCoordinator {
       return json({ error: "La solicitud no tiene el formato esperado." }, 400);
     }
 
-    if (body.accion === "crear") return this.createRoom(body);
     const caso = body.caso || "aurelia";
     if (!CASE_IDS.has(caso)) return json({ error: "La trama seleccionada no existe." }, 400);
+    if (body.accion === "crear") return this.createRoom(body, caso);
 
     const room = await this.ctx.storage.get("room");
     if (!room) return json({ error: "La sala no existe o ya fue eliminada." }, 404);
@@ -191,7 +191,12 @@ export class RoomCoordinator {
       return json({ error: "La sala venció por inactividad. Crea una nueva partida." }, 410);
     }
 
-    if (body.accion === "unirse") return this.joinRoom(room, body);
+    if (body.accion === "unirse") {
+      if (caso !== (room.casoId || "aurelia")) {
+        return json({ error: "Esta sala pertenece a otro caso." }, 409);
+      }
+      return this.joinRoom(room, body, caso);
+    }
 
     const token = typeof body.token === "string" ? body.token : "";
     const tokenHash = await hashToken(token);
@@ -199,6 +204,9 @@ export class RoomCoordinator {
     if (!player) return json({ error: "No tienes acceso a esta sala. Verifica el enlace o vuelve a unirte." }, 401);
     if (caso === "noche-ciudad" && !player.unlockedCases?.includes("noche-ciudad") && !caseStats(player, "aurelia").solved) {
       return json({ error: "Resuelve primero el caso de la Estación Aurelia para desbloquear esta trama." }, 403);
+    }
+    if (caso !== (room.casoId || "aurelia")) {
+      return json({ error: "Esta sala pertenece a otro caso." }, 409);
     }
 
     if (body.accion === "estado") {
@@ -235,7 +243,7 @@ export class RoomCoordinator {
     return json({ error: "La acción de sala no es válida." }, 400);
   }
 
-  async createRoom(body) {
+  async createRoom(body, caso) {
     const name = cleanName(body.nombre);
     const code = typeof body.codigo === "string" ? body.codigo : "";
     if (!name) return json({ error: "Escribe tu nombre de fiscal (máximo 30 caracteres)." }, 400);
@@ -248,9 +256,10 @@ export class RoomCoordinator {
     if (existing) await this.ctx.storage.deleteAll();
 
     const now = Date.now();
-    const player = await this.createPlayer(name, now);
+    const player = await this.createPlayer(name, now, caso);
     const room = {
       code,
+      casoId: caso,
       createdAt: now,
       lastActivityAt: now,
       expiresAt: now + ROOM_TTL_MS,
@@ -261,24 +270,24 @@ export class RoomCoordinator {
     };
     await this.ctx.storage.put({
       room,
-      [playerStateKey(player.metadata.id, "aurelia")]: player.state,
+      [playerStateKey(player.metadata.id, caso)]: player.state,
     });
     await this.ctx.storage.setAlarm(room.expiresAt);
-    return json(this.joinResponse(room, player, body.limite));
+    return json(this.joinResponse(room, player, body.limite, caso));
   }
 
-  async joinRoom(room, body) {
+  async joinRoom(room, body, caso) {
     const name = cleanName(body.nombre);
     if (!name) return json({ error: "Escribe tu nombre de fiscal (máximo 30 caracteres)." }, 400);
     if (room.players.length >= MAX_PLAYERS) return json({ error: "La sala ya tiene cuatro fiscales y está completa." }, 409);
 
-    const player = await this.createPlayer(name, Date.now());
+    const player = await this.createPlayer(name, Date.now(), caso);
     room.players.push(player.metadata);
-    await this.touch(room, true, { [playerStateKey(player.metadata.id, "aurelia")]: player.state });
-    return json(this.joinResponse(room, player, body.limite));
+    await this.touch(room, true, { [playerStateKey(player.metadata.id, caso)]: player.state });
+    return json(this.joinResponse(room, player, body.limite, caso));
   }
 
-  async createPlayer(name, now) {
+  async createPlayer(name, now, caso = "aurelia") {
     const token = randomHex(32);
     const id = randomHex(12);
     const metadata = {
@@ -291,20 +300,20 @@ export class RoomCoordinator {
       solved: false,
       reward: null,
       cases: {},
-      unlockedCases: ["aurelia"],
+      unlockedCases: caso === "aurelia" ? ["aurelia"] : ["aurelia", caso],
     };
     return { token, metadata, state: emptyPlayerState() };
   }
 
-  joinResponse(room, player, requestedLimit) {
+  joinResponse(room, player, requestedLimit, caso = "aurelia") {
     const limite = Number.isInteger(requestedLimit) && requestedLimit > 0 && requestedLimit <= 100 ? requestedLimit : 15;
-    const progreso = caseStats(player.metadata, "aurelia");
+    const progreso = caseStats(player.metadata, caso);
     return {
       codigo: room.code,
       token: player.token,
-      fiscales: publicPlayers(room, "aurelia"),
-      ganador: room.winner,
-      preguntasHoy: resumenPreguntas(room, limite, "aurelia"),
+      fiscales: publicPlayers(room, caso),
+      ganador: caseWinner(room, caso),
+      preguntasHoy: resumenPreguntas(room, limite, caso),
       jugador: {
         id: player.metadata.id,
         nombre: player.metadata.name,

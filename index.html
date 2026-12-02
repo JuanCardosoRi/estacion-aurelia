@@ -15,28 +15,36 @@
 </head>
 <body>
 <div class="wrap">
-<header>
-  <div class="titulo"><img class="logo" src="/assets/icons/aurelia.svg" alt=""><div><h1>Encontrándonos</h1><p><strong id="tituloCaso">El robo en la Estación Aurelia</strong> · <span id="subtituloCaso">Caso AUR-09 · 03:40 AM · Vial K-9 desaparecido</span></p></div></div>
-  <div class="estado">
-    <span class="chip" id="salaInfo" hidden></span>
-    <button class="btn sec" id="invitar" hidden>Copiar invitación</button>
-    <span class="sello" id="dia">Día …</span>
-    <span class="chip" id="preg">Preguntas: …</span>
-    <button class="btn sec" id="instalar" hidden>Instalar juego</button>
-    <button class="btn sec" onclick="reglas.showModal()">Dinámica</button>
-    <button class="btn sec" onclick="reiniciar()">Reiniciar</button>
-  </div>
-</header>
+<header class="app-header"><h1>Encontrándonos</h1></header>
 
 <section class="panel casos-panel" aria-label="Casos de la investigación">
-  <div class="casos-cabecera"><div><h2>Casos</h2><p>Resuelve cada caso para desbloquear la siguiente trama.</p></div></div>
+  <div class="casos-cabecera"><h2>Casos</h2></div>
   <nav class="selector-tramas" id="selectorTramas" aria-label="Selecciona un caso"></nav>
+</section>
+
+<section class="apartado-caso" id="apartadoCaso" aria-label="Caso seleccionado">
+<section class="panel caso-controles">
+  <div class="caso-identidad"><h2 id="tituloCaso">El robo en la Estación Aurelia</h2><p id="subtituloCaso">Caso AUR-09 · 03:40 AM · Vial K-9 desaparecido</p></div>
+  <div class="caso-toolbar">
+    <div class="caso-progreso">
+      <span class="chip" id="salaInfo" hidden></span>
+      <span class="sello" id="dia">Día …</span>
+      <span class="chip" id="preg">Preguntas: …</span>
+    </div>
+    <div class="caso-acciones">
+      <button class="btn" id="gestionarSala">Crear o unirse a sala</button>
+      <button class="btn sec" id="invitar" hidden>Copiar invitación</button>
+      <button class="btn sec" id="instalar" hidden>Instalar juego</button>
+      <button class="btn sec" id="abrirReglas">Dinámica</button>
+      <button class="btn sec" id="reiniciar" onclick="reiniciar()">Reiniciar caso</button>
+    </div>
+    <span id="estadoSync" role="status" aria-live="polite"></span>
+  </div>
 </section>
 
 <section class="panel competencia" id="competencia" aria-label="Progreso de la sala" hidden>
   <div class="competencia-titulo">
     <div><h2>Fiscales en la sala</h2><p>Solo se comparte el porcentaje de aciertos.</p></div>
-    <span id="estadoSync" role="status" aria-live="polite"></span>
   </div>
   <div id="jugadores"></div>
   <p id="anuncioGanador" class="anuncio-ganador" hidden></p>
@@ -74,6 +82,7 @@
   <button class="btn" id="acusar" onclick="acusar()">Emitir orden de captura</button>
   <div id="veredicto" hidden></div>
 </section>
+</section>
 </div>
 
 <dialog id="reglas">
@@ -91,8 +100,8 @@
 </dialog>
 
 <dialog id="lobby" class="lobby">
-  <h2 class="reglasTitulo">Elige cómo jugar</h2>
-  <p>Crea una sala e invita hasta a tres fiscales más, o únete con su código.</p>
+  <h2 class="reglasTitulo">Sala · <span id="casoSalaTitulo">El robo en la Estación Aurelia</span></h2>
+  <p>Crea una sala para este caso o únete con el código de otra persona.</p>
   <label for="nombreFiscal">Tu nombre de fiscal</label>
   <input id="nombreFiscal" maxlength="30" autocomplete="nickname" placeholder="Ej. Laura" required>
   <button class="btn" id="crearSala" type="button">Crear sala</button>
@@ -101,7 +110,8 @@
     <input id="codigoSala" maxlength="8" autocomplete="off" autocapitalize="characters" placeholder="8 caracteres">
     <button class="btn sec" id="unirseSala" type="submit">Unirme a una sala</button>
   </form>
-  <button class="btn sec" id="jugarSolo" type="button">Jugar en este dispositivo</button>
+  <button class="btn sec" id="jugarSolo" type="button">Continuar en este dispositivo</button>
+  <button class="btn sec cerrar-lobby" id="cerrarLobby" type="button">Cerrar</button>
   <p id="errorSala" class="error-sala" role="alert" hidden></p>
   <small>Los interrogatorios y las notas son privados. El progreso compartido muestra solo el porcentaje de aciertos.</small>
 </dialog>

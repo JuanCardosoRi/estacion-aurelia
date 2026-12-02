@@ -86,7 +86,7 @@ test("Pages does not expose internal question reservation actions to clients", a
   assert.equal(response.status, 400);
 });
 
-test("the second room storyline stays locked until the first is solved and keeps separate progress", async () => {
+test("the second storyline uses its own room and keeps progress separate", async () => {
   const env = { ROOMS: createNamespace() };
   const created = await call(env, { accion: "crear", nombre: "Ana" });
   const room = await created.json();
@@ -117,11 +117,14 @@ test("the second room storyline stays locked until the first is solved and keeps
   assert.equal(solved.status, 200);
   assert.equal((await solved.json()).resuelto, true);
 
+  const secondRoomResponse = await call(env, { accion: "crear", caso: "noche-ciudad", nombre: "Ana" });
+  assert.equal(secondRoomResponse.status, 200);
+  const secondRoom = await secondRoomResponse.json();
   const unlocked = await call(env, {
     accion: "acusar",
     caso: "noche-ciudad",
-    codigo: room.codigo,
-    token: room.token,
+    codigo: secondRoom.codigo,
+    token: secondRoom.token,
     acusacion: {
       culpable: "bruno",
       lugar: "terraza",
@@ -146,6 +149,13 @@ test("the second room storyline stays locked until the first is solved and keeps
     incluirEstado: true,
   });
   assert.equal((await firstCase.json()).jugador.intentos, 1);
+  const wrongRoomCase = await call(env, {
+    accion: "estado",
+    caso: "noche-ciudad",
+    codigo: room.codigo,
+    token: room.token,
+  });
+  assert.equal(wrongRoomCase.status, 409);
 
   const reset = await call(env, {
     accion: "reiniciar",
@@ -157,8 +167,8 @@ test("the second room storyline stays locked until the first is solved and keeps
   const secondCase = await call(env, {
     accion: "estado",
     caso: "noche-ciudad",
-    codigo: room.codigo,
-    token: room.token,
+    codigo: secondRoom.codigo,
+    token: secondRoom.token,
     incluirEstado: true,
   });
   const secondState = await secondCase.json();

@@ -48,8 +48,8 @@ async function post(actor, body) {
   return { status: response.status, body: await response.json() };
 }
 
-async function createRoom(actor, name = "Ana") {
-  const result = await post(actor, { accion: "crear", codigo: "ABCDEFGH", nombre: name });
+async function createRoom(actor, name = "Ana", caso = "aurelia") {
+  const result = await post(actor, { accion: "crear", codigo: "ABCDEFGH", nombre: name, caso });
   assert.equal(result.status, 200);
   return result.body;
 }
@@ -166,27 +166,45 @@ test("daily questions are shared across players and failed requests release thei
 });
 
 test("daily question limits are tracked separately for each storyline", async () => {
-  const actor = createActor();
-  const player = await createRoom(actor);
-  const solvedFirst = await post(actor, {
-    accion: "acusar",
-    token: player.token,
-    evaluacion: { aciertos: 7, total: 7, recompensa: "Resuelto" },
-  });
-  assert.equal(solvedFirst.body.resuelto, true);
-
-  const reserve = (caso, id) => post(actor, {
+  const primeraSala = createActor();
+  const nocheSala = createActor();
+  const primera = await createRoom(primeraSala);
+  const noche = await createRoom(nocheSala, "Bea", "noche-ciudad");
+  const reserve = (actor, caso, token, id) => post(actor, {
     accion: "reservarPregunta",
     caso,
-    token: player.token,
+    token,
     dia: 1,
     limite: 1,
     solicitudId: id.repeat(32),
   });
-  assert.equal((await reserve("aurelia", "a")).status, 200);
-  assert.equal((await reserve("noche-ciudad", "b")).status, 200);
-  assert.equal((await reserve("aurelia", "c")).status, 429);
-  assert.equal((await reserve("noche-ciudad", "d")).status, 429);
+  assert.equal((await reserve(primeraSala, "aurelia", primera.token, "a")).status, 200);
+  assert.equal((await reserve(nocheSala, "noche-ciudad", noche.token, "b")).status, 200);
+  assert.equal((await reserve(primeraSala, "aurelia", primera.token, "c")).status, 429);
+  assert.equal((await reserve(nocheSala, "noche-ciudad", noche.token, "d")).status, 429);
+});
+
+test("each room belongs to the storyline selected when it is created", async () => {
+  const actor = createActor();
+  const nightCasePlayer = await createRoom(actor, "Ana", "noche-ciudad");
+  const ownState = await post(actor, {
+    accion: "estado",
+    caso: "noche-ciudad",
+    token: nightCasePlayer.token,
+    incluirEstado: true,
+  });
+  const wrongCase = await post(actor, {
+    accion: "estado",
+    caso: "aurelia",
+    token: nightCasePlayer.token,
+  });
+  const wrongJoin = await post(actor, { accion: "unirse", caso: "aurelia", nombre: "Bea" });
+
+  assert.equal(ownState.status, 200);
+  assert.equal(ownState.body.jugador.estado.notas, "");
+  assert.equal(wrongCase.status, 409);
+  assert.equal(wrongJoin.status, 409);
+  assert.equal(wrongJoin.body.error, "Esta sala pertenece a otro caso.");
 });
 
 test("concurrent question reservations cannot exceed the room limit", async () => {

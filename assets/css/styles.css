@@ -1,7 +1,7 @@
 :root{--papel:#eaf3f7;--tinta:#26335c;--suave:#5b678c;--menta:#cdeedd;--lila:#e2d9fa;--sol:#fff0a8;--rosa:#fad3df;--cielo:#cfe3ff;--blanco:#fffefb}
 body[data-trama="noche-ciudad"]{--papel:#171b2b;--tinta:#eee9df;--suave:#b9b5c5;--menta:#34423f;--lila:#48384f;--sol:#a87943;--rosa:#65404b;--cielo:#364c66;--blanco:#242a3b;background-image:linear-gradient(#293044 1px,transparent 1px),linear-gradient(90deg,#293044 1px,transparent 1px)}
-body[data-trama="noche-ciudad"] .titulo{background:#3a3042}
-body[data-trama="noche-ciudad"] .titulo:before{background:#a8794380}
+body[data-trama="noche-ciudad"] .trama.activa,
+body[data-trama="noche-ciudad"] .caso-controles{background:#3a3042}
 body[data-trama="noche-ciudad"] .sello{color:#e3a9a0;border-color:#e3a9a0}
 body[data-trama="noche-ciudad"] .btn:not(.sec){background:#b88145;color:#171b2b}
 body[data-trama="noche-ciudad"] .msg.yo{background:#66513a}
@@ -27,26 +27,20 @@ button,select,textarea,input{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid #6d83e8;outline-offset:2px}
 .wrap{max-width:1180px;margin:0 auto;padding:18px}
-header{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:18px}
-.titulo{display:flex;align-items:center;gap:12px;background:var(--sol);padding:14px 26px 16px;border-radius:6px 28px 8px 30px;transform:rotate(-1.2deg);box-shadow:4px 5px 0 #26335c22;position:relative}
-.titulo:before{content:"";position:absolute;top:-10px;left:42%;width:90px;height:22px;background:#ffb7c880;transform:rotate(3deg)}
-.logo{width:52px;height:52px;flex:none;border-radius:12px}
-h1{margin:0;font-size:2.1rem;line-height:1.1}
-.titulo p{margin:2px 0 0;font-size:.9rem;color:var(--suave)}
-.estado{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.casos-panel{margin-bottom:18px;border-radius:20px 8px 24px 10px}
-.casos-cabecera{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+header{display:flex;align-items:center;justify-content:flex-start;margin-bottom:12px}
+.app-header h1{margin:0;font-size:2rem;line-height:1.1}
+.casos-panel{margin-bottom:14px;border-radius:14px 6px 18px 8px;padding:10px 12px}
+.casos-cabecera{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
 .casos-cabecera h2{margin:0}
-.casos-cabecera p{margin:0;color:var(--suave);font-size:.9rem}
-.selector-tramas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
-.trama{min-width:0;min-height:160px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;border:2px solid var(--tinta);border-radius:18px 7px 18px 7px;background:var(--blanco);color:var(--tinta);padding:14px 16px;text-align:left}
+.selector-tramas{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.trama{flex:0 0 190px;min-width:0;min-height:112px;display:flex;flex-direction:column;align-items:flex-start;gap:3px;border:1.5px solid var(--tinta);border-radius:12px 5px 14px 6px;background:var(--blanco);color:var(--tinta);padding:8px 10px;text-align:left;scroll-snap-align:start}
 .trama.activa{background:var(--sol);box-shadow:3px 3px 0 #26335c33}
 .trama.resuelta{border-color:#5d9d77}
 .trama:disabled{opacity:.65;cursor:not-allowed;border-style:dashed}
-.trama-numero{font-size:.76rem;text-transform:uppercase;letter-spacing:.08em;color:var(--suave)}
-.trama-titulo{font-family:'Patrick Hand',cursive;font-size:1.35rem;font-weight:400;line-height:1.15}
-.trama-descripcion{font-size:.86rem;font-weight:400;line-height:1.35}
-.trama-estado{margin-top:auto;padding-top:5px;font-size:.79rem;font-weight:800}
+.trama-numero{font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--suave)}
+.trama-titulo{font-family:'Patrick Hand',cursive;font-size:1.1rem;font-weight:400;line-height:1.1}
+.trama-descripcion{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2;font-size:.76rem;font-weight:400;line-height:1.2}
+.trama-estado{margin-top:auto;padding-top:3px;font-size:.68rem;font-weight:800}
 .sello{border:3px solid #d1456b;color:#d1456b;border-radius:50%/60%;padding:6px 16px;transform:rotate(4deg);font-family:'Patrick Hand';font-size:1.25rem;background:#fff8}
 .chip{background:var(--blanco);border:2px solid var(--tinta);border-radius:20px 8px 20px 8px;padding:5px 14px;font-weight:800;font-size:.9rem}
 .btn{background:var(--tinta);color:#fff;border:0;border-radius:14px 6px 14px 6px;padding:9px 18px;font-weight:800}
@@ -58,6 +52,15 @@ main{display:grid;grid-template-columns:230px minmax(0,1fr) 320px;gap:18px;align
 .p1{border-radius:26px 8px 30px 10px}.p2{border-radius:10px 30px 12px 28px}.p3{border-radius:30px 12px 8px 26px}
 .panel h2{margin:0 0 10px;font-size:1.5rem}
 .competencia{margin-bottom:18px;border-radius:20px 8px 24px 10px}
+.apartado-caso{min-width:0}
+.caso-controles{margin-bottom:14px;border-radius:20px 8px 24px 10px}
+.caso-identidad h2{margin:0;font-size:1.5rem}
+.caso-identidad p{margin:0 0 12px;color:var(--suave);font-size:.88rem}
+.caso-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.caso-progreso,.caso-acciones{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.caso-progreso{margin-right:auto}
+.caso-acciones .btn{min-height:40px;padding:7px 12px;font-size:.86rem}
+.caso-toolbar #estadoSync{flex:1 0 100%;text-align:left;min-height:1.2em}
 .competencia[hidden]{display:none}
 .competencia-titulo{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .competencia-titulo h2{margin:0}
@@ -125,6 +128,7 @@ dialog li{margin-bottom:6px}
 .lobby>label,.lobby form label{display:block;margin:12px 0 4px;font-weight:800}
 .lobby input{width:100%;min-height:44px;padding:8px 12px;border:2px solid var(--tinta);border-radius:12px 4px 12px 4px;background:#fff}
 #crearSala,#jugarSolo{width:100%;margin-top:10px}
+#cerrarLobby{width:100%;margin-top:8px}
 #formUnirse{margin-top:12px;padding-top:8px;border-top:1px dashed #9aa2bd}
 #unirseSala{width:100%;margin-top:8px}
 .lobby>small{display:block;margin-top:12px;color:var(--suave)}
@@ -132,18 +136,15 @@ dialog li{margin-bottom:6px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:640px){
   .wrap{padding:12px}
-  header{align-items:stretch;gap:14px}
-  .titulo{padding:14px 18px;transform:none}
-  .logo{width:44px;height:44px}
-  .titulo:before{left:32%;width:72px}
-  h1{font-size:clamp(1.7rem,8vw,2.1rem)}
-  .estado{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  header{margin-bottom:10px}
+  .app-header h1{font-size:1.8rem}
   .casos-panel{margin-bottom:12px}
-  .selector-tramas{grid-template-columns:minmax(0,1fr)}
-  .trama{min-height:140px}
-  .estado>*{min-width:0;text-align:center}
-  .estado .btn{min-height:44px;padding:8px 10px}
-  .sello{padding:6px 8px}
+  .trama{flex-basis:clamp(128px,38vw,150px);min-height:108px;padding:7px 8px}
+  .sello{padding:5px 9px}
+  .caso-toolbar{align-items:stretch}
+  .caso-progreso{width:100%;margin-right:0}
+  .caso-acciones{width:100%}
+  .caso-acciones .btn{flex:1 1 auto}
   .competencia-titulo{align-items:flex-start;flex-direction:column;gap:0}
   #estadoSync{text-align:left}
   #jugadores{grid-template-columns:minmax(0,1fr)}
