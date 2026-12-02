@@ -1,5 +1,11 @@
 # Reglas y datos del juego
 
+## Tramas
+
+El panel «Casos» muestra las tramas disponibles y su estado. «Noche en la ciudad» se desbloquea al resolver «El robo en la Estación Aurelia»; el progreso, los intentos y las notas se guardan por separado para cada trama. Cada historia tiene cinco sospechosos, siete campos de acusación y una paleta visual propia.
+
+La segunda trama es un asesinato ficticio durante una noche lluviosa en el club Eclipse. Nicolás Rivas aparece muerto en la terraza. Entre los cinco sospechosos están Lucía Herrera, su novia, y Bruno Acosta, su mejor amigo. Sus peritajes se liberan de dos en dos durante siete días desde el 2 de diciembre de 2026.
+
 ## Calendario y preguntas
 
 El caso inicia el 29 de noviembre de 2026. La fecha, los siete días y las 15 preguntas diarias están configurados en `../functions/api/interrogar.js`. El día del juego se calcula con la fecha de Colombia (UTC-5). Antes de la fecha de inicio, el juego no libera peritajes ni permite interrogar o acusar.

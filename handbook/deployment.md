@@ -10,6 +10,8 @@
 
 Pages Functions requiere integración con Git o Wrangler; la carga directa de archivos no las publica. El nombre del proyecto produce una URL `*.pages.dev`. Esa URL es un origen distinto de `estacion-aurelia.netlify.app`, por lo que `localStorage` no se comparte automáticamente. Para conservar el mismo dominio se necesitaría un dominio propio bajo control del usuario.
 
+No abras `index.html` directamente con `file://`: las rutas `/api/interrogar` y `/api/sala` sólo existen al servir la aplicación con Cloudflare Pages o Wrangler. Al abrir el archivo local, las funciones del juego no están disponibles y el navegador puede mostrar `403`.
+
 ## Habilitar salas multijugador
 
 El Durable Object se despliega como Worker separado. Desde la raíz del repositorio, autentícate con Wrangler si hace falta y despliega la configuración incluida:

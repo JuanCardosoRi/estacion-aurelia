@@ -85,3 +85,84 @@ test("Pages does not expose internal question reservation actions to clients", a
   });
   assert.equal(response.status, 400);
 });
+
+test("the second room storyline stays locked until the first is solved and keeps separate progress", async () => {
+  const env = { ROOMS: createNamespace() };
+  const created = await call(env, { accion: "crear", nombre: "Ana" });
+  const room = await created.json();
+
+  const locked = await call(env, {
+    accion: "estado",
+    caso: "noche-ciudad",
+    codigo: room.codigo,
+    token: room.token,
+  });
+  assert.equal(locked.status, 403);
+
+  const solved = await call(env, {
+    accion: "acusar",
+    caso: "aurelia",
+    codigo: room.codigo,
+    token: room.token,
+    acusacion: {
+      culpable: "nadia",
+      entrada: "puerta",
+      retina: "foto",
+      uv: "guantes",
+      escondite: "termo",
+      motivo: "helix",
+      escape: "helicoptero",
+    },
+  });
+  assert.equal(solved.status, 200);
+  assert.equal((await solved.json()).resuelto, true);
+
+  const unlocked = await call(env, {
+    accion: "acusar",
+    caso: "noche-ciudad",
+    codigo: room.codigo,
+    token: room.token,
+    acusacion: {
+      culpable: "bruno",
+      lugar: "terraza",
+      arma: "trofeo",
+      acceso: "tarjeta",
+      hora: "0120",
+      motivo: "regalias",
+      ocultamiento: "estuche",
+    },
+  });
+  assert.equal(unlocked.status, 200);
+  const result = await unlocked.json();
+  assert.equal(result.resuelto, true);
+  assert.equal(result.porcentaje, 100);
+  assert.equal(result.ganador.nombre, "Ana");
+
+  const firstCase = await call(env, {
+    accion: "estado",
+    caso: "aurelia",
+    codigo: room.codigo,
+    token: room.token,
+    incluirEstado: true,
+  });
+  assert.equal((await firstCase.json()).jugador.intentos, 1);
+
+  const reset = await call(env, {
+    accion: "reiniciar",
+    caso: "aurelia",
+    codigo: room.codigo,
+    token: room.token,
+  });
+  assert.equal(reset.status, 200);
+  const secondCase = await call(env, {
+    accion: "estado",
+    caso: "noche-ciudad",
+    codigo: room.codigo,
+    token: room.token,
+    incluirEstado: true,
+  });
+  const secondState = await secondCase.json();
+  assert.equal(secondCase.status, 200);
+  assert.equal(secondState.jugador.intentos, 1);
+  assert.equal(secondState.jugador.resuelto, result.recompensa);
+});

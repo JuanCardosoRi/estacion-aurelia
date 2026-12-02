@@ -1,4 +1,24 @@
 :root{--papel:#eaf3f7;--tinta:#26335c;--suave:#5b678c;--menta:#cdeedd;--lila:#e2d9fa;--sol:#fff0a8;--rosa:#fad3df;--cielo:#cfe3ff;--blanco:#fffefb}
+body[data-trama="noche-ciudad"]{--papel:#171b2b;--tinta:#eee9df;--suave:#b9b5c5;--menta:#34423f;--lila:#48384f;--sol:#a87943;--rosa:#65404b;--cielo:#364c66;--blanco:#242a3b;background-image:linear-gradient(#293044 1px,transparent 1px),linear-gradient(90deg,#293044 1px,transparent 1px)}
+body[data-trama="noche-ciudad"] .titulo{background:#3a3042}
+body[data-trama="noche-ciudad"] .titulo:before{background:#a8794380}
+body[data-trama="noche-ciudad"] .sello{color:#e3a9a0;border-color:#e3a9a0}
+body[data-trama="noche-ciudad"] .btn:not(.sec){background:#b88145;color:#171b2b}
+body[data-trama="noche-ciudad"] .msg.yo{background:#66513a}
+body[data-trama="noche-ciudad"] .msg.el{background:#364c66}
+body[data-trama="noche-ciudad"] .pista:nth-child(even){background:#65404b}
+body[data-trama="noche-ciudad"] #f input,
+body[data-trama="noche-ciudad"] .grid7 select,
+body[data-trama="noche-ciudad"] .lobby input{background:#171b2b;color:#eee9df}
+body[data-trama="noche-ciudad"] #notas{color:#eee9df;background:repeating-linear-gradient(#46404a,#46404a 27px,#746254 28px)}
+body[data-trama="noche-ciudad"] .anotar,
+body[data-trama="noche-ciudad"] .pista button,
+body[data-trama="noche-ciudad"] .cupon button{background:#171b2b;color:#eee9df}
+body[data-trama="noche-ciudad"] .fiscal-card{background:#343748}
+body[data-trama="noche-ciudad"] .fiscal-card.yo{background:#324740}
+body[data-trama="noche-ciudad"] .anuncio-ganador{color:#171b2b}
+body[data-trama="noche-ciudad"] #veredicto{color:#171b2b}
+body[data-trama="noche-ciudad"] .trama.resuelta{border-color:#71c99b}
 *{box-sizing:border-box}
 body{margin:0;font-family:Nunito,sans-serif;color:var(--tinta);background:var(--papel);
 background-image:linear-gradient(#c9dbe4 1px,transparent 1px),linear-gradient(90deg,#c9dbe4 1px,transparent 1px);background-size:28px 28px;line-height:1.5}
@@ -14,6 +34,19 @@ header{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:s
 h1{margin:0;font-size:2.1rem;line-height:1.1}
 .titulo p{margin:2px 0 0;font-size:.9rem;color:var(--suave)}
 .estado{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.casos-panel{margin-bottom:18px;border-radius:20px 8px 24px 10px}
+.casos-cabecera{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.casos-cabecera h2{margin:0}
+.casos-cabecera p{margin:0;color:var(--suave);font-size:.9rem}
+.selector-tramas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.trama{min-width:0;min-height:160px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;border:2px solid var(--tinta);border-radius:18px 7px 18px 7px;background:var(--blanco);color:var(--tinta);padding:14px 16px;text-align:left}
+.trama.activa{background:var(--sol);box-shadow:3px 3px 0 #26335c33}
+.trama.resuelta{border-color:#5d9d77}
+.trama:disabled{opacity:.65;cursor:not-allowed;border-style:dashed}
+.trama-numero{font-size:.76rem;text-transform:uppercase;letter-spacing:.08em;color:var(--suave)}
+.trama-titulo{font-family:'Patrick Hand',cursive;font-size:1.35rem;font-weight:400;line-height:1.15}
+.trama-descripcion{font-size:.86rem;font-weight:400;line-height:1.35}
+.trama-estado{margin-top:auto;padding-top:5px;font-size:.79rem;font-weight:800}
 .sello{border:3px solid #d1456b;color:#d1456b;border-radius:50%/60%;padding:6px 16px;transform:rotate(4deg);font-family:'Patrick Hand';font-size:1.25rem;background:#fff8}
 .chip{background:var(--blanco);border:2px solid var(--tinta);border-radius:20px 8px 20px 8px;padding:5px 14px;font-weight:800;font-size:.9rem}
 .btn{background:var(--tinta);color:#fff;border:0;border-radius:14px 6px 14px 6px;padding:9px 18px;font-weight:800}
@@ -105,6 +138,9 @@ dialog li{margin-bottom:6px}
   .titulo:before{left:32%;width:72px}
   h1{font-size:clamp(1.7rem,8vw,2.1rem)}
   .estado{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .casos-panel{margin-bottom:12px}
+  .selector-tramas{grid-template-columns:minmax(0,1fr)}
+  .trama{min-height:140px}
   .estado>*{min-width:0;text-align:center}
   .estado .btn{min-height:44px;padding:8px 10px}
   .sello{padding:6px 8px}

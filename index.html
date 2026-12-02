@@ -16,7 +16,7 @@
 <body>
 <div class="wrap">
 <header>
-  <div class="titulo"><img class="logo" src="/assets/icons/aurelia.svg" alt=""><div><h1>Encontrándonos</h1><p>El Robo en la Estación Aurelia · Caso AUR-09 · 03:40 AM · Vial K-9 desaparecido</p></div></div>
+  <div class="titulo"><img class="logo" src="/assets/icons/aurelia.svg" alt=""><div><h1>Encontrándonos</h1><p><strong id="tituloCaso">El robo en la Estación Aurelia</strong> · <span id="subtituloCaso">Caso AUR-09 · 03:40 AM · Vial K-9 desaparecido</span></p></div></div>
   <div class="estado">
     <span class="chip" id="salaInfo" hidden></span>
     <button class="btn sec" id="invitar" hidden>Copiar invitación</button>
@@ -27,6 +27,11 @@
     <button class="btn sec" onclick="reiniciar()">Reiniciar</button>
   </div>
 </header>
+
+<section class="panel casos-panel" aria-label="Casos de la investigación">
+  <div class="casos-cabecera"><div><h2>Casos</h2><p>Resuelve cada caso para desbloquear la siguiente trama.</p></div></div>
+  <nav class="selector-tramas" id="selectorTramas" aria-label="Selecciona un caso"></nav>
+</section>
 
 <section class="panel competencia" id="competencia" aria-label="Progreso de la sala" hidden>
   <div class="competencia-titulo">
@@ -74,12 +79,12 @@
 <dialog id="reglas">
   <h2 class="reglasTitulo">Dinámica de Encontrándonos</h2>
   <ol>
-    <li>Investiga el robo del vial K-9 interrogando a cinco sospechosos. Cada uno tiene secretos y su propia coartada.</li>
-    <li>El caso empieza el 29 de noviembre de 2026. Se liberan dos de los 14 peritajes cada día durante siete días; también puedes mostrárselos a un testigo.</li>
+    <li>Investiga la trama activa interrogando a cinco sospechosos. Cada uno tiene secretos y su propia coartada.</li>
+    <li>Cada trama tiene 14 peritajes que se liberan de dos en dos durante siete días desde su fecha de inicio. También puedes mostrárselos a un testigo.</li>
     <li>Tienes 15 preguntas por día. Se renuevan al cambiar el día en Colombia (UTC-5).</li>
-    <li>Los tres cupones opcionales pueden adelantar un peritaje cada uno. Cumple el reto, envía la prueba por el canal privado que prefieras y pulsa «Ya cumplí» para canjearlo.</li>
+    <li>En las tramas que tienen cupones, cada uno puede adelantar un peritaje. Cumple el reto, envía la prueba por el canal privado que prefieras y pulsa «Ya cumplí» para canjearlo.</li>
     <li>La foto, el audio o el video se comparten fuera del juego. Esta página no los sube ni los guarda y el canje funciona por confianza. Los retos son voluntarios; el paseo se puede grabar en un lugar tranquilo o cambiar por contar un chiste.</li>
-    <li>La acusación final tiene siete puntos y cinco intentos. Cruza testimonios y peritajes antes de acusar.</li>
+    <li>La acusación final tiene siete puntos y cinco intentos por trama. Resuelve los casos en orden para desbloquear la siguiente historia.</li>
     <li>En modo individual, los datos quedan en este navegador. En una sala, cada fiscal guarda sus chats y notas en privado; los demás solo ven nombres, porcentajes y quién resolvió primero. Las salas y sus datos se borran tras 14 días sin actividad.</li>
   </ol>
   <button class="btn" onclick="reglas.close()">Entendido</button>

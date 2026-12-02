@@ -165,6 +165,30 @@ test("daily questions are shared across players and failed requests release thei
   assert.equal(available.body.preguntasHoy.usadas, 2);
 });
 
+test("daily question limits are tracked separately for each storyline", async () => {
+  const actor = createActor();
+  const player = await createRoom(actor);
+  const solvedFirst = await post(actor, {
+    accion: "acusar",
+    token: player.token,
+    evaluacion: { aciertos: 7, total: 7, recompensa: "Resuelto" },
+  });
+  assert.equal(solvedFirst.body.resuelto, true);
+
+  const reserve = (caso, id) => post(actor, {
+    accion: "reservarPregunta",
+    caso,
+    token: player.token,
+    dia: 1,
+    limite: 1,
+    solicitudId: id.repeat(32),
+  });
+  assert.equal((await reserve("aurelia", "a")).status, 200);
+  assert.equal((await reserve("noche-ciudad", "b")).status, 200);
+  assert.equal((await reserve("aurelia", "c")).status, 429);
+  assert.equal((await reserve("noche-ciudad", "d")).status, 429);
+});
+
 test("concurrent question reservations cannot exceed the room limit", async () => {
   const actor = createActor();
   const first = await createRoom(actor);

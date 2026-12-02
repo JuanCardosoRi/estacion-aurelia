@@ -1,6 +1,7 @@
 import {
   diaActual,
   evaluarAcusacion,
+  fechaInicioCaso,
   generarInterrogatorio,
   PREGUNTAS_POR_DIA,
 } from "./interrogar.js";
@@ -35,6 +36,8 @@ export async function onRequest({ request, env }) {
   allowedActions.add("interrogar");
   if (!allowedActions.has(body.accion)) return json({ error: "La acción de sala no es válida." }, 400);
 
+  const caso = body.caso || "aurelia";
+  if (caso !== "aurelia" && caso !== "noche-ciudad") return json({ error: "La trama seleccionada no existe." }, 400);
   if (body.accion === "crear") {
     for (let attempt = 0; attempt < 5; attempt += 1) {
       const codigo = crearCodigo();
@@ -50,10 +53,10 @@ export async function onRequest({ request, env }) {
   }
 
   const payload = { ...body, codigo };
-  if (body.accion === "acusar") payload.evaluacion = evaluarAcusacion(body.acusacion);
+  if (body.accion === "acusar") payload.evaluacion = evaluarAcusacion(body.acusacion, caso);
   if (body.accion === "unirse") payload.limite = PREGUNTAS_POR_DIA;
   if (body.accion === "estado") {
-    payload.dia = diaActual();
+    payload.dia = diaActual(fechaInicioCaso(caso));
     payload.limite = PREGUNTAS_POR_DIA;
   }
   if (body.accion === "interrogar") return procesarInterrogatorio(env, codigo, payload);
@@ -61,12 +64,13 @@ export async function onRequest({ request, env }) {
 }
 
 async function procesarInterrogatorio(env, codigo, body) {
-  const dia = diaActual();
+  const dia = diaActual(fechaInicioCaso(body.caso));
   if (dia < 1) return json({ error: "El caso todavía no ha comenzado." }, 400);
   const bytes = crypto.getRandomValues(new Uint8Array(16));
   const solicitudId = Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
   const reserva = await forward(env.ROOMS, codigo, {
     accion: "reservarPregunta",
+    caso: body.caso,
     codigo,
     token: body.token,
     solicitudId,
@@ -79,33 +83,34 @@ async function procesarInterrogatorio(env, codigo, body) {
   try {
     conteo = await reserva.json();
   } catch (error) {
-    await terminarReserva(env.ROOMS, codigo, body.token, solicitudId, "liberarPregunta");
+    await terminarReserva(env.ROOMS, codigo, body.token, solicitudId, "liberarPregunta", body.caso);
     console.error("La sala respondió con una reserva de pregunta inválida.", error);
     return json({ error: "No se pudo confirmar el límite diario de preguntas." }, 502);
   }
 
   let resultado;
   try {
-    resultado = await generarInterrogatorio(body, env, dia);
+    resultado = await generarInterrogatorio(body, env, dia, body.caso);
   } catch (error) {
-    await terminarReserva(env.ROOMS, codigo, body.token, solicitudId, "liberarPregunta");
+    await terminarReserva(env.ROOMS, codigo, body.token, solicitudId, "liberarPregunta", body.caso);
     console.error("No se pudo completar el interrogatorio de la sala.", error);
     return json({ error: "No se pudo completar el interrogatorio. Inténtalo de nuevo." }, 500);
   }
 
   if (resultado.error) {
-    await terminarReserva(env.ROOMS, codigo, body.token, solicitudId, "liberarPregunta");
+    await terminarReserva(env.ROOMS, codigo, body.token, solicitudId, "liberarPregunta", body.caso);
     return json(resultado, 503);
   }
 
-  const confirmacion = await terminarReserva(env.ROOMS, codigo, body.token, solicitudId, "confirmarPregunta");
+  const confirmacion = await terminarReserva(env.ROOMS, codigo, body.token, solicitudId, "confirmarPregunta", body.caso);
   if (confirmacion?.preguntasHoy) conteo = confirmacion;
   return json({ ...resultado, preguntasHoy: conteo.preguntasHoy }, 200);
 }
 
-async function terminarReserva(namespace, codigo, token, solicitudId, accion) {
+async function terminarReserva(namespace, codigo, token, solicitudId, accion, caso) {
   const response = await forward(namespace, codigo, {
     accion,
+    caso,
     codigo,
     token,
     solicitudId,
