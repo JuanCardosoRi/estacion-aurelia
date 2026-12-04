@@ -16,9 +16,9 @@ En cada caso, el apartado «Historia del caso» aparece debajo de los controles 
 
 La vista principal adopta una estética de ciencia ficción invernal: cabecera ilustrada, tarjetas de casos con estados visibles y borde holográfico neón, paneles translúcidos, controles táctiles y una miniatura para la historia activa. La tarjeta seleccionada resalta con más brillo; la trama nocturna usa tonos violetas. La disposición sigue la referencia móvil en pantallas estrechas y reordena los mismos controles en columnas en escritorio; no se reemplazan las acciones del juego por una captura estática.
 
-El panel principal del caso (sala, día, preguntas disponibles, acciones y estado de conexión) usa un marco angular holográfico cian con centro de vidrio translúcido. El marco se extiende para contener visualmente los controles en tablet y escritorio, sin reducirlos; es decorativo y no intercepta clics ni altera el contenido.
+El panel principal conserva la información de sala, día, preguntas y conexión, pero ya no tiene una caja ni marco exterior: los controles quedan sobre el fondo en su posición habitual. Los botones de acción mantienen el borde LED y usan un relleno translúcido.
 
-Los botones de sala, invitación, dinámica y reinicio usan contornos azules luminosos dentro del marco. Su cuadrícula se adapta al espacio disponible, manteniendo el reinicio a todo lo ancho y evitando que los textos o controles salgan del panel.
+En teléfonos, el fondo usa la imagen vertical de Aurelia en una capa fija del tamaño de la pantalla, no escalada a la altura de toda la página; así permanece nítida durante el desplazamiento y evita costuras por repetición. Los paneles y controles móviles usan superficies más compactas y translúcidas.
 
 Las ilustraciones SVG de `../assets/images/` para las tarjetas e historias son arte vectorial provisional, creado para aproximarse a la referencia. El fondo principal de Aurelia usa la imagen JPEG entregada por el usuario; Noche en la ciudad conserva su ilustración propia. Revisar la interfaz en los anchos indicados abajo y comprobar que el fondo no provoque desplazamiento horizontal.
 

@@ -889,8 +889,41 @@ body[data-trama="noche-ciudad"] .trama.activa {
 }
 
 @media (max-width: 640px) {
+  html {
+    background-color: var(--space-950);
+  }
+
   body {
+    position: relative;
+    isolation: isolate;
+    background-color: transparent;
+    background-image: none;
     background-attachment: scroll;
+  }
+
+  body::before {
+    position: fixed;
+    z-index: -1;
+    inset: 0;
+    background-image:
+      linear-gradient(180deg, rgba(5, 15, 34, .12), rgba(7, 22, 46, .3)),
+      url("../images/aurelia-background-mobile.jpeg");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    content: "";
+    pointer-events: none;
+  }
+
+  body[data-trama="noche-ciudad"] {
+    background-color: transparent;
+    background-image: none;
+  }
+
+  body[data-trama="noche-ciudad"]::before {
+    background-image:
+      linear-gradient(180deg, rgba(11, 9, 28, .16), rgba(15, 12, 35, .36)),
+      url("../images/noche-ciudad.svg");
   }
 
   .wrap {
@@ -1144,36 +1177,16 @@ body[data-trama="noche-ciudad"] .trama.activa {
 
 .caso-controles {
   position: relative;
-  isolation: isolate;
   border: 0;
   border-radius: 0;
-  overflow: clip;
-  background:
-    radial-gradient(ellipse at 62% 35%, rgba(36, 83, 137, .2), transparent 58%),
-    linear-gradient(135deg, rgba(5, 20, 42, .5), rgba(8, 24, 49, .34));
+  overflow: visible;
+  background: transparent;
   box-shadow: none;
-  backdrop-filter: blur(8px);
+  backdrop-filter: none;
 }
 
 .caso-controles::before {
-  position: absolute;
-  z-index: 0;
-  inset: 0 -4.5vw 0 -2vw;
-  background: url("../images/holographic-panel-frame.svg") center / 100% 100% no-repeat;
-  content: "";
-  filter: drop-shadow(0 0 7px rgba(37, 223, 255, .28));
-  pointer-events: none;
-}
-
-.caso-controles > * {
-  position: relative;
-  z-index: 1;
-}
-
-body[data-trama="noche-ciudad"] .caso-controles {
-  background:
-    radial-gradient(ellipse at 62% 35%, rgba(91, 62, 137, .2), transparent 58%),
-    linear-gradient(135deg, rgba(17, 15, 39, .52), rgba(27, 21, 51, .36));
+  display: none;
 }
 
 @media (min-width: 641px) {
@@ -1202,8 +1215,9 @@ body[data-trama="noche-ciudad"] .caso-controles {
   padding: 9px 11px;
   border: 1px solid rgba(111, 235, 255, .95);
   border-radius: 15px;
-  background: linear-gradient(145deg, rgba(17, 61, 103, .82), rgba(6, 25, 52, .94));
+  background: linear-gradient(145deg, rgba(17, 61, 103, .26), rgba(6, 25, 52, .4));
   box-shadow: 0 0 0 1px rgba(58, 181, 255, .26), 0 0 12px rgba(51, 185, 255, .3), inset 0 0 12px rgba(82, 214, 255, .13);
+  backdrop-filter: none;
   color: #effbff;
   line-height: 1.2;
   overflow-wrap: anywhere;
@@ -1216,7 +1230,7 @@ body[data-trama="noche-ciudad"] .caso-controles {
 .caso-acciones .btn.sec:hover,
 .caso-acciones #reiniciar:hover {
   border-color: #c3fbff;
-  background: linear-gradient(145deg, rgba(30, 95, 145, .94), rgba(8, 39, 73, .98));
+  background: linear-gradient(145deg, rgba(30, 95, 145, .42), rgba(8, 39, 73, .56));
   box-shadow: 0 0 0 1px rgba(94, 224, 255, .5), 0 0 18px rgba(56, 192, 255, .56), inset 0 0 15px rgba(110, 229, 255, .2);
   color: #fff;
   filter: none;
@@ -1227,7 +1241,196 @@ body[data-trama="noche-ciudad"] .caso-acciones .btn,
 body[data-trama="noche-ciudad"] .caso-acciones .btn.sec,
 body[data-trama="noche-ciudad"] .caso-acciones #reiniciar {
   border-color: rgba(139, 227, 255, .95);
-  background: linear-gradient(145deg, rgba(39, 48, 101, .9), rgba(18, 25, 59, .96));
+  background: linear-gradient(145deg, rgba(39, 48, 101, .28), rgba(18, 25, 59, .42));
   box-shadow: 0 0 0 1px rgba(132, 133, 255, .28), 0 0 13px rgba(114, 143, 255, .36), inset 0 0 12px rgba(122, 194, 255, .14);
   color: #f5f4ff;
+}
+
+@media (max-width: 640px) {
+  .wrap {
+    padding: 8px 10px 20px;
+  }
+
+  .app-header {
+    min-height: 56px;
+    margin-bottom: 8px;
+    padding: 6px 10px;
+    background: linear-gradient(110deg, rgba(5, 17, 39, .48), rgba(23, 42, 75, .32));
+    backdrop-filter: none;
+  }
+
+  .app-header h1 {
+    font-size: clamp(1.8rem, 8vw, 2.25rem);
+  }
+
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+  }
+
+  .brand-stripes {
+    width: 24px;
+    height: 21px;
+  }
+
+  .casos-panel {
+    margin-bottom: 8px;
+    padding: 8px;
+    background:
+      linear-gradient(135deg, rgba(10, 26, 52, .4), rgba(15, 34, 65, .3)) padding-box,
+      conic-gradient(from 220deg, #42e7ff, #66a8ff 28%, #ba8dff 48%, #f09bdf 62%, #65ffe1 82%, #42e7ff) border-box;
+    box-shadow: 0 0 8px rgba(57, 224, 255, .2), inset 0 0 12px rgba(111, 218, 255, .07);
+    backdrop-filter: none;
+  }
+
+  .selector-tramas {
+    gap: 8px;
+    padding-bottom: 6px;
+  }
+
+  .trama {
+    flex-basis: min(78vw, 290px);
+    min-height: 132px;
+    padding: 9px 10px;
+    background:
+      linear-gradient(135deg, rgba(12, 27, 52, .35), rgba(10, 25, 50, .44)) padding-box,
+      conic-gradient(from 220deg, #42e7ff, #68aaff 28%, #bc8eff 49%, #ee9ee3 63%, #69ffe4 83%, #42e7ff) border-box;
+  }
+
+  .trama::after {
+    background: linear-gradient(90deg, rgba(7, 19, 42, .62) 0%, rgba(7, 19, 42, .46) 45%, rgba(7, 19, 42, .06) 100%);
+  }
+
+  .trama.activa::after {
+    background: linear-gradient(90deg, rgba(5, 20, 43, .7) 0%, rgba(5, 20, 43, .5) 47%, rgba(5, 20, 43, .04) 100%);
+  }
+
+  body[data-trama="noche-ciudad"] .trama {
+    background:
+      linear-gradient(135deg, rgba(16, 16, 38, .36), rgba(22, 18, 45, .46)) padding-box,
+      conic-gradient(from 220deg, #a18dff, #64b6ff 28%, #d18cff 49%, #ff9fca 64%, #92f5ed 83%, #a18dff) border-box;
+  }
+
+  .caso-controles {
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .caso-identidad h2 {
+    font-size: clamp(1.5rem, 6vw, 1.9rem);
+  }
+
+  .caso-identidad p {
+    font-size: .78rem;
+  }
+
+  .chip,
+  .sello {
+    min-height: 32px;
+    padding: 4px 8px;
+    font-size: .74rem;
+  }
+
+  .caso-acciones .btn,
+  .caso-acciones .btn.sec,
+  .caso-acciones #reiniciar {
+    min-height: 46px;
+    padding: 6px 8px;
+    font-size: .75rem;
+    backdrop-filter: none;
+  }
+
+  .historia-caso {
+    margin-bottom: 10px;
+    padding: 10px 11px 12px;
+    background:
+      linear-gradient(135deg, rgba(104, 151, 210, .1), transparent 42%),
+      linear-gradient(120deg, rgba(8, 24, 50, .4), rgba(18, 38, 72, .3));
+    box-shadow: 0 6px 18px rgba(1, 8, 22, .2), inset 0 0 12px rgba(132, 192, 244, .05);
+    backdrop-filter: none;
+  }
+
+  .historia-caso h2 {
+    margin-bottom: 7px;
+    font-size: 1.6rem;
+  }
+
+  .historia-contenido {
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 9px;
+  }
+
+  .historia-contenido p {
+    font-size: .78rem;
+  }
+
+  main,
+  .panel,
+  .p1,
+  .p2,
+  .p3,
+  .acusa {
+    background:
+      linear-gradient(135deg, rgba(105, 154, 217, .1), transparent 40%),
+      rgba(8, 23, 47, .38);
+    box-shadow: 0 6px 16px rgba(1, 8, 22, .2), inset 0 0 12px rgba(128, 187, 241, .04);
+    backdrop-filter: none;
+  }
+
+  body[data-trama="noche-ciudad"] main,
+  body[data-trama="noche-ciudad"] .panel,
+  body[data-trama="noche-ciudad"] .p1,
+  body[data-trama="noche-ciudad"] .p2,
+  body[data-trama="noche-ciudad"] .p3,
+  body[data-trama="noche-ciudad"] .acusa,
+  body[data-trama="noche-ciudad"] .historia-caso {
+    background:
+      linear-gradient(135deg, rgba(143, 111, 191, .12), transparent 44%),
+      rgba(30, 25, 55, .4);
+  }
+
+  #chat {
+    background: rgba(4, 15, 33, .32);
+  }
+
+  .sosp button {
+    min-height: 58px;
+    flex-basis: 170px;
+    background: linear-gradient(130deg, rgba(70, 109, 166, .3), rgba(21, 43, 78, .5));
+    backdrop-filter: none;
+  }
+
+  .sosp button[aria-pressed="true"] {
+    background: linear-gradient(130deg, rgba(41, 118, 148, .54), rgba(20, 56, 95, .68));
+  }
+
+  #f input,
+  .grid7 select,
+  .lobby input {
+    background: rgba(7, 20, 42, .58);
+  }
+
+  .anotar,
+  .pista button,
+  .cupon button {
+    background: rgba(11, 28, 54, .5);
+  }
+
+  #notas {
+    background: repeating-linear-gradient(rgba(46, 51, 74, .72), rgba(46, 51, 74, .72) 27px, rgba(103, 99, 87, .68) 28px);
+  }
+
+  .msg.yo {
+    background: linear-gradient(135deg, rgba(242, 199, 124, .78), rgba(255, 227, 174, .72));
+  }
+
+  .msg.el {
+    background: linear-gradient(135deg, rgba(71, 117, 177, .72), rgba(47, 81, 132, .76));
+  }
+
+  #f .btn,
+  .acusa > .btn,
+  .lobby .btn {
+    background: linear-gradient(145deg, rgba(37, 115, 162, .68), rgba(23, 66, 119, .74));
+  }
 }
