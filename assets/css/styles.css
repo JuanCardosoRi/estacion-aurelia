@@ -1,7 +1,8 @@
 :root{--papel:#eaf3f7;--tinta:#26335c;--suave:#5b678c;--menta:#cdeedd;--lila:#e2d9fa;--sol:#fff0a8;--rosa:#fad3df;--cielo:#cfe3ff;--blanco:#fffefb}
 body[data-trama="noche-ciudad"]{--papel:#171b2b;--tinta:#eee9df;--suave:#b9b5c5;--menta:#34423f;--lila:#48384f;--sol:#a87943;--rosa:#65404b;--cielo:#364c66;--blanco:#242a3b;background-image:linear-gradient(#293044 1px,transparent 1px),linear-gradient(90deg,#293044 1px,transparent 1px)}
 body[data-trama="noche-ciudad"] .trama.activa,
-body[data-trama="noche-ciudad"] .caso-controles{background:#3a3042}
+body[data-trama="noche-ciudad"] .caso-controles,
+body[data-trama="noche-ciudad"] .historia-caso{background:#3a3042}
 body[data-trama="noche-ciudad"] .sello{color:#e3a9a0;border-color:#e3a9a0}
 body[data-trama="noche-ciudad"] .btn:not(.sec){background:#b88145;color:#171b2b}
 body[data-trama="noche-ciudad"] .msg.yo{background:#66513a}
@@ -54,6 +55,9 @@ main{display:grid;grid-template-columns:230px minmax(0,1fr) 320px;gap:18px;align
 .competencia{margin-bottom:18px;border-radius:20px 8px 24px 10px}
 .apartado-caso{min-width:0}
 .caso-controles{margin-bottom:14px;border-radius:20px 8px 24px 10px}
+.historia-caso{margin-bottom:14px;border-radius:20px 8px 24px 10px}
+.historia-caso h2{margin-bottom:4px}
+.historia-caso p{max-width:80ch;margin:0;color:var(--suave);line-height:1.55}
 .caso-identidad h2{margin:0;font-size:1.5rem}
 .caso-identidad p{margin:0 0 12px;color:var(--suave);font-size:.88rem}
 .caso-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px}

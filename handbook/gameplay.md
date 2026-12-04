@@ -2,7 +2,7 @@
 
 ## Tramas
 
-El panel «Casos» muestra las tramas disponibles y su estado. «Noche en la ciudad» se desbloquea al resolver «El robo en la Estación Aurelia»; el progreso, los intentos y las notas se guardan por separado para cada trama. Cada historia tiene cinco sospechosos, siete campos de acusación y una paleta visual propia.
+El panel «Casos» muestra las tramas disponibles y su estado. «Noche en la ciudad» se desbloquea al resolver «El robo en la Estación Aurelia»; el progreso, los intentos y las notas se guardan por separado para cada trama. Cada historia tiene cinco sospechosos, siete campos de acusación y una paleta visual propia. Al abrir cada caso, el apartado «Historia del caso» presenta el contexto inicial sin revelar la solución.
 
 La segunda trama es un asesinato ficticio durante una noche lluviosa en el club Eclipse. Nicolás Rivas aparece muerto en la terraza. Entre los cinco sospechosos están Lucía Herrera, su novia, y Bruno Acosta, su mejor amigo. Sus peritajes se liberan de dos en dos durante siete días desde el 2 de diciembre de 2026.
 

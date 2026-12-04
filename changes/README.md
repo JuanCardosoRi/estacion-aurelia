@@ -23,3 +23,5 @@ Registro de cambios individuales. Cada archivo usa el formato `change-NNN-nombre
 19. [Documentar cuota HTTP 429 de Gemini](./change-019-documentar-cuota-gemini.md)
 20. [Priorizar Gemini Flash-Lite](./change-020-priorizar-flash-lite.md)
 21. [Añadir salas multijugador privadas](./change-021-salas-multijugador.md)
+22. [Mostrar la historia de cada caso](./change-022-historias-casos.md)
+23. [Añadir una alternativa Gemini en Continue](./change-023-alternativa-gemini-continue.md)

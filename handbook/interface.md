@@ -10,6 +10,8 @@ El manifiesto usa los iconos de `../assets/icons/`. El service worker actualiza 
 
 Al iniciar aparece el selector de modo: crear una sala, entrar con código/enlace o jugar individualmente. En una sala, la tarjeta de fiscales muestra las barras y porcentajes; el anuncio del ganador no bloquea la investigación de los demás. El botón «Copiar invitación» comparte el código de esa sala. Las respuestas de los sospechosos incluyen «Guardar selección» para guardar texto seleccionado o, si no hay selección, la respuesta completa.
 
+En cada caso, el apartado «Historia del caso» aparece debajo de los controles y antes de los sospechosos; su texto cambia al seleccionar otra trama.
+
 Los avatares de la lista usan iconos de mujer u hombre según el personaje. Comprueba también el diálogo de inicio y la tarjeta de progreso a 320, 390, 768 y 1440 px, además de los anchos indicados arriba.
 
 ## Diseño adaptable
