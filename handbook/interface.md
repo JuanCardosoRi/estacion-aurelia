@@ -14,7 +14,7 @@ En cada caso, el apartado «Historia del caso» aparece debajo de los controles 
 
 ## Rediseño visual de referencia
 
-La vista principal adopta una estética de ciencia ficción invernal: cabecera ilustrada, tarjetas de casos con estados visibles, paneles translúcidos, bordes luminosos, controles táctiles y una miniatura para la historia activa. La disposición sigue la referencia móvil en pantallas estrechas y reordena los mismos controles en columnas en escritorio; no se reemplazan las acciones del juego por una captura estática.
+La vista principal adopta una estética de ciencia ficción invernal: cabecera ilustrada, tarjetas de casos con estados visibles y borde holográfico neón, paneles translúcidos, controles táctiles y una miniatura para la historia activa. La tarjeta seleccionada resalta con más brillo; la trama nocturna usa tonos violetas. La disposición sigue la referencia móvil en pantallas estrechas y reordena los mismos controles en columnas en escritorio; no se reemplazan las acciones del juego por una captura estática.
 
 Las ilustraciones SVG de `../assets/images/` son arte vectorial provisional, creado para aproximarse al paisaje de la referencia. No son las fotografías originales: para una coincidencia más exacta, sustituirlas por imágenes limpias del fondo y de cada caso, sin texto ni controles. Revisar la interfaz en los anchos indicados abajo y comprobar que el fondo no provoque desplazamiento horizontal.
 

@@ -1096,3 +1096,48 @@ body[data-trama="noche-ciudad"] .trama.activa {
     transition-duration: .01ms !important;
   }
 }
+
+.casos-panel {
+  border: 2px solid transparent;
+  background:
+    linear-gradient(135deg, rgba(10, 26, 52, .88), rgba(15, 34, 65, .76)) padding-box,
+    conic-gradient(from 220deg, #42e7ff, #66a8ff 28%, #ba8dff 48%, #f09bdf 62%, #65ffe1 82%, #42e7ff) border-box;
+  box-shadow: 0 0 10px rgba(57, 224, 255, .26), 0 0 22px rgba(100, 144, 255, .16), inset 0 0 18px rgba(111, 218, 255, .1);
+}
+
+.trama {
+  border: 2px solid transparent;
+  background:
+    linear-gradient(135deg, rgba(12, 27, 52, .68), rgba(10, 25, 50, .78)) padding-box,
+    conic-gradient(from 220deg, #42e7ff, #68aaff 28%, #bc8eff 49%, #ee9ee3 63%, #69ffe4 83%, #42e7ff) border-box;
+  box-shadow: 0 0 0 1px rgba(110, 235, 255, .18), 0 0 11px rgba(65, 225, 255, .58), 0 0 23px rgba(91, 147, 255, .32), inset 0 0 16px rgba(109, 222, 255, .17);
+}
+
+.trama.activa {
+  border: 2px solid transparent;
+  box-shadow: 0 0 0 2px rgba(116, 242, 255, .22), 0 0 12px rgba(77, 239, 255, .9), 0 0 27px rgba(68, 174, 255, .56), inset 0 0 18px rgba(116, 242, 255, .25);
+}
+
+.trama:disabled {
+  filter: none;
+  opacity: 1;
+}
+
+body[data-trama="noche-ciudad"] .casos-panel {
+  background:
+    linear-gradient(135deg, rgba(25, 20, 50, .9), rgba(34, 27, 59, .8)) padding-box,
+    conic-gradient(from 220deg, #a18dff, #64b6ff 28%, #d18cff 49%, #ff9fca 64%, #92f5ed 83%, #a18dff) border-box;
+  box-shadow: 0 0 10px rgba(169, 134, 255, .26), 0 0 22px rgba(116, 133, 255, .17), inset 0 0 18px rgba(180, 151, 255, .1);
+}
+
+body[data-trama="noche-ciudad"] .trama {
+  background:
+    linear-gradient(135deg, rgba(16, 16, 38, .68), rgba(22, 18, 45, .8)) padding-box,
+    conic-gradient(from 220deg, #a18dff, #64b6ff 28%, #d18cff 49%, #ff9fca 64%, #92f5ed 83%, #a18dff) border-box;
+  box-shadow: 0 0 9px rgba(169, 134, 255, .38), 0 0 18px rgba(118, 134, 255, .2), inset 0 0 16px rgba(176, 150, 255, .13);
+}
+
+body[data-trama="noche-ciudad"] .trama.activa {
+  border-color: transparent;
+  box-shadow: 0 0 0 2px rgba(195, 173, 255, .2), 0 0 12px rgba(196, 159, 255, .86), 0 0 27px rgba(173, 129, 255, .55), inset 0 0 18px rgba(195, 173, 255, .22);
+}
