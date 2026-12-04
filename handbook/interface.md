@@ -16,7 +16,7 @@ En cada caso, el apartado «Historia del caso» aparece debajo de los controles 
 
 La vista principal adopta una estética de ciencia ficción invernal: cabecera ilustrada, tarjetas de casos con estados visibles y borde holográfico neón, paneles translúcidos, controles táctiles y una miniatura para la historia activa. La tarjeta seleccionada resalta con más brillo; la trama nocturna usa tonos violetas. La disposición sigue la referencia móvil en pantallas estrechas y reordena los mismos controles en columnas en escritorio; no se reemplazan las acciones del juego por una captura estática.
 
-El panel principal del caso (sala, día, preguntas disponibles, acciones y estado de conexión) usa un marco angular holográfico cian con centro de vidrio oscuro. El marco es decorativo y no intercepta clics ni altera el contenido.
+El panel principal del caso (sala, día, preguntas disponibles, acciones y estado de conexión) usa un marco angular holográfico cian con centro de vidrio translúcido. El marco se extiende para contener visualmente los controles en tablet y escritorio, sin reducirlos; es decorativo y no intercepta clics ni altera el contenido.
 
 Los botones de sala, invitación, dinámica y reinicio usan contornos azules luminosos dentro del marco. Su cuadrícula se adapta al espacio disponible, manteniendo el reinicio a todo lo ancho y evitando que los textos o controles salgan del panel.
 

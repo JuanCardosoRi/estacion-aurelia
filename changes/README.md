@@ -29,3 +29,4 @@ Registro de cambios individuales. Cada archivo usa el formato `change-NNN-nombre
 25. [Aplicar borde holográfico al panel de casos](./change-025-borde-neon-casos.md)
 26. [Enmarcar el panel principal con un HUD holográfico](./change-026-hud-panel-principal.md)
 27. [Aplicar botones neón adaptables al panel principal](./change-027-botones-neon-panel.md)
+28. [Ajustar el marco y la transparencia del panel principal](./change-028-panel-hud-transparente.md)

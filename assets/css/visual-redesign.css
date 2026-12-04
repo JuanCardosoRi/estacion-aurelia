@@ -1147,16 +1147,18 @@ body[data-trama="noche-ciudad"] .trama.activa {
   isolation: isolate;
   border: 0;
   border-radius: 0;
+  overflow: clip;
   background:
-    radial-gradient(ellipse at 62% 35%, rgba(36, 83, 137, .36), transparent 58%),
-    linear-gradient(135deg, rgba(5, 20, 42, .94), rgba(8, 24, 49, .88));
+    radial-gradient(ellipse at 62% 35%, rgba(36, 83, 137, .2), transparent 58%),
+    linear-gradient(135deg, rgba(5, 20, 42, .5), rgba(8, 24, 49, .34));
   box-shadow: none;
+  backdrop-filter: blur(8px);
 }
 
 .caso-controles::before {
   position: absolute;
   z-index: 0;
-  inset: 0;
+  inset: 0 -4.5vw 0 -2vw;
   background: url("../images/holographic-panel-frame.svg") center / 100% 100% no-repeat;
   content: "";
   filter: drop-shadow(0 0 7px rgba(37, 223, 255, .28));
@@ -1170,8 +1172,15 @@ body[data-trama="noche-ciudad"] .trama.activa {
 
 body[data-trama="noche-ciudad"] .caso-controles {
   background:
-    radial-gradient(ellipse at 62% 35%, rgba(91, 62, 137, .34), transparent 58%),
-    linear-gradient(135deg, rgba(17, 15, 39, .95), rgba(27, 21, 51, .9));
+    radial-gradient(ellipse at 62% 35%, rgba(91, 62, 137, .2), transparent 58%),
+    linear-gradient(135deg, rgba(17, 15, 39, .52), rgba(27, 21, 51, .36));
+}
+
+@media (min-width: 641px) {
+  .caso-controles {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
 }
 
 @media (max-width: 640px) {
