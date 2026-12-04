@@ -28,3 +28,4 @@ Registro de cambios individuales. Cada archivo usa el formato `change-NNN-nombre
 24. [Rediseñar la interfaz con una estética de ciencia ficción](./change-024-redisenio-visual-ciencia-ficcion.md)
 25. [Aplicar borde holográfico al panel de casos](./change-025-borde-neon-casos.md)
 26. [Enmarcar el panel principal con un HUD holográfico](./change-026-hud-panel-principal.md)
+27. [Aplicar botones neón adaptables al panel principal](./change-027-botones-neon-panel.md)

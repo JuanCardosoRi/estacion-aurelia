@@ -1179,3 +1179,46 @@ body[data-trama="noche-ciudad"] .caso-controles {
     padding: 23px 17px 18px;
   }
 }
+
+.caso-acciones {
+  grid-template-columns: repeat(auto-fit, minmax(min(145px, 100%), 1fr));
+  min-width: 0;
+}
+
+.caso-acciones .btn,
+.caso-acciones .btn.sec,
+.caso-acciones #reiniciar {
+  min-width: 0;
+  min-height: 52px;
+  padding: 9px 11px;
+  border: 1px solid rgba(111, 235, 255, .95);
+  border-radius: 15px;
+  background: linear-gradient(145deg, rgba(17, 61, 103, .82), rgba(6, 25, 52, .94));
+  box-shadow: 0 0 0 1px rgba(58, 181, 255, .26), 0 0 12px rgba(51, 185, 255, .3), inset 0 0 12px rgba(82, 214, 255, .13);
+  color: #effbff;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  text-align: center;
+  text-shadow: 0 0 8px rgba(97, 219, 255, .35);
+  white-space: normal;
+}
+
+.caso-acciones .btn:hover,
+.caso-acciones .btn.sec:hover,
+.caso-acciones #reiniciar:hover {
+  border-color: #c3fbff;
+  background: linear-gradient(145deg, rgba(30, 95, 145, .94), rgba(8, 39, 73, .98));
+  box-shadow: 0 0 0 1px rgba(94, 224, 255, .5), 0 0 18px rgba(56, 192, 255, .56), inset 0 0 15px rgba(110, 229, 255, .2);
+  color: #fff;
+  filter: none;
+  transform: translateY(-1px);
+}
+
+body[data-trama="noche-ciudad"] .caso-acciones .btn,
+body[data-trama="noche-ciudad"] .caso-acciones .btn.sec,
+body[data-trama="noche-ciudad"] .caso-acciones #reiniciar {
+  border-color: rgba(139, 227, 255, .95);
+  background: linear-gradient(145deg, rgba(39, 48, 101, .9), rgba(18, 25, 59, .96));
+  box-shadow: 0 0 0 1px rgba(132, 133, 255, .28), 0 0 13px rgba(114, 143, 255, .36), inset 0 0 12px rgba(122, 194, 255, .14);
+  color: #f5f4ff;
+}

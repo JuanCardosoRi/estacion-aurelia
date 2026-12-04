@@ -18,6 +18,8 @@ La vista principal adopta una estética de ciencia ficción invernal: cabecera i
 
 El panel principal del caso (sala, día, preguntas disponibles, acciones y estado de conexión) usa un marco angular holográfico cian con centro de vidrio oscuro. El marco es decorativo y no intercepta clics ni altera el contenido.
 
+Los botones de sala, invitación, dinámica y reinicio usan contornos azules luminosos dentro del marco. Su cuadrícula se adapta al espacio disponible, manteniendo el reinicio a todo lo ancho y evitando que los textos o controles salgan del panel.
+
 Las ilustraciones SVG de `../assets/images/` para las tarjetas e historias son arte vectorial provisional, creado para aproximarse a la referencia. El fondo principal de Aurelia usa la imagen JPEG entregada por el usuario; Noche en la ciudad conserva su ilustración propia. Revisar la interfaz en los anchos indicados abajo y comprobar que el fondo no provoque desplazamiento horizontal.
 
 Los avatares de la lista usan iconos de mujer u hombre según el personaje. Comprueba también el diálogo de inicio y la tarjeta de progreso a 320, 390, 768 y 1440 px, además de los anchos indicados arriba.
