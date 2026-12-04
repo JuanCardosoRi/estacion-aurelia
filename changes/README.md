@@ -31,3 +31,4 @@ Registro de cambios individuales. Cada archivo usa el formato `change-NNN-nombre
 27. [Aplicar botones neón adaptables al panel principal](./change-027-botones-neon-panel.md)
 28. [Ajustar el marco y la transparencia del panel principal](./change-028-panel-hud-transparente.md)
 29. [Mantener nítido el fondo móvil y aligerar los controles](./change-029-fondo-movil-y-controles.md)
+30. [Mejorar sutilmente la legibilidad de los botones](./change-030-opacidad-botones.md)
