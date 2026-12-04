@@ -27,3 +27,4 @@ Registro de cambios individuales. Cada archivo usa el formato `change-NNN-nombre
 23. [Añadir una alternativa Gemini en Continue](./change-023-alternativa-gemini-continue.md)
 24. [Rediseñar la interfaz con una estética de ciencia ficción](./change-024-redisenio-visual-ciencia-ficcion.md)
 25. [Aplicar borde holográfico al panel de casos](./change-025-borde-neon-casos.md)
+26. [Enmarcar el panel principal con un HUD holográfico](./change-026-hud-panel-principal.md)

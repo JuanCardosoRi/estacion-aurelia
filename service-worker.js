@@ -1,4 +1,4 @@
-const CACHE = "aurelia-shell-v11";
+const CACHE = "aurelia-shell-v12";
 const APP_SHELL = [
   "/",
   "/index.html",
@@ -9,6 +9,7 @@ const APP_SHELL = [
   "/assets/images/aurelia-background.jpeg",
   "/assets/images/aurelia-station.svg",
   "/assets/images/noche-ciudad.svg",
+  "/assets/images/holographic-panel-frame.svg",
   "/assets/icons/aurelia.svg",
   "/assets/icons/aurelia-180.png",
   "/assets/icons/aurelia-192.png",

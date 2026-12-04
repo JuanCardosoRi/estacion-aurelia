@@ -16,7 +16,9 @@ En cada caso, el apartado «Historia del caso» aparece debajo de los controles 
 
 La vista principal adopta una estética de ciencia ficción invernal: cabecera ilustrada, tarjetas de casos con estados visibles y borde holográfico neón, paneles translúcidos, controles táctiles y una miniatura para la historia activa. La tarjeta seleccionada resalta con más brillo; la trama nocturna usa tonos violetas. La disposición sigue la referencia móvil en pantallas estrechas y reordena los mismos controles en columnas en escritorio; no se reemplazan las acciones del juego por una captura estática.
 
-Las ilustraciones SVG de `../assets/images/` son arte vectorial provisional, creado para aproximarse al paisaje de la referencia. No son las fotografías originales: para una coincidencia más exacta, sustituirlas por imágenes limpias del fondo y de cada caso, sin texto ni controles. Revisar la interfaz en los anchos indicados abajo y comprobar que el fondo no provoque desplazamiento horizontal.
+El panel principal del caso (sala, día, preguntas disponibles, acciones y estado de conexión) usa un marco angular holográfico cian con centro de vidrio oscuro. El marco es decorativo y no intercepta clics ni altera el contenido.
+
+Las ilustraciones SVG de `../assets/images/` para las tarjetas e historias son arte vectorial provisional, creado para aproximarse a la referencia. El fondo principal de Aurelia usa la imagen JPEG entregada por el usuario; Noche en la ciudad conserva su ilustración propia. Revisar la interfaz en los anchos indicados abajo y comprobar que el fondo no provoque desplazamiento horizontal.
 
 Los avatares de la lista usan iconos de mujer u hombre según el personaje. Comprueba también el diálogo de inicio y la tarjeta de progreso a 320, 390, 768 y 1440 px, además de los anchos indicados arriba.
 

@@ -1141,3 +1141,41 @@ body[data-trama="noche-ciudad"] .trama.activa {
   border-color: transparent;
   box-shadow: 0 0 0 2px rgba(195, 173, 255, .2), 0 0 12px rgba(196, 159, 255, .86), 0 0 27px rgba(173, 129, 255, .55), inset 0 0 18px rgba(195, 173, 255, .22);
 }
+
+.caso-controles {
+  position: relative;
+  isolation: isolate;
+  border: 0;
+  border-radius: 0;
+  background:
+    radial-gradient(ellipse at 62% 35%, rgba(36, 83, 137, .36), transparent 58%),
+    linear-gradient(135deg, rgba(5, 20, 42, .94), rgba(8, 24, 49, .88));
+  box-shadow: none;
+}
+
+.caso-controles::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background: url("../images/holographic-panel-frame.svg") center / 100% 100% no-repeat;
+  content: "";
+  filter: drop-shadow(0 0 7px rgba(37, 223, 255, .28));
+  pointer-events: none;
+}
+
+.caso-controles > * {
+  position: relative;
+  z-index: 1;
+}
+
+body[data-trama="noche-ciudad"] .caso-controles {
+  background:
+    radial-gradient(ellipse at 62% 35%, rgba(91, 62, 137, .34), transparent 58%),
+    linear-gradient(135deg, rgba(17, 15, 39, .95), rgba(27, 21, 51, .9));
+}
+
+@media (max-width: 640px) {
+  .caso-controles {
+    padding: 23px 17px 18px;
+  }
+}
