@@ -25,3 +25,4 @@ Registro de cambios individuales. Cada archivo usa el formato `change-NNN-nombre
 21. [Añadir salas multijugador privadas](./change-021-salas-multijugador.md)
 22. [Mostrar la historia de cada caso](./change-022-historias-casos.md)
 23. [Añadir una alternativa Gemini en Continue](./change-023-alternativa-gemini-continue.md)
+24. [Rediseñar la interfaz con una estética de ciencia ficción](./change-024-redisenio-visual-ciencia-ficcion.md)

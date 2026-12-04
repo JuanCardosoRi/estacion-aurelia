@@ -6,8 +6,8 @@
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#eaf3f7",
-  "theme_color": "#eaf3f7",
+  "background_color": "#071327",
+  "theme_color": "#071327",
   "icons": [
     {
       "src": "/assets/icons/aurelia-192.png",

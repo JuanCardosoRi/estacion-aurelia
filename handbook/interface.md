@@ -12,10 +12,16 @@ Al iniciar aparece el selector de modo: crear una sala, entrar con código/enlac
 
 En cada caso, el apartado «Historia del caso» aparece debajo de los controles y antes de los sospechosos; su texto cambia al seleccionar otra trama.
 
+## Rediseño visual de referencia
+
+La vista principal adopta una estética de ciencia ficción invernal: cabecera ilustrada, tarjetas de casos con estados visibles, paneles translúcidos, bordes luminosos, controles táctiles y una miniatura para la historia activa. La disposición sigue la referencia móvil en pantallas estrechas y reordena los mismos controles en columnas en escritorio; no se reemplazan las acciones del juego por una captura estática.
+
+Las ilustraciones SVG de `../assets/images/` son arte vectorial provisional, creado para aproximarse al paisaje de la referencia. No son las fotografías originales: para una coincidencia más exacta, sustituirlas por imágenes limpias del fondo y de cada caso, sin texto ni controles. Revisar la interfaz en los anchos indicados abajo y comprobar que el fondo no provoque desplazamiento horizontal.
+
 Los avatares de la lista usan iconos de mujer u hombre según el personaje. Comprueba también el diálogo de inicio y la tarjeta de progreso a 320, 390, 768 y 1440 px, además de los anchos indicados arriba.
 
 ## Diseño adaptable
 
-`../assets/css/styles.css` organiza la vista en una columna por debajo de 1000 px y aplica ajustes de teléfono hasta 640 px. En pantallas pequeñas, la lista de sospechosos se desplaza horizontalmente y los paneles, campos, pestañas, acusación y diálogos se adaptan al ancho disponible. Las pestañas se controlan desde `tab()` en `../assets/js/app.js`.
+`../assets/css/visual-redesign.css` adapta la nueva composición sobre los estilos base de `../assets/css/styles.css`: tres columnas en escritorio, dos entre 641 y 1000 px y una columna hasta 640 px. En teléfonos, el selector de casos y la lista de sospechosos se desplazan horizontalmente; los paneles, campos, pestañas, acusación y diálogos se adaptan al ancho disponible. Las pestañas se controlan desde `tab()` en `../assets/js/app.js`.
 
 Al revisar cambios visuales, comprobar los anchos de 320, 360, 375, 390, 640, 768, 1000 y 1440 px; no debe haber desplazamiento horizontal de la página. Probar también diálogos, pestañas y el formulario con el teclado virtual abierto. Estas medidas son una guía de regresión, no certifican compatibilidad con todos los dispositivos físicos.

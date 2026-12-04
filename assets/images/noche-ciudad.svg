@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1100" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="night" x2="0" y2="1">
+      <stop stop-color="#11142b"/>
+      <stop offset=".55" stop-color="#2b2944"/>
+      <stop offset="1" stop-color="#70728b"/>
+    </linearGradient>
+    <linearGradient id="wet" x2="0" y2="1">
+      <stop stop-color="#555f7b"/>
+      <stop offset="1" stop-color="#18243c"/>
+    </linearGradient>
+    <pattern id="rain" width="72" height="112" patternUnits="userSpaceOnUse" patternTransform="rotate(18)">
+      <path d="M14 0v46M51 58v45" stroke="#dbe9ff" stroke-opacity=".3" stroke-width="2"/>
+    </pattern>
+    <linearGradient id="windows" x2="0" y2="1">
+      <stop stop-color="#ffd898"/>
+      <stop offset="1" stop-color="#d68c68"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="1100" fill="url(#night)"/>
+  <circle cx="1270" cy="190" r="100" fill="#d7c8ef" opacity=".18"/>
+  <path d="M0 682h150V348h190v334h90V248h228v434h78V412h180v270h91V292h201v390h86V438h146v244h160v418H0Z" fill="#18203a"/>
+  <g fill="url(#windows)" opacity=".72">
+    <path d="M179 381h16v33h-16zm48 0h16v33h-16zm-48 67h16v33h-16zm48 0h16v33h-16zm-48 67h16v33h-16zm48 0h16v33h-16z"/>
+    <path d="M472 286h19v34h-19zm55 0h19v34h-19zm-55 72h19v34h-19zm55 0h19v34h-19zm-55 72h19v34h-19zm55 0h19v34h-19zm-55 72h19v34h-19zm55 0h19v34h-19z"/>
+    <path d="M900 446h18v33h-18zm51 0h18v33h-18zm-51 70h18v33h-18zm51 0h18v33h-18zm-51 70h18v33h-18zm51 0h18v33h-18z"/>
+    <path d="M1092 333h18v34h-18zm55 0h18v34h-18zm55 0h18v34h-18zm-110 74h18v34h-18zm55 0h18v34h-18zm55 0h18v34h-18zm-110 74h18v34h-18zm55 0h18v34h-18zm55 0h18v34h-18z"/>
+    <path d="M1383 474h18v34h-18zm55 0h18v34h-18zm-55 72h18v34h-18zm55 0h18v34h-18z"/>
+  </g>
+  <path d="M0 680h1600v420H0Z" fill="url(#wet)"/>
+  <path d="M0 730q230-35 420 6t390-2q220-40 390 4t400-8v62q-192 42-390 0t-399 11q-220 39-419-6T0 815Z" fill="#d5bfd7" opacity=".12"/>
+  <path d="M0 882q260-66 531-13t499-10q267-59 570 12v91q-250-45-516 17t-540 7q-248-46-544 1Z" fill="#d9a8b7" opacity=".18"/>
+  <rect width="1600" height="1100" fill="url(#rain)" opacity=".54"/>
+  <path d="M0 1002q175-73 348-10t340 0q198-88 393-3t519-9v120H0Z" fill="#111a30" opacity=".72"/>
+</svg>

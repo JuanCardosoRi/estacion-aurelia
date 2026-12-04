@@ -31,8 +31,8 @@ const OPC_NOCHE={
   ocultamiento:["¿Dónde ocultó el arma?",{estuche:"En el doble fondo del estuche de platillos",taxi:"En el auto de Diego",guardarropa:"En el guardarropa",basura:"En un contenedor de la calle"}]
 };
 const TRAMAS={
-  aurelia:{titulo:"El robo en la Estación Aurelia",resumen:"Caso AUR-09 · 03:40 AM · Vial K-9 desaparecido",descripcion:"Investiga el robo del vial K-9 en una estación aislada por una tormenta.",historia:"Una tormenta aisló la estación científica Aurelia, en la Patagonia. A las 03:40 desapareció el vial experimental K-9 de la bóveda del Sector B y las cámaras dejaron de funcionar. La estación quedó incomunicada y nadie pudo entrar desde el exterior. Cinco personas del equipo conocen sus protocolos y pueden ocultar algo. Contrasta sus coartadas con los peritajes para reconstruir cómo ocurrió el robo.",sospechosos:null,opciones:null},
-  "noche-ciudad":{titulo:"Noche en la ciudad",resumen:"Asesinato en el club Eclipse · 01:20 AM",descripcion:"Resuelve el asesinato de Nicolás Rivas tras una noche lluviosa en el club Eclipse.",historia:"Después de una noche de música en el club Eclipse, el músico Nicolás Rivas apareció muerto en la terraza. Lo encontraron a la 01:35 y la investigación estima que murió alrededor de la 01:20; la lluvia comenzó antes y borró parte de las huellas exteriores. Bruno, Diego, Samuel, Lucía y Renata estuvieron en el club. Reconstruye sus movimientos y comprueba sus coartadas antes de decidir quién pudo acercarse a Nicolás durante ese intervalo.",sospechosos:SOSP_NOCHE,opciones:OPC_NOCHE}
+  aurelia:{titulo:"El robo en la Estación Aurelia",resumen:"Caso AUR-09 · 03:40 AM · Vial K-9 desaparecido",descripcion:"Investiga el robo del vial K-9 en una estación aislada por una tormenta.",historia:"Una tormenta aisló la estación científica Aurelia, en la Patagonia. A las 03:40 desapareció el vial experimental K-9 de la bóveda del Sector B y las cámaras dejaron de funcionar. La estación quedó incomunicada y nadie pudo entrar desde el exterior. Cinco personas del equipo conocen sus protocolos y pueden ocultar algo. Contrasta sus coartadas con los peritajes para reconstruir cómo ocurrió el robo.",imagen:"assets/images/aurelia-station.svg",imagenAlt:"Estación Aurelia y su observatorio bajo la nieve",sospechosos:null,opciones:null},
+  "noche-ciudad":{titulo:"Noche en la ciudad",resumen:"Asesinato en el club Eclipse · 01:20 AM",descripcion:"Resuelve el asesinato de Nicolás Rivas tras una noche lluviosa en el club Eclipse.",historia:"Después de una noche de música en el club Eclipse, el músico Nicolás Rivas apareció muerto en la terraza. Lo encontraron a la 01:35 y la investigación estima que murió alrededor de la 01:20; la lluvia comenzó antes y borró parte de las huellas exteriores. Bruno, Diego, Samuel, Lucía y Renata estuvieron en el club. Reconstruye sus movimientos y comprueba sus coartadas antes de decidir quién pudo acercarse a Nicolás durante ese intervalo.",imagen:"assets/images/noche-ciudad.svg",imagenAlt:"Edificios del centro bajo la lluvia nocturna",sospechosos:SOSP_NOCHE,opciones:OPC_NOCHE}
 };
 const CUPONES=[
   {id:"cafe",titulo:"Una pausa con café",descripcion:"Tómate un café y envíame una foto de la taza. No hace falta que salgas en la foto."},
@@ -99,6 +99,7 @@ function pintarTramas(){
     const desbloqueada=tramaDesbloqueada(id);
     const resuelta=tramaResuelta(id);
     boton.type="button";boton.className="trama"+(id===casoId?" activa":"")+(resuelta?" resuelta":"");
+    boton.dataset.trama=id;
     boton.disabled=!desbloqueada;
     boton.setAttribute("aria-current",id===casoId?"page":"false");
     const numero=document.createElement("span");numero.className="trama-numero";numero.textContent=`Caso ${Object.keys(TRAMAS).indexOf(id)+1}`;
@@ -113,7 +114,10 @@ function pintarTramas(){
   }
 }
 function pintarHistoria(){
-  $("#historiaCaso").textContent=TRAMAS[casoId].historia;
+  const trama=TRAMAS[casoId];
+  $("#historiaCaso").textContent=trama.historia;
+  $("#historiaImagen").src=trama.imagen;
+  $("#historiaImagen").alt=trama.imagenAlt;
 }
 async function cambiarTrama(id){
   if(!TRAMAS[id]||!tramaDesbloqueada(id)||id===casoId)return;
@@ -145,7 +149,7 @@ async function cambiarTrama(id){
     try{localStorage.setItem("aurelia_trama_actual",casoId)}catch(error){console.error("No se pudo guardar la trama activa.",error)}
     document.body.dataset.trama=casoId;
     document.title=`Encontrándonos | ${TRAMAS[casoId].titulo}`;
-    document.querySelector('meta[name="theme-color"]').content=casoId==="noche-ciudad"?"#171b2b":"#eaf3f7";
+    document.querySelector('meta[name="theme-color"]').content=casoId==="noche-ciudad"?"#100e24":"#071327";
     $("#subtituloCaso").textContent=TRAMAS[casoId].resumen;
     $("#tituloCaso").textContent=TRAMAS[casoId].titulo;
     pintarHistoria();
@@ -692,7 +696,7 @@ if("serviceWorker" in navigator&&location.protocol!=="file:"){
 if(!codigoInvitacion&&!tramaDesbloqueada(casoId)){casoId="aurelia";SOSP=SOSP_AURELIA;OPC=OPC_AURELIA;E=cargar()}
 document.body.dataset.trama=casoId;
 document.title=`Encontrándonos | ${TRAMAS[casoId].titulo}`;
-document.querySelector('meta[name="theme-color"]').content=casoId==="noche-ciudad"?"#171b2b":"#eaf3f7";
+document.querySelector('meta[name="theme-color"]').content=casoId==="noche-ciudad"?"#100e24":"#071327";
 $("#tituloCaso").textContent=TRAMAS[casoId].titulo;
 $("#subtituloCaso").textContent=TRAMAS[casoId].resumen;
 pintarHistoria();
