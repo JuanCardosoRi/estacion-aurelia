@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="deskLight" cx="50%" cy="46%" r="65%">
+      <stop offset="0%" stop-color="#ffcf82" stop-opacity="0.32"/>
+      <stop offset="45%" stop-color="#2c1d3d" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#0a0817"/>
+    </radialGradient>
+    <linearGradient id="woodDesk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#35202d"/>
+      <stop offset="100%" stop-color="#140c16"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="#110d24"/>
+  <!-- Window Rain -->
+  <rect x="180" y="60" width="1240" height="440" rx="18" fill="#171738" stroke="#7c68b3" stroke-opacity="0.4"/>
+  <circle cx="460" cy="220" r="45" fill="#c08cff" opacity="0.22"/>
+  <circle cx="1140" cy="260" r="55" fill="#ff96bf" opacity="0.2"/>
+  <!-- Mahogany Evidence Desk -->
+  <path d="M0 540h1600v360H0z" fill="url(#woodDesk)" stroke="#cfa1ff" stroke-opacity="0.28" stroke-width="2"/>
+  <!-- Evidence Folders & Photos on Desk -->
+  <g transform="rotate(-7 380 690)">
+    <rect x="240" y="610" width="220" height="150" rx="8" fill="#d9c6a3" opacity="0.45"/>
+    <rect x="260" y="630" width="110" height="80" fill="#2c2944" opacity="0.7"/>
+  </g>
+  <g transform="rotate(9 1240 680)">
+    <rect x="1120" y="600" width="210" height="145" rx="8" fill="#24203b" stroke="#ffd28a" stroke-opacity="0.4"/>
+    <circle cx="1225" cy="670" r="32" fill="none" stroke="#ffd28a" stroke-opacity="0.55" stroke-width="3"/>
+  </g>
+  <!-- Warm Brass Lamp Silhouette -->
+  <path d="M1260 440q70-60 150 0z" fill="#d9a157" opacity="0.7"/>
+  <rect x="1328" y="440" width="14" height="140" fill="#8f6737" opacity="0.7"/>
+  <rect width="1600" height="900" fill="url(#deskLight)"/>
+</svg>

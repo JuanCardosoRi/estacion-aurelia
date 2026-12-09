@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 320">
+  <defs>
+    <radialGradient id="skinE" cx="46%" cy="38%" r="58%">
+      <stop offset="0%" stop-color="#f0c19d"/><stop offset="75%" stop-color="#cf9268"/><stop offset="100%" stop-color="#9e6742"/>
+    </radialGradient>
+    <linearGradient id="flightE" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5e4033"/><stop offset="60%" stop-color="#36231e"/><stop offset="100%" stop-color="#1b1111"/>
+    </linearGradient>
+    <filter id="dropE" x="-15%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#c4c7ff" flood-opacity="0.34"/>
+    </filter>
+  </defs>
+  <g filter="url(#dropE)">
+    <!-- Flight Jacket -->
+    <path d="M34 318c8-72 34-114 96-118 62 4 88 46 96 118z" fill="url(#flightE)" stroke="#c4c7ff" stroke-opacity="0.5" stroke-width="2"/>
+    <!-- Shearling Collar -->
+    <path d="M78 200c14 26 32 34 52 34s38-8 52-34c-12-12-32-16-52-14-20-2-40 2-52 14z" fill="#e5d7c6"/>
+    <path d="M126 234v84" stroke="#b89872" stroke-width="3"/>
+    <rect x="114" y="168" width="28" height="36" rx="11" fill="#c2865d"/>
+    <!-- Head -->
+    <path d="M84 114c0-32 20-52 46-52 28 0 46 22 46 54 0 34-20 58-46 60-26-2-46-26-46-62z" fill="url(#skinE)"/>
+    <!-- Hair & Pilot Goggles on Forehead -->
+    <path d="M80 106c0-38 22-58 52-56 28 2 46 22 44 58-12-16-28-22-48-22-20 0-34 8-48 20z" fill="#3a2822"/>
+    <g>
+      <rect x="82" y="72" width="96" height="14" rx="6" fill="#211c2c"/>
+      <rect x="88" y="64" width="34" height="24" rx="8" fill="#63d8ff" fill-opacity="0.55" stroke="#d0d8eb" stroke-width="3"/>
+      <rect x="132" y="64" width="34" height="24" rx="8" fill="#63d8ff" fill-opacity="0.55" stroke="#d0d8eb" stroke-width="3"/>
+    </g>
+    <!-- Eyes & Smirk -->
+    <path d="M94 103l22 2M134 101l22 2" stroke="#3a2822" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="107" cy="117" r="4" fill="#223045"/>
+    <circle cx="143" cy="117" r="4" fill="#223045"/>
+    <circle cx="106" cy="115.5" r="1.2" fill="#fff"/>
+    <circle cx="142" cy="115.5" r="1.2" fill="#fff"/>
+    <path d="M122 120l-4 15 7 2" fill="none" stroke="#9e6642" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M114 150q14 5 26-3" fill="none" stroke="#7d4332" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>

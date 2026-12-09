@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 320">
+  <defs>
+    <radialGradient id="skinF" cx="48%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#f7cfb2"/><stop offset="70%" stop-color="#e2a882"/><stop offset="100%" stop-color="#b87c5a"/>
+    </radialGradient>
+    <linearGradient id="coatF" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2a4772"/><stop offset="55%" stop-color="#142744"/><stop offset="100%" stop-color="#0a1426"/>
+    </linearGradient>
+    <linearGradient id="hairF" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3d354f"/><stop offset="100%" stop-color="#191625"/>
+    </linearGradient>
+    <filter id="dropF" x="-15%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#45dcff" flood-opacity="0.32"/>
+    </filter>
+  </defs>
+  <g filter="url(#dropF)">
+    <!-- Shoulders & Trench Coat -->
+    <path d="M36 318c6-72 28-114 92-118 60 4 86 44 92 118z" fill="url(#coatF)" stroke="#74e8ff" stroke-opacity="0.45" stroke-width="2"/>
+    <!-- Shirt & Tie -->
+    <path d="M104 198h48l-16 86h-16z" fill="#e6f2ff"/>
+    <path d="M124 206h12l6 62-12 16-12-16z" fill="#3598dc"/>
+    <!-- Lapels -->
+    <path d="M92 200l32 54-26 12-22-48z" fill="#1d365b" stroke="#62d7ff" stroke-opacity="0.3"/>
+    <path d="M164 200l-32 54 26 12 22-48z" fill="#1d365b" stroke="#62d7ff" stroke-opacity="0.3"/>
+    <!-- Prosecutor Gold Badge -->
+    <circle cx="88" cy="242" r="9" fill="#ffd58a" stroke="#fff3cf" stroke-width="1.5"/>
+    <path d="M88 236l2 4 4 .5-3 3 .8 4-3.8-2-3.8 2 .8-4-3-3 4-.5z" fill="#7d5318"/>
+    <!-- Neck -->
+    <rect x="112" y="168" width="32" height="36" rx="12" fill="#d79b76"/>
+    <!-- Head -->
+    <path d="M88 112c0-32 22-52 46-52 28 0 46 22 46 54 0 36-20 62-44 64-26-2-48-26-48-66z" fill="url(#skinF)"/>
+    <!-- Hair -->
+    <path d="M82 114c-4-42 22-70 56-68 30 2 50 22 46 58-8-18-24-28-48-28-24 0-38 14-54 38z" fill="url(#hairF)"/>
+    <path d="M106 56c18-10 46-6 62 12-14-4-32-4-54 4z" fill="#595078" opacity="0.5"/>
+    <!-- Eyes & Brows (Looking slightly right toward suspect) -->
+    <path d="M112 104q12-6 22-2M148 102q12-4 20 2" fill="none" stroke="#2a2236" stroke-width="3.5" stroke-linecap="round"/>
+    <ellipse cx="124" cy="117" rx="6" ry="7" fill="#fff"/>
+    <ellipse cx="157" cy="117" rx="6" ry="7" fill="#fff"/>
+    <circle cx="126" cy="117" r="4" fill="#1d2f4d"/>
+    <circle cx="159" cy="117" r="4" fill="#1d2f4d"/>
+    <circle cx="127" cy="115" r="1.4" fill="#fff"/>
+    <circle cx="160" cy="115" r="1.4" fill="#fff"/>
+    <!-- Nose & Confident Mouth -->
+    <path d="M144 118l4 16-7 3" fill="none" stroke="#b97b58" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M126 150q14 7 28 0" fill="none" stroke="#8a4b38" stroke-width="3" stroke-linecap="round"/>
+    <!-- Glowing Case Tablet in Hand -->
+    <g transform="translate(158 232) rotate(-12)">
+      <rect width="62" height="78" rx="8" fill="#0c1f3a" stroke="#75f0ff" stroke-width="2.5"/>
+      <rect x="8" y="10" width="46" height="50" rx="4" fill="#194a73"/>
+      <path d="M14 22h34M14 32h26M14 42h30" stroke="#96f7ff" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

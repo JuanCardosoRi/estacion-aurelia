@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="hubGlow" cx="50%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#1d4d82"/>
+      <stop offset="48%" stop-color="#0b2040"/>
+      <stop offset="100%" stop-color="#040b18"/>
+    </radialGradient>
+    <linearGradient id="floorGrid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#174575" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#35c9ff" stop-opacity="0.22"/>
+    </linearGradient>
+    <linearGradient id="holoGlass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7ef2ff" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#7d8cff" stop-opacity="0.04"/>
+    </linearGradient>
+    <filter id="blurSoft"><feGaussianBlur stdDeviation="24"/></filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#hubGlow)"/>
+  <ellipse cx="800" cy="240" rx="520" ry="200" fill="#3fd5ff" opacity="0.11" filter="url(#blurSoft)"/>
+  <ellipse cx="290" cy="640" rx="280" ry="140" fill="#9a7cff" opacity="0.12" filter="url(#blurSoft)"/>
+  <ellipse cx="1320" cy="620" rx="280" ry="140" fill="#46f0d2" opacity="0.1" filter="url(#blurSoft)"/>
+  <!-- Architectural Pillars -->
+  <g fill="#071429" opacity="0.72">
+    <path d="M0 0h170l45 900H0zM1430 0h170v900h-215z"/>
+    <path d="M235 0h42v900h-42zM1323 0h42v900h-42z" opacity="0.45"/>
+  </g>
+  <!-- Perspective Floor -->
+  <path d="M0 640h1600v260H0z" fill="url(#floorGrid)"/>
+  <g stroke="#5fe2ff" stroke-opacity="0.16" stroke-width="1.5">
+    <path d="M800 560L0 860M800 560L260 900M800 560L540 900M800 560L800 900M800 560L1060 900M800 560L1340 900M800 560L1600 860"/>
+    <path d="M120 675h1360M60 735h1480M0 810h1600"/>
+  </g>
+  <!-- Background Holographic Archive Panels -->
+  <g opacity="0.55">
+    <path d="M260 155l175-30v260l-175 24z" fill="url(#holoGlass)" stroke="#6ceaff" stroke-opacity="0.45"/>
+    <path d="M1340 155l-175-30v260l175 24z" fill="url(#holoGlass)" stroke="#b39bff" stroke-opacity="0.45"/>
+    <circle cx="800" cy="310" r="175" fill="none" stroke="#62e6ff" stroke-opacity="0.22" stroke-dasharray="14 10"/>
+    <circle cx="800" cy="310" r="128" fill="none" stroke="#ffd58a" stroke-opacity="0.2" stroke-dasharray="6 12"/>
+  </g>
+  <!-- Subtle Floating Light Motes -->
+  <g fill="#9ef6ff" opacity="0.5">
+    <circle cx="380" cy="210" r="2.5"/><circle cx="520" cy="140" r="2"/><circle cx="1120" cy="180" r="3"/>
+    <circle cx="1220" cy="320" r="2"/><circle cx="660" cy="490" r="2.2"/><circle cx="960" cy="460" r="2"/>
+  </g>
+</svg>

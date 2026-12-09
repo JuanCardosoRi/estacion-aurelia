@@ -1,0 +1,797 @@
+/* ==========================================================================
+   Dynamic Multi-Screen Stage, 3D Floating Effects & Interactive Characters
+   ========================================================================== */
+
+:root {
+  --screen-bg: url("../images/scenes/scene-casos-hub.svg");
+  --accent-glow: rgba(116, 242, 255, 0.55);
+  --glass-panel-bg: rgba(7, 21, 44, 0.36);
+  --glass-btn-bg: rgba(14, 42, 82, 0.24);
+  --glass-btn-hover: rgba(42, 126, 178, 0.44);
+  --glass-border: rgba(162, 232, 255, 0.54);
+}
+
+body[data-trama="noche-ciudad"] {
+  --accent-glow: rgba(195, 173, 255, 0.55);
+  --glass-panel-bg: rgba(18, 13, 38, 0.38);
+  --glass-btn-bg: rgba(46, 30, 82, 0.28);
+  --glass-btn-hover: rgba(108, 72, 172, 0.46);
+  --glass-border: rgba(210, 186, 255, 0.52);
+}
+
+/* Per-screen & per-case backgrounds */
+body[data-pantalla="casos"] {
+  --screen-bg: url("../images/scenes/scene-casos-hub.svg");
+}
+
+body[data-trama="aurelia"][data-pantalla="historia"] {
+  --screen-bg: url("../images/aurelia-background.jpeg");
+}
+body[data-trama="aurelia"][data-pantalla="interrogatorio"] {
+  --screen-bg: url("../images/scenes/scene-aurelia-interrogatorio.svg");
+}
+body[data-trama="aurelia"][data-pantalla="pruebas"] {
+  --screen-bg: url("../images/scenes/scene-aurelia-pruebas.svg");
+}
+body[data-trama="aurelia"][data-pantalla="acusacion"] {
+  --screen-bg: url("../images/scenes/scene-aurelia-acusacion.svg");
+}
+
+body[data-trama="noche-ciudad"][data-pantalla="historia"] {
+  --screen-bg: url("../images/scenes/scene-noche-historia.svg");
+}
+body[data-trama="noche-ciudad"][data-pantalla="interrogatorio"] {
+  --screen-bg: url("../images/scenes/scene-noche-interrogatorio.svg");
+}
+body[data-trama="noche-ciudad"][data-pantalla="pruebas"] {
+  --screen-bg: url("../images/scenes/scene-noche-pruebas.svg");
+}
+body[data-trama="noche-ciudad"][data-pantalla="acusacion"] {
+  --screen-bg: url("../images/scenes/scene-noche-acusacion.svg");
+}
+
+@media (max-width: 640px) {
+  body[data-trama="aurelia"][data-pantalla="historia"] {
+    --screen-bg: url("../images/aurelia-background-mobile.jpeg");
+  }
+}
+
+body,
+body[data-trama="noche-ciudad"] {
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-color: #050d1c;
+  background-image: none;
+}
+
+body::before,
+body[data-trama="noche-ciudad"]::before {
+  display: none !important;
+  content: none !important;
+}
+
+.escena-fondo {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.escena-capa {
+  position: absolute;
+  inset: -2%;
+  background-image:
+    linear-gradient(180deg, rgba(4, 12, 26, 0.16), rgba(4, 12, 26, 0.44)),
+    var(--screen-bg);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  transition: opacity 0.55s ease, transform 0.9s ease;
+  animation: derivaFondo 22s ease-in-out infinite alternate;
+}
+
+.escena-capa-b {
+  opacity: 0;
+}
+
+.escena-particulas {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(2px 2px at 14% 26%, rgba(164, 245, 255, 0.55), transparent),
+    radial-gradient(2px 2px at 42% 72%, rgba(255, 224, 166, 0.45), transparent),
+    radial-gradient(2.5px 2.5px at 78% 34%, rgba(186, 175, 255, 0.5), transparent),
+    radial-gradient(1.5px 1.5px at 88% 82%, rgba(154, 248, 255, 0.45), transparent);
+  background-size: 420px 420px;
+  opacity: 0.7;
+  animation: particulasFlotantes 18s linear infinite;
+}
+
+@keyframes derivaFondo {
+  0% { transform: scale(1.01) translate3d(0, 0, 0); }
+  100% { transform: scale(1.05) translate3d(-1%, -0.8%, 0); }
+}
+
+@keyframes particulasFlotantes {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-48px); }
+}
+
+.wrap {
+  perspective: 1400px;
+  padding-bottom: 42px;
+}
+
+/* Compact Translucent Header */
+.app-header {
+  min-height: 68px;
+  justify-content: flex-start;
+  background: linear-gradient(115deg, rgba(6, 18, 40, 0.46), rgba(19, 44, 82, 0.28));
+  border-color: var(--glass-border);
+  backdrop-filter: blur(10px);
+}
+
+.brand-texto {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.brand-caso-activo {
+  margin: 0;
+  color: #cfe8ff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  opacity: 0.92;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hud-mini-estado {
+  margin-left: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  z-index: 1;
+}
+
+.hud-pill {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  background: rgba(10, 28, 56, 0.34);
+  backdrop-filter: blur(8px);
+  color: #eff8ff;
+  font-size: 0.78rem;
+  font-weight: 800;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+}
+
+/* Transparent Glass Navigation Bar */
+.nav-pantallas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding: 8px;
+  border-radius: 20px;
+  border: 1px solid var(--glass-border);
+  background: rgba(7, 20, 42, 0.28);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.25), inset 0 0 14px rgba(130, 224, 255, 0.08);
+  transform-style: preserve-3d;
+}
+
+.nav-btn {
+  flex: 1 1 115px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(190, 232, 255, 0.36);
+  background: var(--glass-btn-bg);
+  backdrop-filter: blur(6px);
+  color: #eef8ff;
+  font-weight: 800;
+  font-size: 0.9rem;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.65);
+  transition: transform 0.22s ease, background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.nav-btn:hover {
+  background: var(--glass-btn-hover);
+  border-color: rgba(215, 246, 255, 0.85);
+  transform: translate3d(0, -2px, 12px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28), 0 0 16px var(--accent-glow);
+}
+
+.nav-btn.activo {
+  border-color: var(--ice);
+  background: linear-gradient(135deg, rgba(64, 198, 235, 0.38), rgba(24, 72, 126, 0.48));
+  box-shadow: 0 0 18px var(--accent-glow), inset 0 0 14px rgba(154, 245, 255, 0.24);
+  transform: translate3d(0, -2px, 16px);
+  color: #ffffff;
+}
+
+body[data-trama="noche-ciudad"] .nav-btn.activo {
+  background: linear-gradient(135deg, rgba(162, 118, 255, 0.42), rgba(68, 40, 118, 0.52));
+}
+
+/* Transparent Glass Buttons */
+.btn-glass,
+.caso-acciones .btn,
+.caso-acciones .btn.sec,
+.caso-acciones #reiniciar,
+#f .btn,
+.acusa > .btn,
+.pista button,
+.cupon button,
+.anotar {
+  border: 1px solid var(--glass-border) !important;
+  border-radius: 15px !important;
+  background: var(--glass-btn-bg) !important;
+  backdrop-filter: blur(8px);
+  color: #f4faff !important;
+  font-weight: 800;
+  padding: 10px 16px;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.65);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.16) !important;
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease !important;
+}
+
+.btn-glass.primario,
+#f .btn,
+.acusa > .btn {
+  border-color: var(--ice) !important;
+  background: linear-gradient(135deg, rgba(46, 178, 224, 0.36), rgba(16, 62, 112, 0.42)) !important;
+}
+
+body[data-trama="noche-ciudad"] .btn-glass.primario,
+body[data-trama="noche-ciudad"] #f .btn,
+body[data-trama="noche-ciudad"] .acusa > .btn {
+  background: linear-gradient(135deg, rgba(150, 108, 240, 0.4), rgba(58, 36, 106, 0.48)) !important;
+}
+
+.btn-glass:hover:not(:disabled),
+.caso-acciones .btn:hover:not(:disabled),
+#f .btn:hover:not(:disabled),
+.acusa > .btn:hover:not(:disabled),
+.pista button:hover:not(:disabled),
+.cupon button:hover:not(:disabled),
+.anotar:hover:not(:disabled) {
+  background: var(--glass-btn-hover) !important;
+  border-color: #d8fbff !important;
+  transform: translate3d(0, -2px, 10px) !important;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.3), 0 0 18px var(--accent-glow) !important;
+}
+
+.btn-glass.mini {
+  padding: 6px 11px;
+  font-size: 0.78rem;
+  border-radius: 11px !important;
+}
+
+.pantalla-cta-fila {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.pantalla-cta-fila.compacta {
+  margin-top: 0;
+}
+
+/* Transparent Panels so backgrounds shine through */
+.panel,
+.casos-panel,
+.caso-controles,
+.historia-caso,
+.competencia,
+.p1,
+.p2,
+.p3,
+.acusa,
+body[data-trama="noche-ciudad"] .panel,
+body[data-trama="noche-ciudad"] .casos-panel,
+body[data-trama="noche-ciudad"] .caso-controles,
+body[data-trama="noche-ciudad"] .historia-caso,
+body[data-trama="noche-ciudad"] .p1,
+body[data-trama="noche-ciudad"] .p2,
+body[data-trama="noche-ciudad"] .p3,
+body[data-trama="noche-ciudad"] .acusa {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), transparent 44%), var(--glass-panel-bg);
+  border-color: var(--glass-border);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 14px 36px rgba(2, 8, 22, 0.34), inset 0 0 20px rgba(140, 220, 255, 0.07);
+}
+
+/* Screen Transitions & 3D Floating Cards */
+.pantalla[hidden] {
+  display: none !important;
+}
+
+.pantalla.pantalla-activa {
+  animation: entrarPantalla3D 0.42s cubic-bezier(0.2, 0.85, 0.25, 1) both;
+}
+
+@keyframes entrarPantalla3D {
+  from {
+    opacity: 0;
+    transform: perspective(1200px) translate3d(0, 18px, -36px) rotateX(2.5deg);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1200px) translate3d(0, 0, 0) rotateX(0);
+  }
+}
+
+.float-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+.casos-sub {
+  margin: 4px 0 0;
+  color: #d6e8ff;
+  font-size: 0.92rem;
+}
+
+.trama {
+  min-height: 210px;
+  background: linear-gradient(135deg, rgba(10, 26, 54, 0.48), rgba(8, 20, 44, 0.6)) padding-box,
+    conic-gradient(from 220deg, #42e7ff, #68aaff 28%, #bc8eff 49%, #ee9ee3 63%, #69ffe4 83%, #42e7ff) border-box;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(0);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.trama:hover:not(:disabled) {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translate3d(0, -6px, 18px);
+}
+
+.trama[data-trama="aurelia"]::before {
+  background-image: url("../images/aurelia-background.jpeg");
+}
+
+.trama[data-trama="noche-ciudad"]::before {
+  background-image: url("../images/scenes/scene-noche-historia.svg");
+}
+
+.historia-contenido {
+  grid-template-columns: minmax(140px, 230px) minmax(0, 1fr);
+  align-items: start;
+  gap: 20px;
+}
+
+.historia-contenido img {
+  aspect-ratio: 4 / 3;
+  animation: flotarSuave 6s ease-in-out infinite;
+  transform: rotate(-1.5deg);
+}
+
+.historia-texto-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+@keyframes flotarSuave {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-1.2deg); }
+  50% { transform: translate3d(0, -7px, 10px) rotate(0.8deg); }
+}
+
+/* ==========================================================================
+   Interrogation Screen: Suspect Strip + Interactive 2D/3D Confrontation Stage
+   ========================================================================== */
+[data-pantalla="interrogatorio"] {
+  display: grid;
+  gap: 14px;
+}
+
+.barra-cabecera,
+.pruebas-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.barra-cabecera h2,
+.pruebas-cabecera h2 {
+  margin: 0;
+}
+
+.sub-badge {
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  background: rgba(12, 34, 68, 0.36);
+  color: var(--ice-soft);
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+
+.barra-sospechosos .sosp {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.barra-sospechosos .sosp button {
+  min-height: 68px;
+  background: linear-gradient(135deg, rgba(32, 62, 108, 0.34), rgba(12, 26, 52, 0.48));
+  backdrop-filter: blur(8px);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.barra-sospechosos .sosp button:hover {
+  transform: translate3d(0, -3px, 12px) !important;
+}
+
+.barra-sospechosos .sosp button[aria-pressed="true"] {
+  background: linear-gradient(135deg, rgba(46, 148, 186, 0.48), rgba(20, 56, 98, 0.62));
+  transform: translate3d(0, -4px, 18px) !important;
+}
+
+.av {
+  overflow: hidden;
+  padding: 2px;
+  border-radius: 50% !important;
+  background: radial-gradient(circle at 30% 25%, rgba(124, 240, 255, 0.25), rgba(8, 22, 48, 0.7)) !important;
+}
+
+.av-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 50%;
+}
+
+/* Interactive 3D Stage */
+.escenario-panel {
+  padding: 16px;
+}
+
+.escena-dialogo {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+  gap: 18px;
+  min-height: 390px;
+  padding: 18px 18px 8px;
+  border-radius: 22px;
+  border: 1px solid rgba(162, 232, 255, 0.34);
+  background:
+    radial-gradient(ellipse at 50% 95%, rgba(92, 226, 255, 0.14), transparent 62%),
+    linear-gradient(180deg, rgba(6, 16, 36, 0.16), rgba(5, 14, 30, 0.48));
+  overflow: hidden;
+  perspective: 1100px;
+  transform-style: preserve-3d;
+}
+
+.actor {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  transform-style: preserve-3d;
+}
+
+.muneco-marco {
+  position: relative;
+  width: min(220px, 100%);
+  height: 230px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transform-style: preserve-3d;
+  animation: respirar3D 4.8s ease-in-out infinite;
+}
+
+.actor-sospechoso .muneco-marco {
+  animation-delay: -2.2s;
+}
+
+@keyframes respirar3D {
+  0%, 100% { transform: translate3d(0, 0, 14px) scale(1); }
+  50% { transform: translate3d(0, -6px, 24px) scale(1.015); }
+}
+
+.muneco-marco::after {
+  position: absolute;
+  bottom: 2px;
+  width: 72%;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--accent-glow), transparent 72%);
+  filter: blur(6px);
+  content: "";
+  z-index: -1;
+}
+
+.muneco-img {
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.5));
+  transition: transform 0.35s ease, filter 0.35s ease, opacity 0.25s ease;
+}
+
+.actor.hablando .muneco-img {
+  transform: translate3d(0, -6px, 28px) scale(1.05);
+  filter: drop-shadow(0 14px 26px var(--accent-glow));
+}
+
+.actor-sospechoso.cambiando .muneco-img {
+  animation: entrarSospechoso 0.38s cubic-bezier(0.2, 0.85, 0.25, 1);
+}
+
+@keyframes entrarSospechoso {
+  from { opacity: 0; transform: translate3d(26px, 8px, -20px) scale(0.94); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+/* Speech Bubbles ("Letreros") coming from Fiscal & Suspect */
+.letrero {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  min-height: 92px;
+  padding: 12px 15px;
+  border-radius: 18px;
+  border: 1.5px solid var(--glass-border);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.36), inset 0 0 14px rgba(255, 255, 255, 0.08);
+  transform: translate3d(0, 0, 26px);
+  animation: flotarLetrero 5.5s ease-in-out infinite;
+}
+
+.letrero-fiscal {
+  background: linear-gradient(135deg, rgba(255, 218, 148, 0.22), rgba(20, 48, 86, 0.56));
+  border-color: rgba(255, 218, 148, 0.78);
+  align-self: flex-start;
+}
+
+.letrero-sospechoso {
+  background: linear-gradient(135deg, rgba(84, 218, 255, 0.2), rgba(14, 34, 68, 0.62));
+  border-color: var(--ice);
+  align-self: flex-end;
+  animation-delay: -2.6s;
+}
+
+body[data-trama="noche-ciudad"] .letrero-sospechoso {
+  background: linear-gradient(135deg, rgba(182, 138, 255, 0.24), rgba(26, 18, 52, 0.66));
+  border-color: #d7bfff;
+}
+
+/* Speech bubble tail pointing down to the speaking muñeco */
+.letrero::after {
+  position: absolute;
+  bottom: -11px;
+  left: 50%;
+  width: 18px;
+  height: 18px;
+  background: inherit;
+  border-right: 1.5px solid;
+  border-bottom: 1.5px solid;
+  border-color: inherit;
+  transform: translateX(-50%) rotate(45deg);
+  content: "";
+}
+
+@keyframes flotarLetrero {
+  0%, 100% { transform: translate3d(0, 0, 26px); }
+  50% { transform: translate3d(0, -4px, 32px); }
+}
+
+.actor.hablando .letrero {
+  box-shadow: 0 0 24px var(--accent-glow), 0 12px 28px rgba(0, 0, 0, 0.42);
+}
+
+.letrero-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.letrero-etiqueta {
+  display: inline-block;
+  font-family: Caveat, "Patrick Hand", cursive;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #ffe3aa;
+  line-height: 1;
+}
+
+.letrero-sospechoso .letrero-etiqueta {
+  color: var(--ice-soft);
+}
+
+.letrero-rol {
+  font-size: 0.74rem;
+  color: #c8def8;
+  font-weight: 700;
+}
+
+.letrero-texto {
+  margin: 4px 0 0;
+  color: #f6fbff;
+  font-size: 0.93rem;
+  line-height: 1.44;
+  max-height: 155px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+#guardarDesdeGlobo {
+  margin-top: 8px;
+}
+
+.letrero-pensando {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 6px;
+  color: var(--ice-soft);
+  font-weight: 800;
+}
+
+.letrero-pensando span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ice);
+  animation: pulsoPunto 1s infinite ease-in-out;
+}
+
+.letrero-pensando span:nth-child(2) { animation-delay: 0.16s; }
+.letrero-pensando span:nth-child(3) { animation-delay: 0.32s; }
+
+@keyframes pulsoPunto {
+  0%, 80%, 100% { transform: scale(0.7); opacity: 0.45; }
+  40% { transform: scale(1.2); opacity: 1; }
+}
+
+.form-escena {
+  margin-top: 12px;
+}
+
+.form-escena input {
+  background: rgba(6, 18, 40, 0.46) !important;
+  backdrop-filter: blur(8px);
+  border-color: var(--glass-border) !important;
+}
+
+.escena-atajos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.registro-conversacion {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(176, 224, 255, 0.25);
+}
+
+.registro-conversacion #chat {
+  height: 290px;
+}
+
+/* Pruebas & Acusacion 3D Cards */
+.pista,
+.cupon {
+  background: rgba(24, 72, 108, 0.36) !important;
+  backdrop-filter: blur(6px);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pista:hover:not(.sellada),
+.cupon:hover {
+  transform: translate3d(0, -3px, 12px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.26);
+}
+
+.pista:nth-child(even),
+.cupon:nth-of-type(even) {
+  background: rgba(88, 52, 118, 0.36) !important;
+}
+
+.grid7 select {
+  background: rgba(8, 22, 46, 0.48) !important;
+  backdrop-filter: blur(6px);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 900px) {
+  .barra-sospechosos .sosp {
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    padding: 4px 2px 8px;
+  }
+  .barra-sospechosos .sosp button {
+    flex: 0 0 205px;
+  }
+}
+
+@media (max-width: 640px) {
+  .app-header {
+    flex-wrap: wrap;
+  }
+  .hud-mini-estado {
+    width: 100%;
+    margin-left: 0;
+  }
+  .nav-pantallas {
+    position: sticky;
+    top: 6px;
+    z-index: 30;
+    gap: 5px;
+    padding: 6px;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+  }
+  .nav-btn {
+    flex: 0 0 auto;
+    min-height: 40px;
+    padding: 6px 11px;
+    font-size: 0.78rem;
+  }
+  .historia-contenido {
+    grid-template-columns: 1fr;
+  }
+  .escena-dialogo {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    min-height: 310px;
+    padding: 12px 10px 6px;
+  }
+  .muneco-marco {
+    height: 155px;
+  }
+  .letrero {
+    padding: 9px 10px;
+    min-height: 76px;
+  }
+  .letrero-texto {
+    font-size: 0.8rem;
+    max-height: 125px;
+  }
+  .escena-atajos .btn-glass {
+    flex: 1 1 46%;
+    font-size: 0.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .escena-capa,
+  .escena-particulas,
+  .historia-contenido img,
+  .muneco-marco,
+  .letrero,
+  .pantalla.pantalla-activa,
+  .actor-sospechoso.cambiando .muneco-img {
+    animation: none !important;
+    transition: none !important;
+  }
+}

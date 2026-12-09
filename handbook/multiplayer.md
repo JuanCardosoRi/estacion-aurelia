@@ -10,8 +10,9 @@ El modo individual sigue disponible y conserva sus datos en el navegador. Las pa
 
 - Cada fiscal tiene un token privado y un espacio separado para sus interrogatorios, notas, cupones e intentos.
 - El código de invitación permite ocupar un puesto libre, pero no leer la libreta ni la conversación de otra persona.
+- El calendario de siete días de la sala comienza al crearla y se calcula con la fecha de Colombia (UTC-5); todas las personas comparten ese mismo día de partida.
 - La sala comparte un máximo de 15 preguntas a Gemini por día, entre todos los fiscales. El contador visible se actualiza al consultar la sala y después de cada pregunta.
-- Las preguntas y el historial de interrogatorio se envían a Gemini para generar las respuestas, como en el modo individual. La libreta no se envía al modelo.
+- Las preguntas y el historial de interrogatorio se envían a Gemini para generar las respuestas, como en el modo individual. El resumen visible del historial se guarda con el chat privado del fiscal. La libreta no se envía al modelo.
 - La sala comparte únicamente nombre, mejor porcentaje de progreso y estado de resolución. El porcentaje es `aciertos / 7`, redondeado al entero más cercano; no revela qué respuestas son correctas y la barra no retrocede si un intento posterior obtiene menos aciertos.
 - La barra se actualiza al enviar una acusación y el grupo se sincroniza cada 10 segundos.
 - El primer fiscal que acierta los siete campos se anuncia como ganador. Los demás pueden continuar.

@@ -16,7 +16,7 @@ En cada caso, el apartado «Historia del caso» aparece debajo de los controles 
 
 La vista principal adopta una estética de ciencia ficción invernal: cabecera ilustrada, tarjetas de casos con estados visibles y borde holográfico neón, paneles translúcidos, controles táctiles y una miniatura para la historia activa. La tarjeta seleccionada resalta con más brillo; la trama nocturna usa tonos violetas. La disposición sigue la referencia móvil en pantallas estrechas y reordena los mismos controles en columnas en escritorio; no se reemplazan las acciones del juego por una captura estática.
 
-El panel principal conserva la información de sala, día, preguntas y conexión, pero ya no tiene marco exterior: los controles quedan sobre el fondo en su posición habitual. Una capa oscura translúcida muy sutil mejora el contraste de la información sin ocultar el fondo; los botones mantienen su relleno translúcido y el borde LED.
+El panel principal conserva la información de sala, día, preguntas y conexión, pero ya no tiene marco exterior: los controles quedan sobre el fondo en su posición habitual. Una capa oscura translúcida muy sutil mejora el contraste de la información sin ocultar el fondo; los botones mantienen su relleno translúcido y el borde LED. Debajo del chat, «Historial de preguntas» resume las preguntas y respuestas por sospechoso y día; el registro se conserva con el resto de la partida.
 
 En teléfonos, el fondo usa la imagen vertical de Aurelia en una capa fija del tamaño de la pantalla, no escalada a la altura de toda la página; así permanece nítida durante el desplazamiento y evita costuras por repetición. Los paneles y controles móviles usan superficies más compactas y translúcidas.
 
@@ -26,6 +26,6 @@ Los avatares de la lista usan iconos de mujer u hombre según el personaje. Comp
 
 ## Diseño adaptable
 
-`../assets/css/visual-redesign.css` adapta la nueva composición sobre los estilos base de `../assets/css/styles.css`: tres columnas en escritorio, dos entre 641 y 1000 px y una columna hasta 640 px. En teléfonos, el selector de casos y la lista de sospechosos se desplazan horizontalmente; los paneles, campos, pestañas, acusación y diálogos se adaptan al ancho disponible. Las pestañas se controlan desde `tab()` en `../assets/js/app.js`.
+`../assets/css/visual-redesign.css` y `../assets/css/dynamic-stage.css` adaptan la interfaz en cinco pantallas navegables (`casos`, `historia`, `interrogatorio`, `pruebas` y `acusacion`) sobre `../assets/css/styles.css`. Cada pantalla y caso muestra su propio fondo fijo con efectos de profundidad 3D, botones translúcidos y transiciones suaves entre vistas; en la pantalla de interrogatorio, el fiscal y el sospechoso activo se muestran frente a frente con sus muñecos de `../assets/images/chars/` y letreros dinámicos de pregunta y respuesta, además del registro completo desplegable. Las pestañas de pruebas se controlan desde `tab()` y las pantallas desde `irAPantalla()` en `../assets/js/app.js`.
 
 Al revisar cambios visuales, comprobar los anchos de 320, 360, 375, 390, 640, 768, 1000 y 1440 px; no debe haber desplazamiento horizontal de la página. Probar también diálogos, pestañas y el formulario con el teclado virtual abierto. Estas medidas son una guía de regresión, no certifican compatibilidad con todos los dispositivos físicos.

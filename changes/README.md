@@ -34,3 +34,5 @@ Registro de cambios individuales. Cada archivo usa el formato `change-NNN-nombre
 30. [Mejorar sutilmente la legibilidad de los botones](./change-030-opacidad-botones.md)
 31. [Aumentar un poco más la opacidad de los botones](./change-031-opacidad-botones.md)
 32. [Oscurecer sutilmente el panel principal](./change-032-opacidad-panel-principal.md)
+33. [Ralentizar confesiones y guardar el historial de interrogatorios](./change-033-ritmo-confesiones-historial.md)
+34. [Pantallas dinámicas, muñecos interactivos y efectos 3D flotantes](./change-034-pantallas-dinamicas-munecos-3d.md)

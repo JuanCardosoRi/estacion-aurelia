@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#07172d"/>
+      <stop offset="55%" stop-color="#0d2647"/>
+      <stop offset="100%" stop-color="#040d1b"/>
+    </linearGradient>
+    <radialGradient id="spot" cx="50%" cy="12%" r="72%">
+      <stop offset="0%" stop-color="#b9f6ff" stop-opacity="0.45"/>
+      <stop offset="45%" stop-color="#36a6dc" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#040c1a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="windowSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0d2444"/>
+      <stop offset="65%" stop-color="#2c5985"/>
+      <stop offset="100%" stop-color="#8bbce0"/>
+    </linearGradient>
+    <linearGradient id="tableTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2a4e78"/>
+      <stop offset="30%" stop-color="#132945"/>
+      <stop offset="100%" stop-color="#071323"/>
+    </linearGradient>
+    <pattern id="snow" width="90" height="90" patternUnits="userSpaceOnUse" patternTransform="rotate(14)">
+      <circle cx="15" cy="20" r="2" fill="#e6f7ff" opacity="0.6"/>
+      <circle cx="62" cy="48" r="1.5" fill="#fff" opacity="0.45"/>
+      <path d="M40 70l6 10" stroke="#d4f1ff" stroke-opacity="0.35" stroke-width="1.5"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="900" fill="url(#wall)"/>
+  <!-- Panoramic Blizzard Viewport -->
+  <g>
+    <path d="M210 95h1180l70 85v290l-55 55H195l-55-55V180z" fill="url(#windowSky)" stroke="#62d7ff" stroke-opacity="0.55" stroke-width="4"/>
+    <path d="M140 445l220-165 180 110 250-190 230 175 210-125 230 175v100H140z" fill="#18385c"/>
+    <path d="M140 465l220-145 180 95 250-165 230 155 210-105 230 145v80H140z" fill="#b4dcf5" opacity="0.32"/>
+    <path d="M210 95h1180l70 85v290l-55 55H195l-55-55V180z" fill="url(#snow)"/>
+    <!-- Window Mullions -->
+    <path d="M530 95v430M1070 95v430M140 310h1320" stroke="#0c203b" stroke-width="14"/>
+    <path d="M530 95v430M1070 95v430" stroke="#75e3ff" stroke-opacity="0.32" stroke-width="2"/>
+  </g>
+  <!-- Overhead Interrogation Lamp -->
+  <path d="M620 0h360l-60 52H680z" fill="#122d4f" stroke="#8ff2ff" stroke-opacity="0.6"/>
+  <rect x="695" y="48" width="210" height="8" rx="4" fill="#d9fbff"/>
+  <rect width="1600" height="900" fill="url(#spot)"/>
+  <!-- Metallic Interrogation Table -->
+  <path d="M120 710L340 600h920l220 110v190H120z" fill="url(#tableTop)" stroke="#72e4ff" stroke-opacity="0.45" stroke-width="2"/>
+  <path d="M360 618h880" stroke="#9cf5ff" stroke-opacity="0.35" stroke-width="2"/>
+  <ellipse cx="800" cy="655" rx="340" ry="28" fill="#5fe4ff" opacity="0.14"/>
+</svg>

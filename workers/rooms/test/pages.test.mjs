@@ -86,6 +86,43 @@ test("Pages does not expose internal question reservation actions to clients", a
   assert.equal(response.status, 400);
 });
 
+test("room interrogations use the room's own elapsed day", async () => {
+  const originalNow = Date.now;
+  const originalFetch = globalThis.fetch;
+  const todayColombia = new Date(Date.now() - 5 * 3600000).toISOString().slice(0, 10);
+  const start = Date.parse(`${todayColombia}T07:00:00Z`);
+  let prompt = "";
+  try {
+    Date.now = () => start;
+    const env = { ROOMS: createNamespace(), GEMINI_API_KEY: "test-key" };
+    const created = await call(env, { accion: "crear", nombre: "Ana" });
+    const room = await created.json();
+    Date.now = () => start + 3 * 86400000;
+    globalThis.fetch = async (_url, init) => {
+      prompt = JSON.parse(init.body).systemInstruction.parts[0].text;
+      return new Response(JSON.stringify({
+        candidates: [{ content: { parts: [{ text: "Lo niego." }] } }],
+      }), { headers: { "Content-Type": "application/json" } });
+    };
+
+    const response = await call(env, {
+      accion: "interrogar",
+      codigo: room.codigo,
+      token: room.token,
+      testigo: "nadia",
+      historial: [],
+      mensaje: "¿Qué pasó esa noche?",
+      cupones: [],
+    });
+    assert.equal(response.status, 200);
+    assert.match(prompt, /Día actual del caso: 4 de 7/);
+    assert.equal((await response.json()).preguntasHoy.dia, 4);
+  } finally {
+    Date.now = originalNow;
+    globalThis.fetch = originalFetch;
+  }
+});
+
 test("the second storyline uses its own room and keeps progress separate", async () => {
   const env = { ROOMS: createNamespace() };
   const created = await call(env, { accion: "crear", nombre: "Ana" });

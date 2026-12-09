@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="labBg" cx="50%" cy="42%" r="70%">
+      <stop offset="0%" stop-color="#16456e"/>
+      <stop offset="55%" stop-color="#091f3b"/>
+      <stop offset="100%" stop-color="#030b17"/>
+    </radialGradient>
+    <linearGradient id="cryoTube" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1e6a8d" stop-opacity="0.4"/>
+      <stop offset="50%" stop-color="#8cf6ff" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#1a5878" stop-opacity="0.35"/>
+    </linearGradient>
+    <filter id="labGlow"><feGaussianBlur stdDeviation="16"/></filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#labBg)"/>
+  <!-- Cryogenic Storage Columns Left & Right -->
+  <g opacity="0.85">
+    <rect x="85" y="110" width="95" height="520" rx="18" fill="url(#cryoTube)" stroke="#92f5ff" stroke-width="2"/>
+    <rect x="215" y="140" width="85" height="490" rx="16" fill="url(#cryoTube)" stroke="#62d7ff" stroke-width="2" opacity="0.75"/>
+    <rect x="1420" y="110" width="95" height="520" rx="18" fill="url(#cryoTube)" stroke="#92f5ff" stroke-width="2"/>
+    <rect x="1300" y="140" width="85" height="490" rx="16" fill="url(#cryoTube)" stroke="#62d7ff" stroke-width="2" opacity="0.75"/>
+  </g>
+  <!-- Center Forensic Scanner Console -->
+  <circle cx="800" cy="360" r="210" fill="#46e8ff" opacity="0.09" filter="url(#labGlow)"/>
+  <g stroke="#7beeff" stroke-opacity="0.34" fill="none">
+    <circle cx="800" cy="360" r="190" stroke-width="2" stroke-dasharray="22 10"/>
+    <circle cx="800" cy="360" r="135" stroke-width="1.5"/>
+    <path d="M520 360h560M800 110v500" stroke-opacity="0.16"/>
+  </g>
+  <!-- Lab Bench Foreground -->
+  <path d="M0 680l240-70h1120l240 70v220H0z" fill="#091a33" stroke="#70e3ff" stroke-opacity="0.45" stroke-width="2"/>
+  <path d="M240 610h1120" stroke="#9cf8ff" stroke-opacity="0.4" stroke-width="2"/>
+  <!-- Glowing Sample Vials -->
+  <g>
+    <rect x="420" y="555" width="16" height="52" rx="6" fill="#46f0ff" opacity="0.75"/>
+    <rect x="450" y="562" width="16" height="45" rx="6" fill="#ff9fca" opacity="0.75"/>
+    <rect x="480" y="555" width="16" height="52" rx="6" fill="#70ffd4" opacity="0.75"/>
+    <rect x="1110" y="550" width="22" height="58" rx="8" fill="#63ebff" opacity="0.75"/>
+  </g>
+</svg>

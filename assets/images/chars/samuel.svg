@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 320">
+  <defs>
+    <radialGradient id="skinS" cx="46%" cy="38%" r="58%">
+      <stop offset="0%" stop-color="#e8b896"/><stop offset="75%" stop-color="#c48a64"/><stop offset="100%" stop-color="#966240"/>
+    </radialGradient>
+    <linearGradient id="vestS" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3c3752"/><stop offset="65%" stop-color="#231f33"/><stop offset="100%" stop-color="#13101d"/>
+    </linearGradient>
+    <filter id="dropS" x="-15%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#ffd58a" flood-opacity="0.34"/>
+    </filter>
+  </defs>
+  <g filter="url(#dropS)">
+    <!-- Utility Vest & Hoodie -->
+    <path d="M36 318c8-72 34-114 94-118 62 4 88 46 94 118z" fill="url(#vestS)" stroke="#ffd58a" stroke-opacity="0.5" stroke-width="2"/>
+    <path d="M96 202h68l-14 116h-40z" fill="#181626"/>
+    <!-- Studio Headphones Around Neck -->
+    <path d="M84 188c0 38 20 56 46 56s46-18 46-56" fill="none" stroke="#302b47" stroke-width="8"/>
+    <rect x="74" y="218" width="22" height="34" rx="8" fill="#1d1a2e" stroke="#ffd58a" stroke-width="2"/>
+    <rect x="164" y="218" width="22" height="34" rx="8" fill="#1d1a2e" stroke="#ffd58a" stroke-width="2"/>
+    <rect x="114" y="168" width="28" height="36" rx="11" fill="#b87f5a"/>
+    <!-- Head -->
+    <path d="M84 114c0-32 20-52 46-52 28 0 46 22 46 54 0 34-20 58-46 60-26-2-46-26-46-62z" fill="url(#skinS)"/>
+    <!-- Knit Beanie -->
+    <path d="M80 104c2-42 22-64 50-64s48 22 50 64c-16-12-34-16-50-16s-34 4-50 16z" fill="#524066"/>
+    <rect x="78" y="84" width="104" height="20" rx="8" fill="#6b5485"/>
+    <!-- Rectangular Glasses & Eyes -->
+    <g stroke="#e0c2ff" stroke-width="2.2" fill="rgba(220,190,255,0.1)">
+      <rect x="93" y="108" width="28" height="17" rx="4"/>
+      <rect x="131" y="108" width="28" height="17" rx="4"/>
+      <path d="M121 115h10" fill="none"/>
+    </g>
+    <circle cx="107" cy="116" r="3.8" fill="#211d2e"/>
+    <circle cx="145" cy="116" r="3.8" fill="#211d2e"/>
+    <path d="M122 119l-3 15 6 2" fill="none" stroke="#966141" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M116 150q12 2 22 0" fill="none" stroke="#754132" stroke-width="2.8" stroke-linecap="round"/>
+  </g>
+</svg>

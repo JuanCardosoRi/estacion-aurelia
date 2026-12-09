@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 320">
+  <defs>
+    <radialGradient id="skinV" cx="46%" cy="38%" r="58%">
+      <stop offset="0%" stop-color="#f7d6c1"/><stop offset="75%" stop-color="#dfb092"/><stop offset="100%" stop-color="#b98364"/>
+    </radialGradient>
+    <linearGradient id="coatV" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f2f8ff"/><stop offset="60%" stop-color="#c6d9ee"/><stop offset="100%" stop-color="#89a6c7"/>
+    </linearGradient>
+    <filter id="dropV" x="-15%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#74f2ff" flood-opacity="0.32"/>
+    </filter>
+  </defs>
+  <g filter="url(#dropV)">
+    <!-- High Bun -->
+    <circle cx="146" cy="54" r="24" fill="#1c2238"/>
+    <!-- Lab Coat & Collar -->
+    <path d="M38 318c8-72 32-112 92-116 62 4 86 44 92 116z" fill="url(#coatV)" stroke="#74f2ff" stroke-opacity="0.55" stroke-width="2"/>
+    <path d="M105 202h46l-18 82h-12z" fill="#1a4e73"/>
+    <path d="M96 202l28 54-22 10-20-48z" fill="#dbeaff"/>
+    <path d="M162 202l-28 54 22 10 20-48z" fill="#dbeaff"/>
+    <!-- Scientific ID Tag -->
+    <rect x="158" y="246" width="26" height="32" rx="4" fill="#0d2a4a" stroke="#75f4ff" stroke-width="1.5"/>
+    <circle cx="171" cy="258" r="5" fill="#75f4ff"/>
+    <rect x="114" y="168" width="28" height="36" rx="11" fill="#d39e7f"/>
+    <!-- Face -->
+    <path d="M84 114c0-32 20-52 46-52 28 0 46 22 46 54 0 34-20 58-46 60-26-2-46-26-46-62z" fill="url(#skinV)"/>
+    <!-- Sleek Hair -->
+    <path d="M80 112c2-38 24-60 54-58 26 2 46 22 46 58-12-22-32-30-56-28-22 2-34 12-44 28z" fill="#1e243b"/>
+    <!-- Glasses -->
+    <g stroke="#29e5ff" stroke-width="2.4" fill="rgba(130,245,255,0.14)">
+      <rect x="92" y="106" width="28" height="18" rx="5"/>
+      <rect x="130" y="106" width="28" height="18" rx="5"/>
+      <path d="M120 114h10" fill="none"/>
+    </g>
+    <!-- Eyes & Analytical Brows -->
+    <path d="M94 99l22 3M132 102l22-4" stroke="#1e243b" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="106" cy="115" r="4" fill="#1b2c48"/>
+    <circle cx="143" cy="115" r="4" fill="#1b2c48"/>
+    <circle cx="105" cy="113.5" r="1.3" fill="#fff"/>
+    <circle cx="142" cy="113.5" r="1.3" fill="#fff"/>
+    <path d="M122 118l-3 15 6 2" fill="none" stroke="#b67b5e" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M112 149q14-2 24 2" fill="none" stroke="#994b54" stroke-width="2.8" stroke-linecap="round"/>
+  </g>
+</svg>

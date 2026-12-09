@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 320">
+  <defs>
+    <radialGradient id="skinR" cx="46%" cy="38%" r="58%">
+      <stop offset="0%" stop-color="#f2c6a8"/><stop offset="75%" stop-color="#cf9774"/><stop offset="100%" stop-color="#a16c4d"/>
+    </radialGradient>
+    <linearGradient id="bomberR" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#43386b"/><stop offset="60%" stop-color="#241d42"/><stop offset="100%" stop-color="#120d26"/>
+    </linearGradient>
+    <filter id="dropR" x="-15%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#c4c7ff" flood-opacity="0.38"/>
+    </filter>
+  </defs>
+  <g filter="url(#dropR)">
+    <!-- Wavy Bob Hair -->
+    <path d="M74 106c-10 34-8 66 2 84h108c10-18 12-50 2-84-8-34-28-50-56-50s-48 16-56 50z" fill="#231936"/>
+    <!-- Urban Bomber Jacket -->
+    <path d="M36 318c8-72 34-114 94-118 62 4 88 46 94 118z" fill="url(#bomberR)" stroke="#c4c7ff" stroke-opacity="0.55" stroke-width="2"/>
+    <path d="M102 202h56l-14 116h-28z" fill="#171429"/>
+    <!-- Vintage 35mm Camera Around Neck -->
+    <path d="M98 202l18 46M162 202l-18 46" stroke="#c4c7ff" stroke-width="3"/>
+    <rect x="94" y="244" width="72" height="46" rx="8" fill="#1b1c26" stroke="#d5dcff" stroke-width="2"/>
+    <rect x="94" y="244" width="72" height="14" rx="4" fill="#9da9c4"/>
+    <circle cx="130" cy="270" r="14" fill="#0d111a" stroke="#c4c7ff" stroke-width="2.5"/>
+    <circle cx="130" cy="270" r="7" fill="#4672a8"/>
+    <rect x="114" y="168" width="28" height="36" rx="11" fill="#c28967"/>
+    <!-- Face -->
+    <path d="M85 114c0-32 20-52 45-52 27 0 45 22 45 54 0 34-19 58-45 60-25-2-45-26-45-62z" fill="url(#skinR)"/>
+    <!-- Front Hair with Violet Highlight -->
+    <path d="M82 108c2-34 22-52 48-52 26 0 44 18 46 52-14-18-30-22-48-22-18 0-32 8-46 22z" fill="#2b1e42"/>
+    <path d="M92 78q16-8 28-4" fill="none" stroke="#a685ff" stroke-width="4" stroke-linecap="round"/>
+    <!-- Observant Eyes -->
+    <path d="M94 100l22 3M134 102l22-3" stroke="#231936" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="107" cy="116" rx="5.5" ry="6" fill="#fff"/>
+    <ellipse cx="143" cy="116" rx="5.5" ry="6" fill="#fff"/>
+    <circle cx="106" cy="116" r="3.6" fill="#2c2440"/>
+    <circle cx="142" cy="116" r="3.6" fill="#2c2440"/>
+    <circle cx="105" cy="114.5" r="1.2" fill="#fff"/>
+    <circle cx="141" cy="114.5" r="1.2" fill="#fff"/>
+    <path d="M122 119l-3 14 6 2" fill="none" stroke="#a16c4d" stroke-width="2" stroke-linecap="round"/>
+    <path d="M114 149q14 4 24-2" fill="none" stroke="#8c484a" stroke-width="2.8" stroke-linecap="round"/>
+  </g>
+</svg>

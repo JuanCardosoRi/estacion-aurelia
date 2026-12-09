@@ -42,6 +42,16 @@ function cleanName(value) {
   return value.trim().replace(/\s+/g, " ").slice(0, 30);
 }
 
+function fechaColombia(timestamp) {
+  return new Date(timestamp - 5 * 60 * 60 * 1000).toISOString().slice(0, 10);
+}
+
+function diaDesdeInicio(timestamp) {
+  const hoy = Date.parse(`${fechaColombia(Date.now())}T00:00:00Z`);
+  const inicio = Date.parse(`${fechaColombia(timestamp)}T00:00:00Z`);
+  return Math.max(1, Math.floor((hoy - inicio) / 86400000) + 1);
+}
+
 function cleanPlayerState(value, player, caso = "aurelia") {
   const state = value && typeof value === "object" && !Array.isArray(value) ? value : {};
   const histories = {};
@@ -211,7 +221,7 @@ export class RoomCoordinator {
 
     if (body.accion === "estado") {
       const limite = Number.isInteger(body.limite) && body.limite > 0 && body.limite <= 100 ? body.limite : 15;
-      const dia = Number.isInteger(body.dia) && body.dia >= 0 ? body.dia : preguntasCaso(room, caso).dia || 0;
+      const dia = diaDesdeInicio(room.createdAt);
       const changed = actualizarPreguntas(room, dia, caso);
       await this.touch(room, changed);
       const progreso = caseStats(player, caso);
@@ -229,6 +239,7 @@ export class RoomCoordinator {
       return json({
         fiscales: publicPlayers(room, caso),
         ganador: caseWinner(room, caso),
+        fechaInicioPartida: fechaColombia(room.createdAt),
         preguntasHoy: resumenPreguntas(room, limite, caso),
         jugador,
       });
@@ -256,6 +267,7 @@ export class RoomCoordinator {
     if (existing) await this.ctx.storage.deleteAll();
 
     const now = Date.now();
+    const diaInicio = diaDesdeInicio(now);
     const player = await this.createPlayer(name, now, caso);
     const room = {
       code,
@@ -265,7 +277,10 @@ export class RoomCoordinator {
       expiresAt: now + ROOM_TTL_MS,
       winner: null,
       winners: {},
-      preguntas: { dia: 0, usadas: 0, pendientes: [] },
+      preguntas: { dia: diaInicio, usadas: 0, pendientes: [] },
+      preguntasPorCaso: {
+        [caso]: { dia: diaInicio, usadas: 0, pendientes: [] },
+      },
       players: [player.metadata],
     };
     await this.ctx.storage.put({
@@ -282,6 +297,7 @@ export class RoomCoordinator {
     if (room.players.length >= MAX_PLAYERS) return json({ error: "La sala ya tiene cuatro fiscales y está completa." }, 409);
 
     const player = await this.createPlayer(name, Date.now(), caso);
+    actualizarPreguntas(room, diaDesdeInicio(room.createdAt), caso);
     room.players.push(player.metadata);
     await this.touch(room, true, { [playerStateKey(player.metadata.id, caso)]: player.state });
     return json(this.joinResponse(room, player, body.limite, caso));
@@ -313,6 +329,7 @@ export class RoomCoordinator {
       token: player.token,
       fiscales: publicPlayers(room, caso),
       ganador: caseWinner(room, caso),
+      fechaInicioPartida: fechaColombia(room.createdAt),
       preguntasHoy: resumenPreguntas(room, limite, caso),
       jugador: {
         id: player.metadata.id,
@@ -325,22 +342,23 @@ export class RoomCoordinator {
   }
 
   async reserveQuestion(room, player, body) {
-    const dia = body.dia;
+    const dia = diaDesdeInicio(room.createdAt);
     const limite = body.limite;
     const caso = body.caso || "aurelia";
     const solicitudId = typeof body.solicitudId === "string" ? body.solicitudId : "";
-    if (!Number.isInteger(dia) || dia < 1 || !Number.isInteger(limite) || limite < 1 || limite > 100 || !/^[a-f0-9]{32,64}$/.test(solicitudId)) {
+    if (!Number.isInteger(limite) || limite < 1 || limite > 100 || !/^[a-f0-9]{32,64}$/.test(solicitudId)) {
       return json({ error: "No se pudo reservar una pregunta para esta sala." }, 400);
     }
 
     actualizarPreguntas(room, dia, caso);
     const preguntas = preguntasCaso(room, caso);
     const existing = preguntas.pendientes.find((reservation) => reservation.id === solicitudId);
-    if (existing) return json({ reservada: true, preguntasHoy: resumenPreguntas(room, limite, caso) });
+    if (existing) return json({ reservada: true, fechaInicioPartida: fechaColombia(room.createdAt), preguntasHoy: resumenPreguntas(room, limite, caso) });
     if (preguntas.usadas >= limite) {
       await this.touch(room);
       return json({
         error: "Se agotaron las preguntas compartidas de hoy. Mañana habrá nuevas.",
+        fechaInicioPartida: fechaColombia(room.createdAt),
         preguntasHoy: resumenPreguntas(room, limite, caso),
       }, 429);
     }
@@ -348,7 +366,7 @@ export class RoomCoordinator {
     preguntas.usadas += 1;
     preguntas.pendientes.push({ id: solicitudId, jugadorId: player.id, dia, createdAt: Date.now() });
     await this.touch(room, true);
-    return json({ reservada: true, preguntasHoy: resumenPreguntas(room, limite, caso) });
+    return json({ reservada: true, fechaInicioPartida: fechaColombia(room.createdAt), preguntasHoy: resumenPreguntas(room, limite, caso) });
   }
 
   async completeQuestion(room, player, body, release) {

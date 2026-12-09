@@ -1,9 +1,9 @@
 const SOSP_AURELIA={
-  valeria:{n:"Dra. Valeria Solís",r:"Directora Científica",c:"var(--cielo)",avatar:"👩‍🔬"},
-  julian:{n:"Julián Vance",r:"Ingeniero de Sistemas",c:"var(--menta)",avatar:"👨‍💻"},
-  nadia:{n:"Nadia Kovalenko",r:"Jefa de Logística",c:"var(--rosa)",avatar:"👩‍💼"},
-  tomas:{n:"Dr. Tomás Ibarra",r:"Médico de la estación",c:"var(--sol)",avatar:"👨‍⚕️"},
-  elias:{n:"Elías Brandt",r:"Piloto y mecánico",c:"var(--lila)",avatar:"👨‍✈️"}
+  valeria:{n:"Dra. Valeria Solís",r:"Directora Científica",c:"var(--cielo)",avatar:"👩‍🔬",sprite:"assets/images/chars/valeria.svg"},
+  julian:{n:"Julián Vance",r:"Ingeniero de Sistemas",c:"var(--menta)",avatar:"👨‍💻",sprite:"assets/images/chars/julian.svg"},
+  nadia:{n:"Nadia Kovalenko",r:"Jefa de Logística",c:"var(--rosa)",avatar:"👩‍💼",sprite:"assets/images/chars/nadia.svg"},
+  tomas:{n:"Dr. Tomás Ibarra",r:"Médico de la estación",c:"var(--sol)",avatar:"👨‍⚕️",sprite:"assets/images/chars/tomas.svg"},
+  elias:{n:"Elías Brandt",r:"Piloto y mecánico",c:"var(--lila)",avatar:"👨‍✈️",sprite:"assets/images/chars/elias.svg"}
 };
 const OPC_AURELIA={
   culpable:["¿Quién robó el vial?",{valeria:"Dra. Valeria Solís",julian:"Julián Vance",nadia:"Nadia Kovalenko",tomas:"Dr. Tomás Ibarra",elias:"Elías Brandt"}],
@@ -15,24 +15,24 @@ const OPC_AURELIA={
   escape:["¿Cómo pensaba sacarlo?",{helicoptero:"En el helicóptero de suministros",lancha:"En una lancha",enlace:"Transmitirlo por el enlace satelital",quedarse:"Esperar a que termine la investigación"}]
 };
 const SOSP_NOCHE={
-  bruno:{n:"Bruno Acosta",r:"Baterista y mejor amigo",c:"var(--cielo)",avatar:"🥁"},
-  diego:{n:"Diego Ferrer",r:"Representante",c:"var(--menta)",avatar:"🕴️"},
-  samuel:{n:"Samuel Ortiz",r:"Técnico de sonido",c:"var(--sol)",avatar:"🎚️"},
-  lucia:{n:"Lucía Herrera",r:"Novia de Nicolás",c:"var(--rosa)",avatar:"💃"},
-  renata:{n:"Renata Cruz",r:"Fotógrafa musical",c:"var(--lila)",avatar:"📷"}
+  bruno:{n:"Bruno Acosta",r:"Baterista y mejor amigo",c:"var(--cielo)",avatar:"🥁",sprite:"assets/images/chars/bruno.svg"},
+  diego:{n:"Diego Ferrer",r:"Representante",c:"var(--menta)",avatar:"🕴️",sprite:"assets/images/chars/diego.svg"},
+  samuel:{n:"Samuel Ortiz",r:"Técnico de sonido",c:"var(--sol)",avatar:"🎚️",sprite:"assets/images/chars/samuel.svg"},
+  lucia:{n:"Lucía Herrera",r:"Novia de Nicolás",c:"var(--rosa)",avatar:"💃",sprite:"assets/images/chars/lucia.svg"},
+  renata:{n:"Renata Cruz",r:"Fotógrafa musical",c:"var(--lila)",avatar:"📷",sprite:"assets/images/chars/renata.svg"}
 };
 const OPC_NOCHE={
   culpable:["¿Quién asesinó a Nicolás?",{bruno:"Bruno Acosta",diego:"Diego Ferrer",samuel:"Samuel Ortiz",lucia:"Lucía Herrera",renata:"Renata Cruz"}],
   lugar:["¿Dónde ocurrió el asesinato?",{terraza:"La terraza del club",camerino:"El camerino",cabina:"La cabina de sonido",calle:"La calle frente al club"}],
   arma:["¿Qué objeto causó la muerte?",{trofeo:"El trofeo de latón",microfono:"Un micrófono",botella:"Una botella",caida:"Una caída accidental"}],
   acceso:["¿Cómo entró el culpable?",{tarjeta:"Usó su tarjeta de acceso",llave:"Tomó la llave de Diego",invitado:"Entró con Lucía",ventana:"Escaló desde la calle"}],
-  hora:["¿A qué hora ocurrió?",{0047:"00:47",0058:"00:58",0120:"01:20",0134:"01:34"}],
+  hora:["¿A qué hora ocurrió?",{"0047":"00:47","0058":"00:58","0120":"01:20","0134":"01:34"}],
   motivo:["¿Cuál fue el motivo?",{regalias:"Las regalías y autoría del disco",celos:"Celos por la relación de Nicolás",deuda:"Una deuda con el club",despido:"Evitar que lo despidieran"}],
   ocultamiento:["¿Dónde ocultó el arma?",{estuche:"En el doble fondo del estuche de platillos",taxi:"En el auto de Diego",guardarropa:"En el guardarropa",basura:"En un contenedor de la calle"}]
 };
 const TRAMAS={
-  aurelia:{titulo:"El robo en la Estación Aurelia",resumen:"Caso AUR-09 · 03:40 AM · Vial K-9 desaparecido",descripcion:"Investiga el robo del vial K-9 en una estación aislada por una tormenta.",historia:"Una tormenta aisló la estación científica Aurelia, en la Patagonia. A las 03:40 desapareció el vial experimental K-9 de la bóveda del Sector B y las cámaras dejaron de funcionar. La estación quedó incomunicada y nadie pudo entrar desde el exterior. Cinco personas del equipo conocen sus protocolos y pueden ocultar algo. Contrasta sus coartadas con los peritajes para reconstruir cómo ocurrió el robo.",imagen:"assets/images/aurelia-station.svg",imagenAlt:"Estación Aurelia y su observatorio bajo la nieve",sospechosos:null,opciones:null},
-  "noche-ciudad":{titulo:"Noche en la ciudad",resumen:"Asesinato en el club Eclipse · 01:20 AM",descripcion:"Resuelve el asesinato de Nicolás Rivas tras una noche lluviosa en el club Eclipse.",historia:"Después de una noche de música en el club Eclipse, el músico Nicolás Rivas apareció muerto en la terraza. Lo encontraron a la 01:35 y la investigación estima que murió alrededor de la 01:20; la lluvia comenzó antes y borró parte de las huellas exteriores. Bruno, Diego, Samuel, Lucía y Renata estuvieron en el club. Reconstruye sus movimientos y comprueba sus coartadas antes de decidir quién pudo acercarse a Nicolás durante ese intervalo.",imagen:"assets/images/noche-ciudad.svg",imagenAlt:"Edificios del centro bajo la lluvia nocturna",sospechosos:SOSP_NOCHE,opciones:OPC_NOCHE}
+  aurelia:{titulo:"El robo en la Estación Aurelia",resumen:"Caso AUR-09 · 03:40 AM · Vial K-9 desaparecido",descripcion:"Investiga el robo del vial K-9 en una estación aislada por una tormenta.",historia:"Una tormenta aisló la estación científica Aurelia, en la Patagonia. A las 03:40 desapareció el vial experimental K-9 de la bóveda del Sector B y las cámaras dejaron de funcionar. La estación quedó incomunicada y nadie pudo entrar desde el exterior. Cinco personas del equipo conocen sus protocolos y pueden ocultar algo. Contrasta sus coartadas con los peritajes para reconstruir cómo ocurrió el robo.",imagen:"assets/images/aurelia-background.jpeg",imagenAlt:"Estación Aurelia y su observatorio bajo la nieve",sospechosos:null,opciones:null},
+  "noche-ciudad":{titulo:"Noche en la ciudad",resumen:"Asesinato en el club Eclipse · 01:20 AM",descripcion:"Resuelve el asesinato de Nicolás Rivas tras una noche lluviosa en el club Eclipse.",historia:"Después de una noche de música en el club Eclipse, el músico Nicolás Rivas apareció muerto en la terraza. Lo encontraron a la 01:35 y la investigación estima que murió alrededor de la 01:20; la lluvia comenzó antes y borró parte de las huellas exteriores. Bruno, Diego, Samuel, Lucía y Renata estuvieron en el club. Reconstruye sus movimientos y comprueba sus coartadas antes de decidir quién pudo acercarse a Nicolás durante ese intervalo.",imagen:"assets/images/scenes/scene-noche-historia.svg",imagenAlt:"Calle nocturna bajo la lluvia frente al club Eclipse",sospechosos:SOSP_NOCHE,opciones:OPC_NOCHE}
 };
 const CUPONES=[
   {id:"cafe",titulo:"Una pausa con café",descripcion:"Tómate un café y envíame una foto de la taza. No hace falta que salgas en la foto."},
@@ -41,7 +41,9 @@ const CUPONES=[
 ];
 const MAX_INTENTOS=5, ROOM_KEY="aurelia_room_session", PROGRESO_KEY="aurelia_tramas_desbloqueadas", RESUELTAS_KEY="aurelia_tramas_resueltas";
 const $=s=>document.querySelector(s);
-let cfg={dia:1,fechaInicio:"2026-11-29",diasTotales:7,preguntasPorDia:15,pistas:[],selladas:[],cupones:[]};
+function fechaHoyColombia(){return new Date(Date.now()-5*3600*1000).toISOString().slice(0,10)}
+function fechaPartidaValida(fecha){return typeof fecha==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(fecha)&&!Number.isNaN(Date.parse(`${fecha}T00:00:00Z`))&&new Date(`${fecha}T00:00:00Z`).toISOString().slice(0,10)===fecha}
+let cfg={dia:1,fechaInicio:fechaHoyColombia(),diasTotales:7,preguntasPorDia:15,pistas:[],selladas:[],cupones:[]};
 const parametrosEnlace=new URLSearchParams(location.search);
 const casoEnlace=parametrosEnlace.get("caso");
 const codigoInvitacion=parametrosEnlace.get("sala");
@@ -51,7 +53,24 @@ if(codigoInvitacion&&TRAMAS[casoEnlace])casoId=casoEnlace;
 let SOSP=TRAMAS[casoId].sospechosos||SOSP_AURELIA;
 let OPC=TRAMAS[casoId].opciones||OPC_AURELIA;
 let E=cargar(), actual=Object.keys(SOSP)[0];
-let sala=null, preguntasSala={dia:0,usadas:0,limite:15}, timerSala=null, timerGuardar=null, colaGuardado=Promise.resolve(), revisionSala=0, enviando=false;
+let sala=null, preguntasSala={dia:0,usadas:0,limite:15}, timerSala=null, timerGuardar=null, colaGuardado=Promise.resolve(), revisionSala=0, enviando=false, pantallaActual="casos";
+const PANTALLAS=["casos","historia","interrogatorio","pruebas","acusacion"];
+function irAPantalla(nombre){
+  if(!PANTALLAS.includes(nombre))return;
+  pantallaActual=nombre;
+  document.body.dataset.pantalla=nombre;
+  document.querySelectorAll("[data-pantalla]").forEach(seccion=>{
+    const activa=seccion.dataset.pantalla===nombre;
+    seccion.hidden=!activa;
+    seccion.classList.toggle("pantalla-activa",activa);
+  });
+  document.querySelectorAll("#navPantallas [data-ir]").forEach(boton=>{
+    const activo=boton.dataset.ir===nombre;
+    boton.classList.toggle("activo",activo);
+    boton.setAttribute("aria-current",activo?"page":"false");
+  });
+  if(window.scrollY>80)window.scrollTo({top:0,behavior:"smooth"});
+}
 
 function clavePartida(){return casoId==="aurelia"?"aurelia_v2":"aurelia_noche_ciudad_v1"}
 function claveSala(caso=casoId){return caso==="aurelia"?ROOM_KEY:`${ROOM_KEY}_${caso}`}
@@ -109,7 +128,10 @@ function pintarTramas(){
     estado.textContent=resuelta?"Caso resuelto":!desbloqueada?"🔒 Bloqueado · resuelve el caso anterior":tramaIniciada(id)?"En investigación":id==="aurelia"?"Disponible · caso inicial":"Disponible";
     boton.setAttribute("aria-label",`${trama.titulo}. ${estado.textContent}`);
     boton.append(numero,titulo,descripcion,estado);
-    boton.addEventListener("click",()=>cambiarTrama(id));
+    boton.addEventListener("click",()=>{
+      if(id===casoId)irAPantalla("historia");
+      else cambiarTrama(id);
+    });
     nav.appendChild(boton);
   }
 }
@@ -152,10 +174,14 @@ async function cambiarTrama(id){
     document.querySelector('meta[name="theme-color"]').content=casoId==="noche-ciudad"?"#100e24":"#071327";
     $("#subtituloCaso").textContent=TRAMAS[casoId].resumen;
     $("#tituloCaso").textContent=TRAMAS[casoId].titulo;
+    if($("#hudCasoNombre"))$("#hudCasoNombre").textContent=TRAMAS[casoId].titulo;
     pintarHistoria();
     $("#casoSalaTitulo").textContent=TRAMAS[casoId].titulo;
-    E=sala?normalizarEstado(resultado.jugador.estado) : cargar();
     if(sala){
+      sala.fechaInicioPartida=fechaPartidaValida(resultado.fechaInicioPartida)?resultado.fechaInicioPartida:fechaHoyColombia();
+      guardarSesionSala(sala);
+      E=normalizarEstado(resultado.jugador.estado);
+      E.fechaInicioPartida=sala.fechaInicioPartida;
       preguntasSala=resultado.preguntasHoy||preguntasSala;
       pintarCompetencia(resultado.fiscales,resultado.ganador);
       $("#salaInfo").textContent=`Sala ${sala.codigo}`;
@@ -166,6 +192,7 @@ async function cambiarTrama(id){
       $("#gestionarSala").textContent="Administrar sala";
       timerSala=setInterval(()=>{if(!document.hidden)actualizarSala()},10000);
     }else{
+      E=cargar();
       $("#competencia").hidden=true;
       $("#invitar").hidden=true;
       $("#salaInfo").hidden=true;
@@ -193,6 +220,7 @@ async function cambiarTrama(id){
 }
 function normalizarEstado(estado){
   const valor=Object.assign(estadoInicial(),estado||{});
+  if(!fechaPartidaValida(valor.fechaInicioPartida))valor.fechaInicioPartida=fechaHoyColombia();
   valor.h=valor.h&&typeof valor.h==="object"?valor.h:{};
   valor.usadas=valor.usadas&&typeof valor.usadas==="object"?valor.usadas:{dia:0,n:0};
   valor.cupones=Array.isArray(valor.cupones)?valor.cupones:[];
@@ -207,11 +235,12 @@ function tab(i){
   panels.forEach((selector,index)=>$(selector).hidden=index+1!==i);
 }
 
-function estadoInicial(){return {h:{},notas:"",usadas:{dia:0,n:0},intentos:0,resuelto:null,cupones:[],peritajesExtra:[]}}
+function estadoInicial(){return {fechaInicioPartida:fechaHoyColombia(),h:{},notas:"",usadas:{dia:0,n:0},intentos:0,resuelto:null,cupones:[],peritajesExtra:[]}}
 function cargar(){
   const inicial=estadoInicial();
   try{
     const estado=Object.assign(inicial,JSON.parse(localStorage.getItem(clavePartida())||"{}"));
+    if(!fechaPartidaValida(estado.fechaInicioPartida))estado.fechaInicioPartida=fechaHoyColombia();
     estado.h=estado.h&&typeof estado.h==="object"?estado.h:{};
     estado.usadas=estado.usadas&&typeof estado.usadas==="object"?estado.usadas:{dia:0,n:0};
     estado.cupones=Array.isArray(estado.cupones)?estado.cupones:[];
@@ -242,7 +271,7 @@ function guardar(inmediato=false){
 }
 async function api(accion,datos={}){
   if(location.protocol==="file:")throw new Error("Abre Encontrándonos desde su sitio web; las funciones del juego no funcionan al abrir index.html directamente.");
-  const r=await fetch("/api/interrogar",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({accion,caso:casoId,...datos})});
+  const r=await fetch("/api/interrogar",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({accion,caso:casoId,fechaInicioPartida:sala?.fechaInicioPartida||E.fechaInicioPartida,...datos})});
   let resultado={};
   try{resultado=await r.json()}catch(error){if(r.ok)throw error}
   if(!r.ok)throw new Error(resultado.error||"HTTP "+r.status);return resultado;
@@ -281,10 +310,63 @@ function pintarSosp(){
   for(const [id,s] of Object.entries(SOSP)){
     const b=document.createElement("button");b.style.setProperty("--c",s.c);b.setAttribute("aria-pressed",id===actual);
     b.innerHTML='<span class="av"></span><span><b></b><small></small></span>';
-    b.querySelector(".av").textContent=s.avatar;
+    const av=b.querySelector(".av");
+    if(s.sprite){
+      const img=document.createElement("img");
+      img.className="av-img";img.src=s.sprite;img.alt=s.n;
+      av.appendChild(img);
+    }else{
+      av.textContent=s.avatar;
+    }
     b.querySelector("b").textContent=s.n;b.querySelector("small").textContent=s.r;
-    b.onclick=()=>{actual=id;pintarSosp();pintarChat()};c.appendChild(b);
+    b.onclick=()=>{
+      const cambio=actual!==id;
+      actual=id;
+      pintarSosp();
+      pintarChat();
+      if(cambio){
+        const actor=$("#actorSospechoso");
+        if(actor){
+          actor.classList.remove("cambiando");
+          void actor.offsetWidth;
+          actor.classList.add("cambiando");
+        }
+      }
+    };
+    c.appendChild(b);
   }
+}
+function actualizarEscenaDialogo(){
+  const s=SOSP[actual];if(!s)return;
+  const sprite=$("#spriteSospechoso");
+  if(sprite&&s.sprite){sprite.src=s.sprite;sprite.alt=s.n}
+  if($("#quienEscena"))$("#quienEscena").textContent=s.n;
+  if($("#rolEscena"))$("#rolEscena").textContent=s.r;
+  if($("#etiquetaFiscal"))$("#etiquetaFiscal").textContent=sala?.nombre||"Fiscal";
+  const h=E.h[actual]||[];
+  let ultimaPregunta="",ultimaRespuesta="";
+  for(let i=h.length-1;i>=0;i--){
+    if(!ultimaRespuesta&&h[i].role==="model")ultimaRespuesta=h[i].parts?.[0]?.text||"";
+    if(!ultimaPregunta&&h[i].role==="user")ultimaPregunta=h[i].parts?.[0]?.text||"";
+    if(ultimaPregunta&&ultimaRespuesta)break;
+  }
+  const textoFiscal=$("#textoGloboFiscal");
+  const textoSosp=$("#textoGloboSospechoso");
+  const pensando=$("#indicadorPensando");
+  const btnGuardar=$("#guardarDesdeGlobo");
+  const actorFiscal=$("#actorFiscal");
+  const actorSosp=$("#actorSospechoso");
+  if(textoFiscal){
+    textoFiscal.textContent=ultimaPregunta||`Formula una pregunta abajo para iniciar el careo con ${s.n}.`;
+  }
+  if(actorFiscal)actorFiscal.classList.toggle("hablando",enviando);
+  if(actorSosp)actorSosp.classList.toggle("hablando",!enviando&&Boolean(ultimaRespuesta));
+  if(pensando)pensando.hidden=!enviando;
+  if(textoSosp){
+    textoSosp.hidden=enviando;
+    textoSosp.textContent=ultimaRespuesta||"Estoy a su disposición, fiscal. ¿Qué desea saber?";
+  }
+  if(btnGuardar)btnGuardar.hidden=enviando||!ultimaRespuesta;
 }
 function pintarChat(){
   const c=$("#chat");c.innerHTML="";$("#quien").textContent="Interrogando a "+SOSP[actual].n;
@@ -302,6 +384,59 @@ function pintarChat(){
     }
     c.appendChild(d)});
   c.scrollTop=c.scrollHeight;
+  actualizarEscenaDialogo();
+  pintarHistorialPreguntas();
+}
+function pintarHistorialPreguntas(){
+  const lista=$("#historialPreguntas");
+  const contador=$("#historialConteo");
+  const vacio=$("#historialVacio");
+  if(!lista||!contador||!vacio)return;
+  const preguntas=[];
+  let orden=0;
+  for(const [testigo,mensajes] of Object.entries(E.h||{})){
+    if(!Array.isArray(mensajes))continue;
+    mensajes.forEach((mensaje,indice)=>{
+      if(mensaje.role!=="user")return;
+      const pregunta=mensaje.parts?.[0]?.text;
+      if(typeof pregunta!=="string"||!pregunta.trim())return;
+      const siguiente=mensajes[indice+1];
+      preguntas.push({
+        nombre:SOSP[testigo]?.n||testigo,
+        pregunta,
+        respuesta:siguiente?.role==="model"?siguiente.parts?.[0]?.text||"": "",
+        dia:Number.isInteger(mensaje.dia)?mensaje.dia:null,
+        timestamp:Number.isFinite(mensaje.timestamp)?mensaje.timestamp:null,
+        orden:orden++,
+      });
+    });
+  }
+  preguntas.sort((a,b)=>{
+    if(a.timestamp===null&&b.timestamp!==null)return -1;
+    if(a.timestamp!==null&&b.timestamp===null)return 1;
+    return a.timestamp!==null?a.timestamp-b.timestamp:a.orden-b.orden;
+  });
+  lista.innerHTML="";
+  contador.textContent=String(preguntas.length);
+  vacio.hidden=preguntas.length>0;
+  for(const entrada of preguntas){
+    const item=document.createElement("li");
+    const encabezado=document.createElement("strong");
+    encabezado.textContent=`${entrada.nombre}${entrada.dia===null?" · día no registrado":` · día ${entrada.dia}`}`;
+    const pregunta=document.createElement("p");
+    const etiquetaPregunta=document.createElement("strong");
+    etiquetaPregunta.textContent="Pregunta: ";
+    pregunta.append(etiquetaPregunta,document.createTextNode(entrada.pregunta));
+    item.append(encabezado,pregunta);
+    if(entrada.respuesta){
+      const respuesta=document.createElement("p");
+      const etiquetaRespuesta=document.createElement("strong");
+      etiquetaRespuesta.textContent="Respuesta: ";
+      respuesta.append(etiquetaRespuesta,document.createTextNode(entrada.respuesta));
+      item.appendChild(respuesta);
+    }
+    lista.appendChild(item);
+  }
 }
 function guardarFragmento(contenedor){
   const seleccion=window.getSelection();
@@ -317,6 +452,10 @@ function guardarFragmento(contenedor){
   $("#notaStatus").textContent=confirmacion;
   if(seleccion)seleccion.removeAllRanges();
 }
+function sincronizarHudEstado(){
+  if($("#hudDia"))$("#hudDia").textContent=$("#dia").textContent;
+  if($("#hudPreg"))$("#hudPreg").textContent=$("#preg").textContent;
+}
 function pintarEstado(){
   if(casoBloqueado()){
     $("#dia").textContent="Bloqueado";
@@ -324,6 +463,7 @@ function pintarEstado(){
     $("#q").disabled=true;$("#env").disabled=true;$("#acusar").disabled=true;
     $("#intq").textContent=Math.max(0,MAX_INTENTOS-E.intentos);
     $("#estadoSync").textContent="Si recibiste una invitación, únete a su sala para acceder a esta trama.";
+    sincronizarHudEstado();
     return;
   }
   if(cfg.dia<1){
@@ -332,6 +472,7 @@ function pintarEstado(){
     $("#preg").textContent=`Inicia el ${inicio}`;
     $("#q").disabled=true;$("#env").disabled=true;$("#acusar").disabled=true;
     $("#intq").textContent=Math.max(0,MAX_INTENTOS-E.intentos);
+    sincronizarHudEstado();
     return;
   }
   const hayPreguntas=restantes()>0;
@@ -340,6 +481,7 @@ function pintarEstado(){
   const preguntasTotales=sala?(preguntasSala.limite||cfg.preguntasPorDia):cfg.preguntasPorDia;
   $("#preg").textContent=`Preguntas disponibles: ${restantes()}/${preguntasTotales}`;
   $("#intq").textContent=Math.max(0,MAX_INTENTOS-E.intentos);
+  sincronizarHudEstado();
 }
 function pintarPistas(){
   const c=$("#pistas");c.innerHTML="";
@@ -350,7 +492,7 @@ function pintarPistas(){
     const h=document.createElement("div");h.className="h";h.textContent=`Peritaje ${numero} · ${p.h}`;
     const t=document.createElement("div");t.textContent=p.t;
     const b=document.createElement("button");b.textContent="Mostrar a "+SOSP[actual].n.split(" ").slice(-2)[0];
-    b.onclick=()=>enviar(`Le presento el Peritaje ${numero}: "${p.t}" ¿Cómo lo explica?`);
+    b.onclick=()=>{irAPantalla("interrogatorio");enviar(`Le presento el Peritaje ${numero}: "${p.t}" ¿Cómo lo explica?`)};
     d.append(h,t,b);c.appendChild(d)});
   const diasSellados=[...cfg.selladas];
   E.peritajesExtra.forEach(p=>{
@@ -412,20 +554,19 @@ function guardarSesionSala(session){
   catch(error){console.error("No se pudo guardar el acceso privado a la sala.",error);throw new Error("El navegador no pudo guardar el acceso a la sala. Habilita el almacenamiento del sitio antes de jugar.")}
 }
 function entrarSala(resultado,credenciales){
+  const inicio=fechaPartidaValida(resultado.fechaInicioPartida)?resultado.fechaInicioPartida:fechaHoyColombia();
   const nuevaSala={
     codigo:credenciales.codigo,
     token:credenciales.token,
     jugadorId:resultado.jugador.id,
-    nombre:resultado.jugador.nombre
+    nombre:resultado.jugador.nombre,
+    fechaInicioPartida:inicio
   };
   guardarSesionSala(nuevaSala);
   sala=nuevaSala;
   if(casoId!=="aurelia")guardarDesbloqueo(casoId);
-  E=Object.assign(estadoInicial(),resultado.jugador.estado||{});
-  E.h=E.h&&typeof E.h==="object"?E.h:{};
-  E.usadas=E.usadas&&typeof E.usadas==="object"?E.usadas:{dia:0,n:0};
-  E.cupones=Array.isArray(E.cupones)?E.cupones:[];
-  E.peritajesExtra=Array.isArray(E.peritajesExtra)?E.peritajesExtra:[];
+  E=normalizarEstado(resultado.jugador.estado);
+  E.fechaInicioPartida=inicio;
   E.intentos=resultado.jugador.intentos||0;
   E.resuelto=resultado.jugador.resuelto||null;
   if(E.resuelto){guardarResolucion(casoId);if(casoId==="aurelia")guardarDesbloqueo("noche-ciudad")}
@@ -454,6 +595,11 @@ async function actualizarSala(){
   if(!sala)return;
   try{
     const resultado=await apiSala("estado");
+    if(fechaPartidaValida(resultado.fechaInicioPartida)&&sala.fechaInicioPartida!==resultado.fechaInicioPartida){
+      sala.fechaInicioPartida=resultado.fechaInicioPartida;
+      E.fechaInicioPartida=resultado.fechaInicioPartida;
+      guardarSesionSala(sala);
+    }
     pintarCompetencia(resultado.fiscales,resultado.ganador);
     if(resultado.preguntasHoy){
       const previas=`${preguntasSala.dia}:${preguntasSala.usadas}:${preguntasSala.limite}`;
@@ -558,7 +704,7 @@ async function enviar(texto){
   if(restantes()<=0){alert("Se acabaron las preguntas de hoy. Mañana habrá más, y nuevos peritajes.");return}
   const btn=$("#env"),t=actual;enviando=true;btn.disabled=true;btn.textContent="…";
   const h=E.h[t]=E.h[t]||[];const previo=h.slice();
-  h.push({role:"user",parts:[{text:texto}]});if(!sala)E.usadas.n++;guardar();pintarEstado();pintarChat();
+  h.push({role:"user",parts:[{text:texto}],dia:Math.min(cfg.dia,cfg.diasTotales),timestamp:Date.now()});if(!sala)E.usadas.n++;guardar();pintarEstado();pintarChat();
   try{
     const datos={testigo:t,historial:previo,mensaje:texto,cupones:E.cupones};
     const r=sala?await apiSala("interrogar",datos):await api("interrogar",datos);
@@ -611,7 +757,8 @@ async function reiniciar(){
   if(!sala){localStorage.removeItem(clavePartida());location.reload();return}
   try{
     const resultado=await apiSala("reiniciar");
-    E=Object.assign(estadoInicial(),resultado.jugador.estado);
+    E=normalizarEstado(resultado.jugador.estado);
+    E.fechaInicioPartida=sala.fechaInicioPartida;
     $("#notas").value="";
     $("#veredicto").hidden=true;
     pintarCompetencia(resultado.fiscales,resultado.ganador);
@@ -699,10 +846,42 @@ document.title=`Encontrándonos | ${TRAMAS[casoId].titulo}`;
 document.querySelector('meta[name="theme-color"]').content=casoId==="noche-ciudad"?"#100e24":"#071327";
 $("#tituloCaso").textContent=TRAMAS[casoId].titulo;
 $("#subtituloCaso").textContent=TRAMAS[casoId].resumen;
+if($("#hudCasoNombre"))$("#hudCasoNombre").textContent=TRAMAS[casoId].titulo;
 pintarHistoria();
 $("#casoSalaTitulo").textContent=TRAMAS[casoId].titulo;
 armarAcusacion();pintarTramas();pintarSosp();pintarChat();
 if(E.resuelto)mostrarVeredicto(E.resuelto);
 const _sel=pintarSosp;pintarSosp=function(){_sel();if(cfg.pistas.length)pintarPistas()};
+document.querySelectorAll("[data-ir]").forEach(btn=>btn.addEventListener("click",()=>irAPantalla(btn.dataset.ir)));
+if($("#hubSalasBtn"))$("#hubSalasBtn").addEventListener("click",()=>$("#gestionarSala").click());
+if($("#hubReglasBtn"))$("#hubReglasBtn").addEventListener("click",()=>$("#abrirReglas").click());
+if($("#irPresentarPeritaje"))$("#irPresentarPeritaje").addEventListener("click",()=>{irAPantalla("pruebas");tab(1)});
+if($("#guardarDesdeGlobo"))$("#guardarDesdeGlobo").addEventListener("click",()=>guardarFragmento($("#textoGloboSospechoso")));
+if($("#toggleRegistroChat"))$("#toggleRegistroChat").addEventListener("click",()=>{
+  const reg=$("#registroConversacion");if(!reg)return;
+  const abrir=reg.hidden;
+  reg.hidden=!abrir;
+  $("#toggleRegistroChat").setAttribute("aria-expanded",String(abrir));
+  $("#toggleRegistroChat").textContent=abrir?"📜 Ocultar registro":"📜 Ver registro completo";
+});
+if(window.matchMedia("(pointer: fine)").matches&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+  document.addEventListener("pointermove",e=>{
+    const card=e.target.closest(".trama");
+    if(!card)return;
+    const r=card.getBoundingClientRect();
+    const x=((e.clientX-r.left)/r.width-0.5)*10;
+    const y=((e.clientY-r.top)/r.height-0.5)*-10;
+    card.style.setProperty("--rx",`${y.toFixed(2)}deg`);
+    card.style.setProperty("--ry",`${x.toFixed(2)}deg`);
+  });
+  document.addEventListener("pointerout",e=>{
+    const card=e.target.closest(".trama");
+    if(card&&!card.contains(e.relatedTarget)){
+      card.style.setProperty("--rx","0deg");
+      card.style.setProperty("--ry","0deg");
+    }
+  });
+}
+irAPantalla(codigoInvitacion?"historia":"casos");
 iniciarJuego();
 cargarSalaGuardada();

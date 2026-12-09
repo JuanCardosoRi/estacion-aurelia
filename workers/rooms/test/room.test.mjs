@@ -68,6 +68,35 @@ test("room has a hard four-player limit", async () => {
   assert.equal(creator.fiscales.length, 1);
 });
 
+test("a room's day is based on its creation date, not a client-supplied day", async () => {
+  const originalNow = Date.now;
+  const todayColombia = new Date(Date.now() - 5 * 3600000).toISOString().slice(0, 10);
+  const start = Date.parse(`${todayColombia}T07:00:00Z`);
+  try {
+    Date.now = () => start;
+    const actor = createActor();
+    const player = await createRoom(actor);
+    assert.equal(player.fechaInicioPartida, todayColombia);
+    assert.equal(player.preguntasHoy.dia, 1);
+
+    Date.now = () => start + 3 * 86400000;
+    const state = await post(actor, { accion: "estado", token: player.token, dia: 1 });
+    assert.equal(state.body.fechaInicioPartida, todayColombia);
+    assert.equal(state.body.preguntasHoy.dia, 4);
+
+    const question = await post(actor, {
+      accion: "reservarPregunta",
+      token: player.token,
+      dia: 1,
+      limite: 15,
+      solicitudId: "a".repeat(32),
+    });
+    assert.equal(question.body.preguntasHoy.dia, 4);
+  } finally {
+    Date.now = originalNow;
+  }
+});
+
 test("each fiscal can read only their own notes and conversation", async () => {
   const actor = createActor();
   const creator = await createRoom(actor);

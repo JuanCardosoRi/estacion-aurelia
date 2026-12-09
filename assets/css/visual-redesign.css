@@ -682,6 +682,49 @@ main {
   color: #6a4b35;
 }
 
+.historial-interrogatorio {
+  margin-top: 12px;
+  border-top: 1px solid rgba(183, 210, 246, .32);
+  color: #eff6ff;
+}
+
+.historial-interrogatorio summary {
+  padding: 10px 2px 6px;
+  color: #dcecff;
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.historial-interrogatorio ol {
+  display: grid;
+  gap: 8px;
+  max-height: 360px;
+  margin: 0;
+  padding: 0 0 0 24px;
+  overflow-y: auto;
+}
+
+.historial-interrogatorio li {
+  padding: 9px 10px;
+  border: 1px solid rgba(183, 210, 246, .24);
+  border-radius: 10px;
+  background: rgba(4, 15, 33, .38);
+  overflow-wrap: anywhere;
+}
+
+.historial-interrogatorio li > strong {
+  color: #aeeeff;
+}
+
+.historial-interrogatorio li p {
+  margin: 5px 0 0;
+  white-space: pre-wrap;
+}
+
+.historial-interrogatorio li p strong {
+  color: #dcecff;
+}
+
 .anotar,
 .pista button,
 .cupon button {

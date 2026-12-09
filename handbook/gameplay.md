@@ -4,13 +4,17 @@
 
 El panel «Casos» muestra las tramas disponibles y su estado. «Noche en la ciudad» se desbloquea al resolver «El robo en la Estación Aurelia»; el progreso, los intentos y las notas se guardan por separado para cada trama. Cada historia tiene cinco sospechosos, siete campos de acusación y una paleta visual propia. Al abrir cada caso, el apartado «Historia del caso» presenta el contexto inicial sin revelar la solución.
 
-La segunda trama es un asesinato ficticio durante una noche lluviosa en el club Eclipse. Nicolás Rivas aparece muerto en la terraza. Entre los cinco sospechosos están Lucía Herrera, su novia, y Bruno Acosta, su mejor amigo. Sus peritajes se liberan de dos en dos durante siete días desde el 2 de diciembre de 2026.
+La segunda trama es un asesinato ficticio durante una noche lluviosa en el club Eclipse. Nicolás Rivas aparece muerto en la terraza. Entre los cinco sospechosos están Lucía Herrera, su novia, y Bruno Acosta, su mejor amigo. Sus peritajes se liberan de dos en dos durante los siete días de cada partida.
 
 ## Calendario y preguntas
 
-El caso inicia el 29 de noviembre de 2026. La fecha, los siete días y las 15 preguntas diarias están configurados en `../functions/api/interrogar.js`. El día del juego se calcula con la fecha de Colombia (UTC-5). Antes de la fecha de inicio, el juego no libera peritajes ni permite interrogar o acusar.
+Cada partida comienza en el día 1 en la fecha de Colombia (UTC-5) en que se inicia. El día avanza a medianoche y el calendario dura siete días; en las salas, todas las personas comparten la fecha de creación de la sala. Se liberan dos peritajes por día y hay 15 preguntas disponibles al día. Las fechas fijas de `../functions/api/interrogar.js` solo sirven como valor predeterminado para llamadas que no envían una fecha de partida.
 
 Los 14 peritajes se liberan de dos en dos durante siete días. El modo de prueba forzado debe permanecer en `0` en producción.
+
+## Interrogatorios y confesiones
+
+El culpable no puede admitir el crimen ni revelar su método antes del día 4, aunque reciba presión o preguntas repetidas. Desde el día 4, solo puede quebrarse ante una confrontación directa con al menos dos pruebas distintas presentadas durante el interrogatorio; repetir una prueba no cuenta de nuevo. Si todavía no hay pruebas suficientes, mantiene su coartada hasta el día 7. El historial de preguntas y respuestas muestra a quién se interrogó, en qué día y qué contestó.
 
 ## Cupones
 

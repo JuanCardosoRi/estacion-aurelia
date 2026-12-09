@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#09081a"/>
+      <stop offset="55%" stop-color="#1e183b"/>
+      <stop offset="100%" stop-color="#3a2954"/>
+    </linearGradient>
+    <linearGradient id="wetRoad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#191632"/>
+      <stop offset="100%" stop-color="#080714"/>
+    </linearGradient>
+    <radialGradient id="clubNeon" cx="50%" cy="44%" r="36%">
+      <stop offset="0%" stop-color="#d88cff" stop-opacity="0.5"/>
+      <stop offset="55%" stop-color="#ff85b3" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#120e28" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lampWarm" cx="20%" cy="38%" r="28%">
+      <stop offset="0%" stop-color="#ffd288" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#120e28" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="rainStreaks" width="70" height="110" patternUnits="userSpaceOnUse" patternTransform="rotate(15)">
+      <path d="M18 0v42M52 54v44" stroke="#dfd5ff" stroke-opacity="0.26" stroke-width="1.6"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="900" fill="url(#nightSky)"/>
+  <!-- City Buildings Silhouette -->
+  <path d="M0 570V210h190v360h65V140h220v430h70V245h510v325h75V165h235v405h75V230h160v340H0z" fill="#0f0d24"/>
+  <!-- Lit Apartment Windows -->
+  <g fill="#ffd28a" opacity="0.58">
+    <rect x="60" y="250" width="20" height="32"/><rect x="108" y="250" width="20" height="32"/>
+    <rect x="60" y="315" width="20" height="32"/><rect x="305" y="195" width="22" height="34"/>
+    <rect x="355" y="195" width="22" height="34"/><rect x="355" y="265" width="22" height="34"/>
+    <rect x="1185" y="220" width="22" height="34"/><rect x="1235" y="220" width="22" height="34"/>
+    <rect x="1480" y="280" width="20" height="32"/>
+  </g>
+  <!-- Club Eclipse Facade & Marquee -->
+  <rect x="545" y="245" width="510" height="325" fill="#181335" stroke="#8569c8" stroke-opacity="0.45"/>
+  <rect x="615" y="295" width="370" height="72" rx="12" fill="#23143f" stroke="#e4b8ff" stroke-width="3"/>
+  <text x="800" y="344" text-anchor="middle" fill="#f7dcff" font-family="Georgia, serif" font-size="38" letter-spacing="10" font-weight="bold">ECLIPSE</text>
+  <rect x="740" y="425" width="120" height="145" fill="#2c173d" stroke="#ffb3d9" stroke-opacity="0.65" stroke-width="2"/>
+  <ellipse cx="800" cy="495" rx="45" ry="62" fill="#ff9fca" opacity="0.24"/>
+  <!-- Streetlamp -->
+  <path d="M295 570V290q0-32 32-32h32" fill="none" stroke="#362e59" stroke-width="8"/>
+  <circle cx="358" cy="274" r="14" fill="#ffe1a6"/>
+  <!-- Wet Asphalt & Reflections -->
+  <rect x="0" y="570" width="1600" height="330" fill="url(#wetRoad)"/>
+  <ellipse cx="800" cy="690" rx="280" ry="75" fill="#d98eff" opacity="0.22"/>
+  <ellipse cx="355" cy="710" rx="140" ry="50" fill="#ffd288" opacity="0.2"/>
+  <rect width="1600" height="900" fill="url(#clubNeon)"/>
+  <rect width="1600" height="900" fill="url(#lampWarm)"/>
+  <rect width="1600" height="900" fill="url(#rainStreaks)"/>
+</svg>

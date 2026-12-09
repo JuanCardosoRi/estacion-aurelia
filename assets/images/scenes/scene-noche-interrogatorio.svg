@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="loungeBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#130f29"/>
+      <stop offset="60%" stop-color="#22193d"/>
+      <stop offset="100%" stop-color="#0b0918"/>
+    </linearGradient>
+    <radialGradient id="amberLamp" cx="24%" cy="32%" r="48%">
+      <stop offset="0%" stop-color="#ffd085" stop-opacity="0.38"/>
+      <stop offset="55%" stop-color="#a86842" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#120e28" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="violetWindow" cx="72%" cy="36%" r="45%">
+      <stop offset="0%" stop-color="#b68cff" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#120e28" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#loungeBg)"/>
+  <!-- Rain-streaked Tall Window -->
+  <g>
+    <rect x="490" y="75" width="620" height="450" rx="14" fill="#171636" stroke="#8b72c9" stroke-opacity="0.55" stroke-width="5"/>
+    <circle cx="670" cy="240" r="34" fill="#ff9fca" opacity="0.22"/>
+    <circle cx="910" cy="290" r="46" fill="#a88cff" opacity="0.2"/>
+    <circle cx="780" cy="340" r="24" fill="#ffd28a" opacity="0.2"/>
+    <path d="M695 75v450M905 75v450M490 295h620" stroke="#100d24" stroke-width="12"/>
+  </g>
+  <!-- Moody Wood Table -->
+  <path d="M110 705l250-100h880l250 100v195H110z" fill="#1f1526" stroke="#c89eff" stroke-opacity="0.35" stroke-width="2"/>
+  <path d="M360 605h880" stroke="#ffd28a" stroke-opacity="0.35" stroke-width="2"/>
+  <rect width="1600" height="900" fill="url(#amberLamp)"/>
+  <rect width="1600" height="900" fill="url(#violetWindow)"/>
+</svg>
