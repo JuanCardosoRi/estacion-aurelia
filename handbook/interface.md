@@ -16,7 +16,7 @@ En cada caso, el apartado «Historia del caso» aparece debajo de los controles 
 
 La vista principal adopta una estética de ciencia ficción invernal: cabecera ilustrada, tarjetas de casos con estados visibles y borde holográfico neón, paneles translúcidos, controles táctiles y una miniatura para la historia activa. La tarjeta seleccionada resalta con más brillo; la trama nocturna usa tonos violetas. La disposición sigue la referencia móvil en pantallas estrechas y reordena los mismos controles en columnas en escritorio; no se reemplazan las acciones del juego por una captura estática.
 
-El panel principal conserva la información de sala, día, preguntas y conexión, pero ya no tiene una caja ni marco exterior: los controles quedan sobre el fondo en su posición habitual. Los botones de acción mantienen el borde LED y un relleno translúcido, ligeramente más opaco para mejorar la lectura del texto blanco sin ocultar el fondo.
+El panel principal conserva la información de sala, día, preguntas y conexión, pero ya no tiene marco exterior: los controles quedan sobre el fondo en su posición habitual. Una capa oscura translúcida muy sutil mejora el contraste de la información sin ocultar el fondo; los botones mantienen su relleno translúcido y el borde LED.
 
 En teléfonos, el fondo usa la imagen vertical de Aurelia en una capa fija del tamaño de la pantalla, no escalada a la altura de toda la página; así permanece nítida durante el desplazamiento y evita costuras por repetición. Los paneles y controles móviles usan superficies más compactas y translúcidas.
 

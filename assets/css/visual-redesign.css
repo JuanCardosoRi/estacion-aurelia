@@ -1180,7 +1180,9 @@ body[data-trama="noche-ciudad"] .trama.activa {
   border: 0;
   border-radius: 0;
   overflow: visible;
-  background: transparent;
+  background:
+    linear-gradient(135deg, rgba(104, 151, 210, .08), transparent 42%),
+    linear-gradient(120deg, rgba(8, 23, 47, .24), rgba(18, 38, 72, .3));
   box-shadow: none;
   backdrop-filter: none;
 }
@@ -1387,6 +1389,18 @@ body[data-trama="noche-ciudad"] .caso-acciones #reiniciar {
     background:
       linear-gradient(135deg, rgba(143, 111, 191, .12), transparent 44%),
       rgba(30, 25, 55, .4);
+  }
+
+  .panel.caso-controles {
+    background:
+      linear-gradient(135deg, rgba(105, 154, 217, .1), transparent 40%),
+      rgba(8, 23, 47, .42);
+  }
+
+  body[data-trama="noche-ciudad"] .panel.caso-controles {
+    background:
+      linear-gradient(135deg, rgba(143, 111, 191, .12), transparent 44%),
+      rgba(30, 25, 55, .44);
   }
 
   #chat {
