@@ -43,7 +43,7 @@ body[data-trama="noche-ciudad"] {
   background-color: #100e24;
   background-image:
     linear-gradient(180deg, rgba(11, 9, 28, .36), rgba(15, 12, 35, .76)),
-    url("../images/noche-ciudad.svg");
+    url("../images/eclipse-night.jpeg");
 }
 
 * {
@@ -235,7 +235,7 @@ body[data-trama="noche-ciudad"] .historia-caso {
 }
 
 .trama[data-trama="noche-ciudad"]::before {
-  background-image: url("../images/noche-ciudad.svg");
+  background-image: url("../images/eclipse-night.jpeg");
 }
 
 .trama-numero,
@@ -966,7 +966,7 @@ body[data-trama="noche-ciudad"] .trama.activa {
   body[data-trama="noche-ciudad"]::before {
     background-image:
       linear-gradient(180deg, rgba(11, 9, 28, .16), rgba(15, 12, 35, .36)),
-      url("../images/noche-ciudad.svg");
+      url("../images/eclipse-night.jpeg");
   }
 
   .wrap {

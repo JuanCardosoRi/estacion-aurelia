@@ -37,3 +37,4 @@ Registro de cambios individuales. Cada archivo usa el formato `change-NNN-nombre
 33. [Ralentizar confesiones y guardar el historial de interrogatorios](./change-033-ritmo-confesiones-historial.md)
 34. [Pantallas dinámicas, muñecos interactivos y efectos 3D flotantes](./change-034-pantallas-dinamicas-munecos-3d.md)
 35. [Menú principal único sin repetición en historia y tormenta animada para Caso 2](./change-035-menu-unico-tormenta-caso2.md)
+36. [Imagen real de fondo del Caso 2](./change-036-fondo-real-caso2.md)

@@ -38,16 +38,16 @@ body[data-trama="aurelia"][data-pantalla="acusacion"] {
 }
 
 body[data-trama="noche-ciudad"][data-pantalla="historia"] {
-  --screen-bg: url("../images/scenes/scene-noche-historia.svg");
+  --screen-bg: url("../images/eclipse-night.jpeg");
 }
 body[data-trama="noche-ciudad"][data-pantalla="interrogatorio"] {
-  --screen-bg: url("../images/scenes/scene-noche-interrogatorio.svg");
+  --screen-bg: url("../images/eclipse-night.jpeg");
 }
 body[data-trama="noche-ciudad"][data-pantalla="pruebas"] {
-  --screen-bg: url("../images/scenes/scene-noche-pruebas.svg");
+  --screen-bg: url("../images/eclipse-night.jpeg");
 }
 body[data-trama="noche-ciudad"][data-pantalla="acusacion"] {
-  --screen-bg: url("../images/scenes/scene-noche-acusacion.svg");
+  --screen-bg: url("../images/eclipse-night.jpeg");
 }
 
 @media (max-width: 640px) {
@@ -401,7 +401,7 @@ body[data-trama="noche-ciudad"] .acusa {
 }
 
 .trama[data-trama="noche-ciudad"]::before {
-  background-image: url("../images/scenes/scene-noche-historia.svg");
+  background-image: url("../images/eclipse-night.jpeg");
 }
 
 .historia-contenido {
