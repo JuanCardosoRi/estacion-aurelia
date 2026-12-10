@@ -140,6 +140,8 @@ function pintarHistoria(){
   $("#historiaCaso").textContent=trama.historia;
   $("#historiaImagen").src=trama.imagen;
   $("#historiaImagen").alt=trama.imagenAlt;
+  if($("#historiaCasoTitulo"))$("#historiaCasoTitulo").textContent=trama.titulo;
+  if($("#historiaSubtitulo"))$("#historiaSubtitulo").textContent=trama.resumen;
 }
 async function cambiarTrama(id){
   if(!TRAMAS[id]||!tramaDesbloqueada(id)||id===casoId)return;
@@ -853,8 +855,6 @@ armarAcusacion();pintarTramas();pintarSosp();pintarChat();
 if(E.resuelto)mostrarVeredicto(E.resuelto);
 const _sel=pintarSosp;pintarSosp=function(){_sel();if(cfg.pistas.length)pintarPistas()};
 document.querySelectorAll("[data-ir]").forEach(btn=>btn.addEventListener("click",()=>irAPantalla(btn.dataset.ir)));
-if($("#hubSalasBtn"))$("#hubSalasBtn").addEventListener("click",()=>$("#gestionarSala").click());
-if($("#hubReglasBtn"))$("#hubReglasBtn").addEventListener("click",()=>$("#abrirReglas").click());
 if($("#irPresentarPeritaje"))$("#irPresentarPeritaje").addEventListener("click",()=>{irAPantalla("pruebas");tab(1)});
 if($("#guardarDesdeGlobo"))$("#guardarDesdeGlobo").addEventListener("click",()=>guardarFragmento($("#textoGloboSospechoso")));
 if($("#toggleRegistroChat"))$("#toggleRegistroChat").addEventListener("click",()=>{

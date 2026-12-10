@@ -109,6 +109,45 @@ body[data-trama="noche-ciudad"]::before {
   animation: particulasFlotantes 18s linear infinite;
 }
 
+.escena-tormenta {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+body[data-trama="noche-ciudad"] .escena-tormenta {
+  opacity: 1;
+  background:
+    repeating-linear-gradient(104deg, transparent 0 26px, rgba(205, 226, 255, 0.11) 26px 27.5px, transparent 27.5px 56px),
+    radial-gradient(circle at 28% 18%, rgba(190, 220, 255, 0.42), transparent 54%);
+  background-size: 180px 180px, 100% 100%;
+  animation: lluviaTormenta 0.75s linear infinite, relampagoTormenta 8.5s ease-in-out infinite;
+}
+
+@keyframes lluviaTormenta {
+  0% { background-position: 0 0, 0 0; }
+  100% { background-position: -38px 180px, 0 0; }
+}
+
+@keyframes relampagoTormenta {
+  0%, 58%, 62%, 65%, 100% { filter: brightness(1); }
+  59% { filter: brightness(1.45); background-color: rgba(186, 214, 255, 0.14); }
+  63% { filter: brightness(1.7); background-color: rgba(215, 232, 255, 0.22); }
+}
+
+.historia-subtitulo {
+  margin: 0 0 12px;
+  color: #cfe6ff;
+  font-size: 0.92rem;
+  font-weight: 800;
+}
+
+[data-pantalla="casos"] {
+  display: grid;
+  gap: 14px;
+}
+
 @keyframes derivaFondo {
   0% { transform: scale(1.01) translate3d(0, 0, 0); }
   100% { transform: scale(1.05) translate3d(-1%, -0.8%, 0); }
@@ -785,6 +824,7 @@ body[data-trama="noche-ciudad"] .letrero-sospechoso {
 
 @media (prefers-reduced-motion: reduce) {
   .escena-capa,
+  .escena-tormenta,
   .escena-particulas,
   .historia-contenido img,
   .muneco-marco,

@@ -19,6 +19,7 @@
 <div class="escena-fondo" aria-hidden="true">
   <div class="escena-capa escena-capa-a"></div>
   <div class="escena-capa escena-capa-b"></div>
+  <div class="escena-tormenta"></div>
   <div class="escena-particulas"></div>
 </div>
 
@@ -60,38 +61,37 @@
     <div class="pantalla-cta-fila">
       <button type="button" class="btn-glass primario" data-ir="historia">📖 Abrir historia del caso →</button>
       <button type="button" class="btn-glass" data-ir="interrogatorio">💬 Ir directo a interrogar</button>
-      <button type="button" class="btn-glass" id="hubSalasBtn">🪑 Salas multijugador</button>
-      <button type="button" class="btn-glass" id="hubReglasBtn">▶ Dinámica</button>
     </div>
   </div>
+
+  <section class="panel caso-controles float-3d" aria-label="Menú principal del caso">
+    <div class="caso-identidad">
+      <h2><span class="caso-pin" aria-hidden="true">📍</span><span id="tituloCaso">El robo en la Estación Aurelia</span></h2>
+      <p id="subtituloCaso">Caso AUR-09 · 03:40 AM · Vial K-9 desaparecido</p>
+    </div>
+    <div class="caso-toolbar">
+      <div class="caso-progreso">
+        <span class="chip" id="salaInfo" hidden></span>
+        <span class="sello" id="dia">Día …</span>
+        <span class="chip" id="preg">Preguntas: …</span>
+      </div>
+      <div class="caso-acciones">
+        <button class="btn" id="gestionarSala">Crear o unirse a sala</button>
+        <button class="btn sec" id="invitar" hidden>Copiar invitación</button>
+        <button class="btn sec" id="instalar" hidden>Instalar juego</button>
+        <button class="btn sec" id="abrirReglas">Dinámica</button>
+        <button class="btn sec" id="reiniciar" onclick="reiniciar()">Reiniciar caso</button>
+      </div>
+      <span id="estadoSync" role="status" aria-live="polite"></span>
+    </div>
+  </section>
 </section>
 
 <div class="apartado-caso" id="apartadoCaso">
-  <section class="pantalla" data-pantalla="historia" aria-label="Historia y controles del caso" hidden>
-    <section class="panel caso-controles float-3d">
-      <div class="caso-identidad">
-        <h2><span class="caso-pin" aria-hidden="true">📍</span><span id="tituloCaso">El robo en la Estación Aurelia</span></h2>
-        <p id="subtituloCaso">Caso AUR-09 · 03:40 AM · Vial K-9 desaparecido</p>
-      </div>
-      <div class="caso-toolbar">
-        <div class="caso-progreso">
-          <span class="chip" id="salaInfo" hidden></span>
-          <span class="sello" id="dia">Día …</span>
-          <span class="chip" id="preg">Preguntas: …</span>
-        </div>
-        <div class="caso-acciones">
-          <button class="btn" id="gestionarSala">Crear o unirse a sala</button>
-          <button class="btn sec" id="invitar" hidden>Copiar invitación</button>
-          <button class="btn sec" id="instalar" hidden>Instalar juego</button>
-          <button class="btn sec" id="abrirReglas">Dinámica</button>
-          <button class="btn sec" id="reiniciar" onclick="reiniciar()">Reiniciar caso</button>
-        </div>
-        <span id="estadoSync" role="status" aria-live="polite"></span>
-      </div>
-    </section>
-
+  <section class="pantalla" data-pantalla="historia" aria-label="Historia del caso" hidden>
     <section class="panel historia-caso float-3d" aria-labelledby="historiaTitulo">
-      <h2 id="historiaTitulo"><span aria-hidden="true">📖</span>Historia del caso</h2>
+      <h2 id="historiaTitulo"><span aria-hidden="true">📖</span><span id="historiaCasoTitulo">Historia del caso</span></h2>
+      <p class="historia-subtitulo" id="historiaSubtitulo">Caso AUR-09 · 03:40 AM · Vial K-9 desaparecido</p>
       <div class="historia-contenido">
         <img id="historiaImagen" src="assets/images/aurelia-background.jpeg" alt="Estación Aurelia bajo la tormenta nocturna">
         <div class="historia-texto-col">
