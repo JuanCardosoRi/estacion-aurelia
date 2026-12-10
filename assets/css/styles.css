@@ -33,8 +33,8 @@ header{display:flex;align-items:center;justify-content:flex-start;margin-bottom:
 .casos-panel{margin-bottom:14px;border-radius:14px 6px 18px 8px;padding:10px 12px}
 .casos-cabecera{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
 .casos-cabecera h2{margin:0}
-.selector-tramas{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
-.trama{flex:0 0 190px;min-width:0;min-height:112px;display:flex;flex-direction:column;align-items:flex-start;gap:3px;border:1.5px solid var(--tinta);border-radius:12px 5px 14px 6px;background:var(--blanco);color:var(--tinta);padding:8px 10px;text-align:left;scroll-snap-align:start}
+.selector-tramas{display:grid;grid-template-columns:1fr;gap:8px;overflow:visible;padding:2px 2px 6px}
+.trama{width:100%;min-width:0;min-height:112px;display:flex;flex-direction:column;align-items:flex-start;gap:3px;border:1.5px solid var(--tinta);border-radius:12px 5px 14px 6px;background:var(--blanco);color:var(--tinta);padding:8px 10px;text-align:left}
 .trama.activa{background:var(--sol);box-shadow:3px 3px 0 #26335c33}
 .trama.resuelta{border-color:#5d9d77}
 .trama:disabled{opacity:.65;cursor:not-allowed;border-style:dashed}
@@ -143,7 +143,7 @@ dialog li{margin-bottom:6px}
   header{margin-bottom:10px}
   .app-header h1{font-size:1.8rem}
   .casos-panel{margin-bottom:12px}
-  .trama{flex-basis:clamp(128px,38vw,150px);min-height:108px;padding:7px 8px}
+  .trama{width:100%;min-height:108px;padding:7px 8px}
   .sello{padding:5px 9px}
   .caso-toolbar{align-items:stretch}
   .caso-progreso{width:100%;margin-right:0}

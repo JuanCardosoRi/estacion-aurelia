@@ -1,4 +1,4 @@
-const CACHE = "aurelia-shell-v23";
+const CACHE = "aurelia-shell-v24";
 const APP_SHELL = [
   "/",
   "/index.html",
