@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="theme-color" content="#071327" />
 <meta name="apple-mobile-web-app-title" content="Encontrándonos" />
-<title>Encontrándonos | Casos de investigación</title>
+<title>Encontrándonos | El Robo en la Estación Aurelia</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;600;800&family=Patrick+Hand&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="/assets/icons/aurelia.svg">
@@ -41,104 +41,68 @@
   </div>
 </header>
 
-<nav class="nav-pantallas" id="navPantallas" aria-label="Navegación dentro del caso">
-  <button type="button" class="nav-btn" data-ir="casos"><span aria-hidden="true">📁</span><span>Casos</span></button>
+<nav class="nav-pantallas" id="navPantallas" aria-label="Navegación entre pantallas del juego">
+  <button type="button" class="nav-btn activo" data-ir="casos" aria-current="page"><span aria-hidden="true">📁</span><span>Casos</span></button>
   <button type="button" class="nav-btn" data-ir="historia"><span aria-hidden="true">📖</span><span>Historia</span></button>
   <button type="button" class="nav-btn" data-ir="interrogatorio"><span aria-hidden="true">💬</span><span>Interrogar</span></button>
   <button type="button" class="nav-btn" data-ir="pruebas"><span aria-hidden="true">🔬</span><span>Pruebas</span></button>
   <button type="button" class="nav-btn" data-ir="acusacion"><span aria-hidden="true">⚖️</span><span>Acusar</span></button>
 </nav>
 
-<!-- MENÚ PRINCIPAL LIMPIO -->
-<section class="pantalla pantalla-activa" data-pantalla="casos" aria-label="Menú principal de expedientes">
-  <div class="panel menu-intro float-3d">
-    <div class="menu-intro-fila">
-      <div>
-        <h2 class="menu-titulo"><span aria-hidden="true">🕵️</span>Archivo de investigaciones</h2>
-        <p class="menu-descripcion">Ponte en el papel de la fiscalía: investiga crímenes misteriosos, interroga a los sospechosos frente a frente, contrasta peritajes y resuelve cada expediente a tu propio ritmo.</p>
-      </div>
-      <div class="menu-conteo-wrap">
-        <span class="badge-expedientes" id="conteoExpedientes">2 expedientes disponibles</span>
-        <button type="button" class="btn-glass" id="toggleLibretaGeneral" aria-expanded="false" aria-controls="panelLibretaGeneral">📓 Libreta general</button>
-      </div>
-    </div>
-
-    <div class="libreta-general-panel" id="panelLibretaGeneral" hidden>
-      <div class="libreta-general-cabecera">
-        <div>
-          <h3>Libreta general de la fiscalía</h3>
-          <p>Espacio independiente para anotar ideas, hipótesis o apuntes de cualquier caso.</p>
-        </div>
-        <span class="libreta-general-estado" id="estadoLibretaGeneral"></span>
-      </div>
-      <textarea id="libretaGeneral" placeholder="Escribe aquí tus notas generales entre casos, teorías o pistas que quieras recordar…"></textarea>
-    </div>
-  </div>
-
+<section class="pantalla pantalla-activa" data-pantalla="casos" aria-label="Casos de la investigación">
   <div class="panel casos-panel float-3d">
     <div class="casos-cabecera">
       <div>
-        <h2><span aria-hidden="true">📁</span>Expedientes</h2>
-        <p class="casos-sub">Cada caso inicia su conteo de días y preguntas únicamente cuando pulses «Comenzar a jugar».</p>
+        <h2><span aria-hidden="true">📁</span>Expedientes disponibles</h2>
+        <p class="casos-sub">Selecciona un caso para explorar su escena, interrogar sospechosos y resolver el misterio.</p>
       </div>
     </div>
-    <nav class="selector-tramas selector-tramas-vertical" id="selectorTramas" aria-label="Lista de casos"></nav>
-    <div class="futuros-casos" aria-label="Espacios reservados para próximos casos">
-      <div class="trama-futura">
-        <span class="trama-numero">Expediente 3 · Espacio reservado</span>
-        <strong>Próximo caso en preparación</strong>
-        <p>Espacio listo para incorporar nuevas historias y sospechosos al archivo.</p>
-      </div>
-      <div class="trama-futura">
-        <span class="trama-numero">Expediente 4 · Espacio reservado</span>
-        <strong>Nuevo misterio por anunciar</strong>
-        <p>Espacio reservado para futuras expansiones de investigación.</p>
-      </div>
+    <nav class="selector-tramas" id="selectorTramas" aria-label="Selecciona un caso"></nav>
+    <div class="pantalla-cta-fila">
+      <button type="button" class="btn-glass primario" data-ir="historia">📖 Abrir historia del caso →</button>
+      <button type="button" class="btn-glass" data-ir="interrogatorio">💬 Ir directo a interrogar</button>
     </div>
   </div>
+
+  <section class="panel caso-controles float-3d" aria-label="Menú principal del caso">
+    <div class="caso-identidad">
+      <h2><span class="caso-pin" aria-hidden="true">📍</span><span id="tituloCaso">El robo en la Estación Aurelia</span></h2>
+      <p id="subtituloCaso">Caso AUR-09 · 03:40 AM · Vial K-9 desaparecido</p>
+    </div>
+    <div class="caso-toolbar">
+      <div class="caso-progreso">
+        <span class="chip" id="salaInfo" hidden></span>
+        <span class="sello" id="dia">Día …</span>
+        <span class="chip" id="preg">Preguntas: …</span>
+      </div>
+      <div class="caso-acciones">
+        <button class="btn" id="gestionarSala">Crear o unirse a sala</button>
+        <button class="btn sec" id="invitar" hidden>Copiar invitación</button>
+        <button class="btn sec" id="instalar" hidden>Instalar juego</button>
+        <button class="btn sec" id="abrirReglas">Dinámica</button>
+        <button class="btn sec" id="reiniciar" onclick="reiniciar()">Reiniciar caso</button>
+      </div>
+      <span id="estadoSync" role="status" aria-live="polite"></span>
+    </div>
+  </section>
 </section>
 
-<!-- APARTADO INDEPENDIENTE DE CADA CASO -->
 <div class="apartado-caso" id="apartadoCaso">
-  <section class="pantalla" data-pantalla="historia" aria-label="Historia y apartado del caso" hidden>
+  <section class="pantalla" data-pantalla="historia" aria-label="Historia del caso" hidden>
     <section class="panel historia-caso float-3d" aria-labelledby="historiaTitulo">
-      <div class="historia-cabecera">
-        <div>
-          <h2 id="historiaTitulo"><span aria-hidden="true">📖</span><span id="tituloCaso">El robo en la Estación Aurelia</span></h2>
-          <p class="historia-subtitulo" id="subtituloCaso">Caso AUR-09 · 03:40 AM · Vial K-9 desaparecido</p>
-        </div>
-        <div class="caso-progreso caso-progreso-inline">
-          <span class="chip" id="salaInfo" hidden></span>
-          <span class="sello" id="dia">Día …</span>
-          <span class="chip" id="preg">Preguntas: …</span>
-        </div>
-      </div>
-
+      <h2 id="historiaTitulo"><span aria-hidden="true">📖</span><span id="historiaCasoTitulo">Historia del caso</span></h2>
+      <p class="historia-subtitulo" id="historiaSubtitulo">Caso AUR-09 · 03:40 AM · Vial K-9 desaparecido</p>
       <div class="historia-contenido">
         <img id="historiaImagen" src="assets/images/aurelia-background.jpeg" alt="Estación Aurelia bajo la tormenta nocturna">
         <div class="historia-texto-col">
           <p id="historiaCaso"></p>
           <div class="pantalla-cta-fila">
-            <button type="button" class="btn-glass primario" data-ir="interrogatorio">💬 Interrogar sospechosos →</button>
-            <button type="button" class="btn-glass" data-ir="pruebas">🔬 Ver peritajes y libreta</button>
-            <button type="button" class="btn-glass" data-ir="acusacion">⚖️ Resolver caso</button>
+            <button type="button" class="btn-glass primario" data-ir="interrogatorio">💬 Comenzar interrogatorio →</button>
+            <button type="button" class="btn-glass" data-ir="pruebas">🔬 Revisar peritajes y libreta</button>
+            <button type="button" class="btn-glass" data-ir="acusacion">⚖️ Emitir acusación</button>
           </div>
         </div>
       </div>
-
-      <details class="caso-opciones-detalles">
-        <summary>⚙️ Opciones de este caso (salas, dinámica y reinicio)</summary>
-        <div class="caso-toolbar">
-          <div class="caso-acciones">
-            <button class="btn" id="gestionarSala">Crear o unirse a sala</button>
-            <button class="btn sec" id="invitar" hidden>Copiar invitación</button>
-            <button class="btn sec" id="instalar" hidden>Instalar juego</button>
-            <button class="btn sec" id="abrirReglas">Dinámica</button>
-            <button class="btn sec" id="reiniciar" onclick="reiniciar()">Reiniciar caso</button>
-          </div>
-          <span id="estadoSync" role="status" aria-live="polite"></span>
-        </div>
-      </details>
     </section>
 
     <section class="panel competencia float-3d" id="competencia" aria-label="Progreso de la sala" hidden>
@@ -161,6 +125,7 @@
 
     <section class="panel p2 escenario-panel" aria-label="Interrogatorio">
       <div class="escena-dialogo" id="escenaDialogo">
+        <!-- Actor izquierdo: El Fiscal -->
         <div class="actor actor-fiscal" id="actorFiscal">
           <div class="letrero letrero-fiscal" id="globoFiscal" aria-live="polite">
             <span class="letrero-etiqueta" id="etiquetaFiscal">Fiscal</span>
@@ -171,6 +136,7 @@
           </div>
         </div>
 
+        <!-- Actor derecho: El Sospechoso -->
         <div class="actor actor-sospechoso" id="actorSospechoso">
           <div class="letrero letrero-sospechoso" id="globoSospechoso" aria-live="polite">
             <div class="letrero-cabecera">
@@ -198,7 +164,7 @@
 
       <div class="escena-atajos">
         <button type="button" class="btn-glass" id="irPresentarPeritaje">🔬 Mostrar un peritaje</button>
-        <button type="button" class="btn-glass" id="toggleRegistroChat" aria-expanded="false" aria-controls="registroConversacion">📜 Historial de este caso</button>
+        <button type="button" class="btn-glass" id="toggleRegistroChat" aria-expanded="false" aria-controls="registroConversacion">📜 Ver registro completo</button>
         <button type="button" class="btn-glass" data-ir="acusacion">⚖️ Ir a Acusar</button>
       </div>
 
@@ -216,19 +182,19 @@
   <section class="pantalla" data-pantalla="pruebas" aria-label="Pruebas y laboratorio" hidden>
     <section class="panel p3 pruebas-panel float-3d" aria-label="Pruebas">
       <div class="pruebas-cabecera">
-        <h2>Archivo de pruebas del caso</h2>
+        <h2>Archivo de pruebas</h2>
         <div class="pantalla-cta-fila compacta">
-          <button type="button" class="btn-glass" data-ir="interrogatorio">💬 Volver a interrogar</button>
+          <button type="button" class="btn-glass" data-ir="interrogatorio">💬 Volver al interrogatorio</button>
           <button type="button" class="btn-glass" data-ir="acusacion">⚖️ Emitir acusación</button>
         </div>
       </div>
       <div class="tabs" role="tablist">
         <button role="tab" id="t1" aria-selected="true" aria-controls="pistas" onclick="tab(1)">Peritajes</button>
-        <button role="tab" id="t2" aria-selected="false" aria-controls="notasbox" onclick="tab(2)">Libreta del caso</button>
+        <button role="tab" id="t2" aria-selected="false" aria-controls="notasbox" onclick="tab(2)">Mi libreta</button>
         <button role="tab" id="t3" aria-selected="false" aria-controls="cupones" onclick="tab(3)">Cupones</button>
       </div>
       <div id="pistas"></div>
-      <div id="notasbox" hidden><textarea id="notas" placeholder="Anota contradicciones, horas y sospechas de este caso…"></textarea></div>
+      <div id="notasbox" hidden><textarea id="notas" placeholder="Anota contradicciones, horas, sospechas…"></textarea></div>
       <div id="cupones" hidden></div>
     </section>
   </section>
