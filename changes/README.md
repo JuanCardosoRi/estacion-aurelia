@@ -43,3 +43,4 @@ Registro de cambios individuales. Cada archivo usa el formato `change-NNN-nombre
 39. [Mover los controles a las tarjetas individuales de los casos](./change-039-controles-individuales-casos.md)
 40. [Separar el contenido del caso del menú inicial](./change-040-separar-contenido-caso.md)
 41. [Evitar accesos duplicados y mover instalación al menú](./change-041-navegacion-sin-duplicados.md)
+42. [Añadir regreso a la lista de casos](./change-042-boton-volver-casos.md)
