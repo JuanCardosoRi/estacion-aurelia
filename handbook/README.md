@@ -1,4 +1,4 @@
-# Handbook de Estación Aurelia
+# Handbook de ENCUENTRAME
 
 Guía principal del proyecto. La información está separada por tema para encontrarla con rapidez:
 

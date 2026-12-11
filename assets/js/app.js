@@ -172,7 +172,7 @@ async function cambiarTrama(id){
     casoId=id;SOSP=TRAMAS[id].sospechosos||SOSP_AURELIA;OPC=TRAMAS[id].opciones||OPC_AURELIA;actual=Object.keys(SOSP)[0];
     try{localStorage.setItem("aurelia_trama_actual",casoId)}catch(error){console.error("No se pudo guardar la trama activa.",error)}
     document.body.dataset.trama=casoId;
-    document.title=`Encontrándonos | ${TRAMAS[casoId].titulo}`;
+    document.title=`ENCUENTRAME | ${TRAMAS[casoId].titulo}`;
     document.querySelector('meta[name="theme-color"]').content=casoId==="noche-ciudad"?"#100e24":"#071327";
     $("#subtituloCaso").textContent=TRAMAS[casoId].resumen;
     $("#tituloCaso").textContent=TRAMAS[casoId].titulo;
@@ -272,7 +272,7 @@ function guardar(inmediato=false){
   return true;
 }
 async function api(accion,datos={}){
-  if(location.protocol==="file:")throw new Error("Abre Encontrándonos desde su sitio web; las funciones del juego no funcionan al abrir index.html directamente.");
+  if(location.protocol==="file:")throw new Error("Abre ENCUENTRAME desde su sitio web; las funciones del juego no funcionan al abrir index.html directamente.");
   const r=await fetch("/api/interrogar",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({accion,caso:casoId,fechaInicioPartida:sala?.fechaInicioPartida||E.fechaInicioPartida,...datos})});
   let resultado={};
   try{resultado=await r.json()}catch(error){if(r.ok)throw error}
@@ -844,7 +844,7 @@ if("serviceWorker" in navigator&&location.protocol!=="file:"){
 }
 if(!codigoInvitacion&&!tramaDesbloqueada(casoId)){casoId="aurelia";SOSP=SOSP_AURELIA;OPC=OPC_AURELIA;E=cargar()}
 document.body.dataset.trama=casoId;
-document.title=`Encontrándonos | ${TRAMAS[casoId].titulo}`;
+document.title=`ENCUENTRAME | ${TRAMAS[casoId].titulo}`;
 document.querySelector('meta[name="theme-color"]').content=casoId==="noche-ciudad"?"#100e24":"#071327";
 $("#tituloCaso").textContent=TRAMAS[casoId].titulo;
 $("#subtituloCaso").textContent=TRAMAS[casoId].resumen;

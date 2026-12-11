@@ -1,7 +1,7 @@
 {
-  "name": "Encontrándonos",
-  "short_name": "Encontrándonos",
-  "description": "Una investigación en pareja: El Robo en la Estación Aurelia.",
+  "name": "ENCUENTRAME",
+  "short_name": "ENCUENTRAME",
+  "description": "Un juego de investigación con varios casos por resolver.",
   "lang": "es",
   "start_url": "/",
   "scope": "/",

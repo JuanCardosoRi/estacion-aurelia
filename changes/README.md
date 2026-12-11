@@ -39,3 +39,4 @@ Registro de cambios individuales. Cada archivo usa el formato `change-NNN-nombre
 35. [Menú principal único sin repetición en historia y tormenta animada para Caso 2](./change-035-menu-unico-tormenta-caso2.md)
 36. [Imagen real de fondo del Caso 2](./change-036-fondo-real-caso2.md)
 37. [Casos mostrados en lista vertical](./change-037-casos-lista-vertical.md)
+38. [Renombrar el juego a ENCUENTRAME](./change-038-nombre-encuentrame.md)
