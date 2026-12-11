@@ -64,11 +64,6 @@ function irAPantalla(nombre){
     seccion.hidden=!activa;
     seccion.classList.toggle("pantalla-activa",activa);
   });
-  document.querySelectorAll("#navPantallas [data-ir]").forEach(boton=>{
-    const activo=boton.dataset.ir===nombre;
-    boton.classList.toggle("activo",activo);
-    boton.setAttribute("aria-current",activo?"page":"false");
-  });
   if(window.scrollY>80)window.scrollTo({top:0,behavior:"smooth"});
 }
 
@@ -114,25 +109,78 @@ function pintarTramas(){
   const nav=$("#selectorTramas");if(!nav)return;
   nav.innerHTML="";
   for(const [id,trama] of Object.entries(TRAMAS)){
-    const boton=document.createElement("button");
+    const tarjeta=document.createElement("article");
     const desbloqueada=tramaDesbloqueada(id);
     const resuelta=tramaResuelta(id);
-    boton.type="button";boton.className="trama"+(id===casoId?" activa":"")+(resuelta?" resuelta":"");
-    boton.dataset.trama=id;
-    boton.disabled=!desbloqueada;
-    boton.setAttribute("aria-current",id===casoId?"page":"false");
+    tarjeta.className="trama trama-card"+(id===casoId?" activa":"")+(resuelta?" resuelta":"");
+    tarjeta.dataset.trama=id;
+    if(id===casoId)tarjeta.setAttribute("aria-current","true");
+
+    const seleccion=document.createElement("button");
+    seleccion.type="button";
+    seleccion.className="trama-seleccion";
+    seleccion.disabled=!desbloqueada;
     const numero=document.createElement("span");numero.className="trama-numero";numero.textContent=`Caso ${Object.keys(TRAMAS).indexOf(id)+1}`;
     const titulo=document.createElement("strong");titulo.className="trama-titulo";titulo.textContent=trama.titulo;
     const descripcion=document.createElement("span");descripcion.className="trama-descripcion";descripcion.textContent=trama.descripcion;
     const estado=document.createElement("span");estado.className="trama-estado";
     estado.textContent=resuelta?"Caso resuelto":!desbloqueada?"🔒 Bloqueado · resuelve el caso anterior":tramaIniciada(id)?"En investigación":id==="aurelia"?"Disponible · caso inicial":"Disponible";
-    boton.setAttribute("aria-label",`${trama.titulo}. ${estado.textContent}`);
-    boton.append(numero,titulo,descripcion,estado);
-    boton.addEventListener("click",()=>{
-      if(id===casoId)irAPantalla("historia");
-      else cambiarTrama(id);
+    seleccion.setAttribute("aria-label",`${trama.titulo}. ${estado.textContent}`);
+    seleccion.setAttribute("aria-pressed",id===casoId?"true":"false");
+    seleccion.append(numero,titulo,descripcion,estado);
+    seleccion.addEventListener("click",()=>{
+      if(desbloqueada&&id!==casoId)cambiarTrama(id);
     });
-    nav.appendChild(boton);
+
+    const progreso=document.createElement("div");
+    progreso.className="trama-progreso";
+    let diaTexto="Día —";
+    let preguntasTexto="Preguntas —";
+    if(desbloqueada){
+      const clave=id==="aurelia"?"aurelia_v2":"aurelia_noche_ciudad_v1";
+      let estadoGuardado={};
+      try{estadoGuardado=JSON.parse(localStorage.getItem(clave)||"{}")}catch(error){console.error("No se pudo leer el progreso de la tarjeta.",error)}
+      if(id===casoId){
+        diaTexto=cfg.dia>0?`Día ${Math.min(cfg.dia,cfg.diasTotales)} de ${cfg.diasTotales}`:"Día 1 por iniciar";
+        preguntasTexto=`Preguntas disponibles: ${restantes()}/${cfg.preguntasPorDia}`;
+      }else{
+        diaTexto=estadoGuardado.fechaInicioPartida?"Día 1 de 7":"Día 1 de 7";
+        const usadas=estadoGuardado.usadas&&typeof estadoGuardado.usadas.n==="number"?estadoGuardado.usadas.n:0;
+        preguntasTexto=`Preguntas disponibles: ${Math.max(0,15-usadas)}/15`;
+      }
+    }
+    const dia=document.createElement("span");
+    dia.className="trama-dia";
+    dia.textContent=diaTexto;
+    const preguntas=document.createElement("span");
+    preguntas.className="trama-preguntas";
+    preguntas.textContent=preguntasTexto;
+    progreso.append(dia,preguntas);
+
+    const acciones=document.createElement("div");
+    acciones.className="trama-acciones";
+    const botones=[
+      ["historia","📖 Historia"],
+      ["interrogatorio","💬 Interrogar"],
+      ["pruebas","🔬 Pruebas"],
+      ["acusacion","⚖️ Acusar"]
+    ];
+    botones.forEach(([pantalla,texto])=>{
+      const accion=document.createElement("button");
+      accion.type="button";
+      accion.className="trama-accion";
+      accion.textContent=texto;
+      accion.disabled=!desbloqueada;
+      accion.addEventListener("click",()=>{
+        if(!desbloqueada)return;
+        if(id===casoId)irAPantalla(pantalla);
+        else cambiarTrama(id).then(abierto=>{if(abierto)irAPantalla(pantalla)});
+      });
+      acciones.appendChild(accion);
+    });
+
+    tarjeta.append(seleccion,progreso,acciones);
+    nav.appendChild(tarjeta);
   }
 }
 function pintarHistoria(){
@@ -455,13 +503,18 @@ function guardarFragmento(contenedor){
   if(seleccion)seleccion.removeAllRanges();
 }
 function sincronizarHudEstado(){
-  if($("#hudDia"))$("#hudDia").textContent=$("#dia").textContent;
-  if($("#hudPreg"))$("#hudPreg").textContent=$("#preg").textContent;
+  const tarjetaActiva=document.querySelector(`.trama-card[data-trama="${casoId}"]`);
+  if(!tarjetaActiva)return;
+  const dia=tarjetaActiva.querySelector(".trama-dia");
+  const preguntas=tarjetaActiva.querySelector(".trama-preguntas");
+  if(dia&&cfg.dia>0)dia.textContent=`Día ${Math.min(cfg.dia,cfg.diasTotales)} de ${cfg.diasTotales}`;
+  if(preguntas&&cfg.dia>0){
+    const preguntasTotales=sala?(preguntasSala.limite||cfg.preguntasPorDia):cfg.preguntasPorDia;
+    preguntas.textContent=`Preguntas disponibles: ${restantes()}/${preguntasTotales}`;
+  }
 }
 function pintarEstado(){
   if(casoBloqueado()){
-    $("#dia").textContent="Bloqueado";
-    $("#preg").textContent="Resuelve primero el caso anterior.";
     $("#q").disabled=true;$("#env").disabled=true;$("#acusar").disabled=true;
     $("#intq").textContent=Math.max(0,MAX_INTENTOS-E.intentos);
     $("#estadoSync").textContent="Si recibiste una invitación, únete a su sala para acceder a esta trama.";
@@ -470,8 +523,6 @@ function pintarEstado(){
   }
   if(cfg.dia<1){
     const inicio=new Intl.DateTimeFormat("es-CO",{day:"numeric",month:"short",timeZone:"UTC"}).format(new Date(cfg.fechaInicio+"T00:00:00Z"));
-    $("#dia").textContent="Día 1 por iniciar";
-    $("#preg").textContent=`Inicia el ${inicio}`;
     $("#q").disabled=true;$("#env").disabled=true;$("#acusar").disabled=true;
     $("#intq").textContent=Math.max(0,MAX_INTENTOS-E.intentos);
     sincronizarHudEstado();
@@ -479,9 +530,7 @@ function pintarEstado(){
   }
   const hayPreguntas=restantes()>0;
   $("#q").disabled=!hayPreguntas;$("#env").disabled=!hayPreguntas||enviando;$("#acusar").disabled=false;
-  $("#dia").textContent=`Día ${Math.min(cfg.dia,cfg.diasTotales)} de ${cfg.diasTotales}`;
   const preguntasTotales=sala?(preguntasSala.limite||cfg.preguntasPorDia):cfg.preguntasPorDia;
-  $("#preg").textContent=`Preguntas disponibles: ${restantes()}/${preguntasTotales}`;
   $("#intq").textContent=Math.max(0,MAX_INTENTOS-E.intentos);
   sincronizarHudEstado();
 }

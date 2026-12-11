@@ -1492,3 +1492,122 @@ body[data-trama="noche-ciudad"] .caso-acciones #reiniciar {
     background: linear-gradient(145deg, rgba(37, 115, 162, .68), rgba(23, 66, 119, .74));
   }
 }
+
+.trama-card {
+  min-height: 210px;
+  gap: 8px;
+}
+
+.trama-seleccion {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.trama-seleccion:disabled {
+  cursor: not-allowed;
+  opacity: .72;
+}
+
+.trama-progreso {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  width: 100%;
+  margin-top: auto;
+}
+
+.trama-dia,
+.trama-preguntas {
+  min-height: 30px;
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 9px;
+  border: 1px solid rgba(198, 226, 255, .38);
+  border-radius: 999px;
+  background: rgba(5, 19, 42, .48);
+  color: #edf7ff;
+  font-size: .75rem;
+  font-weight: 800;
+}
+
+.trama-acciones {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.trama-accion {
+  min-height: 38px;
+  border: 1px solid rgba(198, 226, 255, .48);
+  border-radius: 11px 5px 12px 5px;
+  background: rgba(7, 24, 50, .62);
+  color: #f5f9ff;
+  padding: 7px 6px;
+  font-size: .78rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.trama-accion:hover:not(:disabled),
+.trama-accion:focus-visible {
+  border-color: #72d9ff;
+  background: rgba(31, 92, 138, .78);
+  outline: none;
+}
+
+.trama-accion:disabled {
+  opacity: .48;
+  cursor: not-allowed;
+}
+
+.menu-instalacion {
+  display: flex;
+  justify-content: center;
+  margin: 20px 0 6px;
+}
+
+.menu-instalacion #instalar {
+  min-height: 34px;
+  padding: 5px 12px;
+  border-color: rgba(198, 226, 255, .2);
+  background: rgba(7, 20, 42, .16);
+  color: rgba(230, 240, 255, .58);
+  font-size: .75rem;
+  box-shadow: none;
+}
+
+.menu-instalacion #instalar:hover,
+.menu-instalacion #instalar:focus-visible {
+  border-color: rgba(198, 226, 255, .55);
+  background: rgba(7, 20, 42, .46);
+  color: #f5f9ff;
+}
+
+.menu-instalacion #instalar[hidden] {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .trama-card {
+    min-height: 220px;
+  }
+
+  .trama-acciones {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .trama-accion {
+    min-height: 40px;
+  }
+}

@@ -40,3 +40,6 @@ Registro de cambios individuales. Cada archivo usa el formato `change-NNN-nombre
 36. [Imagen real de fondo del Caso 2](./change-036-fondo-real-caso2.md)
 37. [Casos mostrados en lista vertical](./change-037-casos-lista-vertical.md)
 38. [Renombrar el juego a ENCUENTRAME](./change-038-nombre-encuentrame.md)
+39. [Mover los controles a las tarjetas individuales de los casos](./change-039-controles-individuales-casos.md)
+40. [Separar el contenido del caso del menú inicial](./change-040-separar-contenido-caso.md)
+41. [Evitar accesos duplicados y mover instalación al menú](./change-041-navegacion-sin-duplicados.md)
